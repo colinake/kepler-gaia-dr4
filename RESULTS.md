@@ -72,3 +72,26 @@ Kepler difference-image centroid offsets (cumulative table, `data/catalogs/`), o
 KOI-2677 0.23"/0.18 (1.3 sigma) vs OOT, 0.38"/0.14 (2.7 sigma) vs KIC; KOI-5833 1.03"/0.42 (2.5), 0.96"/0.44 (2.2); KOI-5850 0.74"/0.48 (1.5), 0.67"/0.46 (1.5). Flux-weighted centroid shifts all below 1.2 sigma. None reaches the 3 sigma level Kepler used to flag off-target signals; no centroid false-positive flag set in any KOI release (Q1-Q12 to DR25). Kepler pixels are 4"; a blend closer than about 1" is not excluded by this test.
 Kepler's own transit fits: impact parameter 0.947 (KOI-2677) and 0.956 (KOI-5833), i.e. Kepler also fit grazing geometries. KOI-5850: a/R* = 1323 against about 189 expected for a 303 d orbit around a 1 Rsun, 0.98 Msun star; the implied stellar density is roughly 300 times too high, which an eccentric orbit (Gaia e 0.46) cannot explain (max duration factor about 1.6). KOI-5850 was a DR24 candidate (MES 9.6) that the final DR25 pipeline did not re-detect (present only in the DR25 supplemental table, no fit).
 Not checked (servers unreachable from this environment): Morton et al. 2016 FPP (Exoplanet Archive koifpp; legacy API returns 520, table viewer needs a browser), Kepler Certified False Positive table (fpwg), Villanova Kepler EB catalog (host blocked; VizieR unavailable).
+
+## ExoFOP spectra and imaging (12 Dec 2026)
+
+Files: ExoFOP TIC pages (public zip download; file lists in `data/exofop/<TIC>/filelist.csv`). Scripts 14 (RVs), 15 (comparison with Gaia).
+
+RVs measured from archival spectra (telluric O2 used to put every spectrum on one wavelength frame; stellar cross-correlation; astropy barycentric corrections; absolute zero point good to about +-1 km/s):
+
+| Star | Spectrum | BJD | RV (km/s) |
+|---|---|---|---|
+| KOI-2677 | McDonald 2.7m recon | 2456498.85 | 13.2 |
+| KOI-2677 | Keck/HIRES (CKS) | 2456524.93 | 4.3 |
+| KOI-5833 | TRES | 2456864.75 | 13.2 |
+| KOI-5833 | Keck/HIRES | 2458623.92 | 13.2 |
+| KOI-5850 | Keck/HIRES (CKS) | 2456895.05 | -41.1 |
+
+Absolute RVs agree with Gaia mean RVs (6.6 +- 3.3, 14.9 +- 2.3, -42.1 +- 2.8).
+
+- KOI-2677: RV dropped by 8.0 km/s (direct cross-correlation; 8.9 from the line mask) in 26 days in 2013. Gaia DR4 RV orbit predicts +4.0 +- 2.4 km/s for the same two dates (1.5 sigma); astrometric orbit (omega + 180, the convention that matches the RV orbit for both KOI-2677 and KOI-5833) predicts +6.8 +- 1.7 (0.6 sigma). Only 15% of random 26-day pairs would show a change this large under the Gaia orbit. Independent, pre-Gaia confirmation of a large RV orbit: a planet would give about 0.03 km/s.
+- KOI-5833: the two spectra are 1759 d apart = 3.99 orbital periods, so the predicted change is about 0 (-0.1 +- 0.2); observed +0.3. Consistent but not a test.
+- KOI-5850: single epoch. Keck RV minus Gaia mean RV = +1.0 km/s (+- about 3). Astrometric orbit predicts -8.3 [-9.7, -6.9] km/s relative to the systemic velocity at that date (omega + 180 convention; +8.3 with omega as published). Mild tension, about 2.5 to 3 sigma, if the Gaia mean RV equals the systemic velocity. Not conclusive with one epoch; a second RV would settle whether the KOI-5850 orbit is real.
+- Convention note: for both stars with RV orbits, the RV-orbit argument of periastron equals the astrometric one + 180 deg (307.9 vs 325; 221.7 vs 202.8).
+
+High-resolution imaging (`fig_ao_zoom.png`): Palomar/Keck AO (all three) and Gemini speckle (KOI-5833) show a single star within 1.5". Contrast limits about 2.4 mag at 0.15-0.2", about 4 mag at 0.3-0.4" (K band); speckle 4-5 mag at 0.1-1" (562 nm). Fainter stars several arcsec away in the KOI-5833 and KOI-5850 fields are resolved by Gaia.
