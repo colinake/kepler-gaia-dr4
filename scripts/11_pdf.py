@@ -82,7 +82,7 @@ story = [P('Three Kepler "planet candidates" that Gaia says are orbiting stars',
              '<b>Do the dips change over time?</b> Our first quick look suggested they were getting deeper. A proper fit showed that was mostly an artifact of our method. KOI-5833 is steady; KOI-2677 '
              'varies slightly (about a 1-in-16 chance of being noise). We are not claiming any change.',
          ]),
-         Image('fig_three.png', width=5.0 * inch, height=5.0 * inch),
+         Image('fig_three.png', width=4.7 * inch, height=4.7 * inch),
          P('Figure 3. Left: all Kepler dips for each object, stacked on top of each other. Right: depth of each individual dip. KOI-5850 is faint and its dip is short, so its depths are rough.', S),
          P('Old spectra and sharp images (ExoFOP archive)', H2),
          P('Astronomers took spectra and high-resolution images of these stars in 2013 to 2020 while following up Kepler candidates. They are public on ExoFOP. We measured the star\'s '
