@@ -46,8 +46,11 @@ story = [P('KOI-2677.01, KOI-5833.01 and KOI-5850.01: Gaia DR4 orbits at the Kep
       'Kepler: PDCSAP long-cadence light curves; per-event fits with quadratic local detrending and 9&times; supersampling of the 29.4 min cadence [07, 20]. Linear ephemerides from per-event mid-times.',
       'Archival spectra from ExoFOP: RVs by CCF against the KOI-2677 Keck spectrum over 5000&ndash;6250 &Aring; (Na D excluded), zero points from telluric O<sub>2</sub> CCFs (6277&ndash;6310, 6867&ndash;6912, '
       '7594&ndash;7700 &Aring;), barycentric correction with astropy; absolute RVs from a line mask [14].',
-      '<b>Assumption:</b> DR4 t_periastron is taken relative to JD 2457936.875 (J2017.5). For both stars with RV orbits, &omega;<sub>astro</sub> + 180&deg; matches &omega;<sub>RV</sub> '
-      '(325 vs 308&deg;; 203 vs 222&deg;), so predictions using the astrometric orbit adopt &omega; + 180&deg;. Both conventions affect the phase tests below.']),
+      '<b>Conventions, verified [27, 28]:</b> DR4 t_periastron is relative to JD 2457936.875 (J2017.5): a blind scan of the reference epoch over 5000 d using 151 SB1-type orbits of '
+      'Kepler false-positive EBs peaks at 2457936.88. With &omega; as published, the companion-in-front conjunction (&omega; + f = 90&deg;) falls within 0.05 in phase of the Kepler '
+      'eclipse for 75% of these EBs (5% at the other conjunction); the RVS-only table (<font face="Courier">rvs_two_body_orbit</font>, used for the which-body test) gives 59% vs 7% (n = 29). '
+      'Astrometric-only &omega; carries the usual 180&deg; ambiguity: among 21,295 sources with both an astrometric and an RVS orbit at the same period, '
+      '&omega;<sub>astro</sub> &minus; &omega;<sub>RV</sub> is 0&deg; for 50% and 180&deg; for 49%. For KOI-2677 and KOI-5833 the RV orbit resolves it (&omega;<sub>astro</sub> + 180&deg;); for KOI-5850 it is unresolved.']),
  P('Parameters', H2),
  table([['', 'KOI-2677.01', 'KOI-5833.01', 'KOI-5850.01'],
         ['KIC / TIC', '9958387 / 271253611', '10850327', '10991389'],
@@ -100,7 +103,7 @@ story = [P('KOI-2677.01, KOI-5833.01 and KOI-5850.01: Gaia DR4 orbits at the Kep
       'Precision: at ~0.1% per 30 min, ~4 h in eclipse plus ~2 h baseline gives a depth error near 600 ppm. In Ks the occultation prediction (3000&ndash;10900 ppm) then differs from an achromatic 1600 ppm by 2.5&ndash;9&sigma; per event, depending on m<sub>2</sub> and primary T<sub>eff</sub>. Ks = 12.14, J = 12.40 (KOI table) for KOI-2677; a 1.5&ndash;4 m telescope with a NIR imager is the right class.',
       'RVs: 6&ndash;8 epochs over one orbit at ~0.3 km/s (1.5 m class) would fix &omega; and T<sub>p</sub> independently of the DR4 epoch convention, test the conjunction assignment directly, and give KOI-5850 its first spectroscopic orbit (predicted K ~14 km/s from the astrometry).']),
  P('Caveats and gaps', H2),
- *bl(['The phase tests rest on the assumed DR4 t_periastron reference epoch and on the &omega; + 180&deg; convention for astrometric orbits; both should be checked against the DR4 documentation.',
+ *bl(['The t_periastron reference epoch and RV &omega; convention were verified empirically on known EBs (above), not from the DR4 documentation.',
       'Flux ratios and colour predictions use blackbodies and R ~ M for the M dwarfs, and the occultation-depth test above used T<sub>eff,1</sub> = 6150 K for KOI-2677 (a 5185 K primary would raise the predicted Kepler-band depth); a joint fit of the Kepler light curves with both DR4 orbits (and a proper M-dwarf SED) is the right next analysis.',
       'Each DR4 RV amplitude is only 2&ndash;3&times; its error; the case rests on the independent period agreement and, for KOI-2677, the archival RVs.',
       'KOI-5850: one archival RV (&minus;41.1 km/s vs DR4 mean &minus;42.1 ' + pm + ' 2.8) is 2.5&ndash;3&sigma; from the astrometric-orbit prediction (' + pm + '8.3 km/s about &gamma;). Unresolved; a planet with a spurious DR4 orbit is not excluded.',

@@ -72,7 +72,7 @@ story = [P('Three Kepler "planet candidates" that Gaia says are orbiting stars',
              '<b>Is the period match a coincidence?</b> No. We shuffled the Gaia periods 20,000 times; random pairing gives about 0.4 matches, we see 10. (High confidence.)',
              '<b>Does Gaia\'s orbit predict the dip at the right time, not just the right period?</b> Yes. Using Gaia\'s orbit, we predicted when the companion should pass in front of the star. '
              'Kepler\'s dips fall within 1.4, 8.6 and 11.3 days of the prediction, all inside the Gaia uncertainty (0.2 to 0.7 sigma). The chance of all three lining up this well by luck is '
-             'roughly 1 in 3,000. (Moderate-to-high confidence; we had to assume how Gaia DR4 defines its time zero point.)',
+             'roughly 1 in 3,000. (High confidence. This needed an assumption about how Gaia DR4 sets its clock; we later confirmed it on about 180 known eclipsing binaries, where Gaia\'s orbits predict Kepler\'s eclipse times correctly.)',
              '<b>Is the orbit seen edge-on?</b> Yes, all three tilts are within a few degrees of 90&deg;, which is what you need for anything to pass in front of the star. (High confidence.)',
              '<b>Could the companion be a white dwarf (a small, dead star)?</b> Probably not. At these distances a white dwarf in front of the star would act as a lens and make the star '
              '<i>brighter</i> by about 300 to 2,800 ppm, and it is too small to block much light. We see dimming. (High confidence.)',

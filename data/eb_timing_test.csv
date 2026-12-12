@@ -1,0 +1,17 @@
+ref,omega,sample,n,frac_within_0p05,frac_near_other_conj,median_abs_phase
+J2017.5 (2457936.875),w,spectroscopic (SB1-type),151,0.75,0.05,0.012
+J2017.5 (2457936.875),w,astrometric (Orbital),50,0.26,0.2,0.192
+J2017.5 (2457936.875),w+180,spectroscopic (SB1-type),151,0.24,0.45,0.421
+J2017.5 (2457936.875),w+180,astrometric (Orbital),50,0.46,0.08,0.06
+J2016.0 (2457389.0),w,spectroscopic (SB1-type),151,0.11,0.06,0.241
+J2016.0 (2457389.0),w,astrometric (Orbital),50,0.06,0.14,0.312
+J2016.0 (2457389.0),w+180,spectroscopic (SB1-type),151,0.1,0.1,0.286
+J2016.0 (2457389.0),w+180,astrometric (Orbital),50,0.06,0.02,0.186
+J2015.5 (2457206.375),w,spectroscopic (SB1-type),151,0.09,0.15,0.279
+J2015.5 (2457206.375),w,astrometric (Orbital),50,0.1,0.12,0.208
+J2015.5 (2457206.375),w+180,spectroscopic (SB1-type),151,0.1,0.12,0.231
+J2015.5 (2457206.375),w+180,astrometric (Orbital),50,0.06,0.12,0.274
+J2010.0 (2455197.5),w,spectroscopic (SB1-type),151,0.11,0.11,0.257
+J2010.0 (2455197.5),w,astrometric (Orbital),50,0.14,0.08,0.228
+J2010.0 (2455197.5),w+180,spectroscopic (SB1-type),151,0.12,0.08,0.226
+J2010.0 (2455197.5),w+180,astrometric (Orbital),50,0.08,0.12,0.306
