@@ -38,7 +38,7 @@ story = [P('Three Kepler "planet candidates" that Gaia says are orbiting stars',
            'farther out and misses the star entirely, so there is never a second dip. That is why these systems looked so much like planets. '
            '<b>Confidence that each is not a planet: KOI-2677 high, KOI-5833 high, KOI-5850 moderate.</b> KOI-5850 has the weakest case: no velocity orbit from Gaia, and its one archival '
            'spectrum disagrees mildly with Gaia\'s orbit.'),
-         Image('fig_schematic.png', width=5.0 * inch, height=3.86 * inch),
+         Image('fig_schematic.png', width=4.4 * inch, height=3.4 * inch),
          P('Figure 1. Our explanation for KOI-2677 and KOI-5833, as seen from Earth. The red dwarf\'s orbit is stretched, so it is closer to the bright star on the far side and farther away on the '
            'near side. Close in, it ducks behind the star. Far out, it sails past without crossing.', S),
          CondPageBreak(3.5 * inch),
@@ -99,7 +99,7 @@ story = [P('Three Kepler "planet candidates" that Gaia says are orbiting stars',
              'which found no significant shift for any of them, the dips appear to come from the target stars rather than a neighbor.',
              '<b>Kepler\'s own planet fits were strained:</b> to fit KOI-2677 and KOI-5833 as planets, the Kepler pipeline needed the object to barely touch the edge of the star (impact parameter 0.95). For KOI-5850, the planet fit only worked by assuming a star about 300 times denser than a Sun-like star can be, a sign that the simple planet model is wrong. KOI-5850 was also not detected again by the final Kepler pipeline in 2017.',
          ]),
-         Image('fig_rv_2677.png', width=5.4 * inch, height=2.93 * inch),
+         Image('fig_rv_2677.png', width=5.0 * inch, height=2.71 * inch),
          P('Figure 4. KOI-2677. Curves: the star\'s speed predicted by Gaia\'s two orbit solutions (shaded: 68% range). Dots: our measurements from the 2013 spectra (about 1 km/s uncertainty). '
            'The drop between the two dates matches the prediction. The second point sits lower than the curves; the shading leaves out the 3.3 km/s uncertainty in Gaia\'s average '
            'speed for the system, so this is about a 1.5 sigma difference.', S),
