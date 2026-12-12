@@ -1,0 +1,16 @@
+star,M2,k,occ_depth_ppm_pred,depth_obs,orbit,b_occ,total_occ,b_transit,transit_misses
+KOI-2677,0.21,0.114,572,1600,RV,0.88,True,1.34,True
+KOI-2677,0.21,0.114,572,1600,astrometric (w+180),0.71,True,1.36,True
+KOI-2677,0.35,0.189,3274,1600,RV,0.96,False,1.46,True
+KOI-2677,0.35,0.189,3274,1600,astrometric (w+180),0.79,True,1.52,True
+KOI-2677,0.5,0.27,12558,1600,RV,1.04,False,1.58,True
+KOI-2677,0.5,0.27,12558,1600,astrometric (w+180),0.88,False,1.69,True
+KOI-5833,0.09,0.054,62,775,RV,0.6,True,1.21,True
+KOI-5833,0.09,0.054,62,775,astrometric (w+180),0.8,True,1.07,True
+KOI-5833,0.17,0.101,373,775,RV,0.65,True,1.32,True
+KOI-5833,0.17,0.101,373,775,astrometric (w+180),0.85,True,1.14,True
+KOI-5833,0.26,0.155,1458,775,RV,0.71,True,1.45,True
+KOI-5833,0.26,0.155,1458,775,astrometric (w+180),0.9,False,1.21,True
+KOI-5850,0.42,0.44,33407,1350,astrometric (w+180),1.42,False,2.75,True
+KOI-5850,0.6,0.628,134417,1350,astrometric (w+180),1.61,False,3.12,True
+KOI-5850,0.9,0.942,714448,1350,astrometric (w+180),1.92,False,3.73,True

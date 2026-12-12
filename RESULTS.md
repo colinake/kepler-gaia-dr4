@@ -95,3 +95,11 @@ Absolute RVs agree with Gaia mean RVs (6.6 +- 3.3, 14.9 +- 2.3, -42.1 +- 2.8).
 - Convention note: for both stars with RV orbits, the RV-orbit argument of periastron equals the astrometric one + 180 deg (307.9 vs 325; 221.7 vs 202.8).
 
 High-resolution imaging (`fig_ao_zoom.png`): Palomar/Keck AO (all three) and Gemini speckle (KOI-5833) show a single star within 1.5". Contrast limits about 2.4 mag at 0.15-0.2", about 4 mag at 0.3-0.4" (K band); speckle 4-5 mag at 0.1-1" (562 nm). Fainter stars several arcsec away in the KOI-5833 and KOI-5850 fields are resolved by Gaia.
+
+## What causes the dips: occultation of the red dwarf (12 Dec 2026)
+
+- Grazing-transit picture (red dwarf clips the front of the primary; scripts/17, `data/grazing_geometry.csv`): predicted durations 4 to 8 h for KOI-2677 and KOI-5833 against observed 10.2 and 12.3 h. Does not fit. Fits KOI-5850 (2.4 vs 1.8 h).
+- Which body is in front (scripts/18): from the Gaia RV orbit, the primary's RV is rising when the primary is in front (acceleration toward the centre of mass, away from us). The conjunction with the primary in front falls -14.7 d (68%: -32 to +2) from the KOI-2677 dips and -9.8 d (-19 to 0) from the KOI-5833 dips; the conjunction with the companion in front is +76 d and -118 d away. Primary-in-front is the closer conjunction in 95% and 100% of Monte Carlo draws. The RV-orbit sign convention is validated for KOI-2677 by the 2013 spectra (scripts/15).
+- Occultation picture (scripts/19, `data/occultation_consistency.csv`, blackbody fluxes, R ~ M for M dwarfs): the dip is the red dwarf's light disappearing behind the primary. Predicted depth 572 to 3,274 ppm for 0.21 to 0.35 Msun (KOI-2677, observed 1,600) and 373 to 1,458 ppm for 0.17 to 0.26 Msun (KOI-5833, observed 775). The observed durations need occultation impact parameters of 0.7 to 0.96, and the transit at the other conjunction then misses the star (b 1.1 to 1.7 > 1 + k) for every case tried, consistent with no dip seen there.
+- KOI-5850: no RV orbit; a grazing transit or a very grazing occultation (b about 1.4) both fit. Unresolved.
+- Caveats: the conjunction tests depend on the assumed DR4 t_periastron reference epoch (JD 2457936.875) and on the Gaia RV orbits; flux ratios are blackbody estimates (factor of 2 uncertain). A joint light-curve plus orbit fit is the proper test.
