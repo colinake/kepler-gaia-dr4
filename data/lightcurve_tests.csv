@@ -1,0 +1,4 @@
+koi,kic,n_transits,depth_ppm,oot_scatter_ppm,odd_ppm,even_ppm,odd_even_sigma,conj1_offset_d,conj2_offset_d,matched_conj_sigma,other_conj_kepler_phase,other_conj_phase_sigma,depth_in_other_conj_window_ppm,phase_scan_max_dip_ppm,phase_scan_max_dip_phase,phase_scan_scatter_ppm
+K02677.01,9958387,6,1006.8,135,1038±18,975±18,2.52,+1.4±7.5,+51.4±14.5,0.18,0.216,0.061,-1.2,47.900001525878906,0.222,15.5
+K05833.01,10850327,3,552.3,140,527±29,565±21,1.05,-8.6±14.8,-132.3±20.0,0.58,0.699,0.045,-0.2,215.8,0.43,55.7
+K05850.01,10991389,4,1239.0,380,1266±190,1228±120,0.17,-11.3±15.9,+74.8±31.4,0.71,0.247,0.092,-4.1,431.5,0.232,130.3

@@ -3,3 +3,4 @@ __pycache__/
 .ipynb_checkpoints/
 data/cache/
 data/dr4_tables.xml
+data/kepler_lc/

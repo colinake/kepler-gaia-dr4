@@ -47,3 +47,15 @@ Not yet checked: Gaia DR4 papers and the arXiv since 2026-12-02, SIMBAD bibliogr
 - Tables not yet pulled (archive errors or 60 s limit): `vari_eclipsing_binary`, `vari_planetary_transit`, `vari_summary`,
   `spurious_signal`, `bh_two_body_orbit`, `resolved_pair_orbit`, `optical_pair`, `rvs_two_body_orbit`.
 - 13% of matched hosts have more than one DR4 source per DR3 source; not analysed yet.
+
+## Update 12 Dec 2026: light-curve and physics checks on KOI-2677, 5833, 5850
+
+Scripts 06 to 08, figures `fig_three.png`, `fig_period_match.png`, writeup `writeup/three_kois.pdf`.
+
+- Gaia-predicted conjunction falls 1.4, 8.6, 11.3 d from the Kepler transit epoch (0.18, 0.58, 0.71 sigma). Assumes DR4 t_periastron is relative to JD 2457936.875.
+- Orbit tilts 90 ± 3, 90 ± 2, 87 ± 3 deg.
+- White-dwarf companion disfavored: self-lensing would brighten the star by 300 to 2,800 ppm and occultation would be only 50 to 185 ppm (`data/physics_checks.csv`); a dimming of 775 to 1,600 ppm is observed.
+- Observed durations (10.2, 12.3, 1.8 h) are shorter than a central crossing at the Gaia orbit size (10 to 25 h), consistent with grazing eclipses by a low-mass star.
+- No secondary eclipse found (about 45 ppm limit for KOI-2677). An early apparent detection at the predicted phase was look-elsewhere noise. Withdrawn.
+- Depth increase over time: an artifact of box averaging. Trapezoid fits give constant depth for KOI-5833 (chi2 0.2/2); KOI-2677 depth chi2 10.6/5 is marginal only. Withdrawn.
+- Literature (partial): no prior binary identification found; SIMBAD bibliography, the Villanova EB catalog, Morton 2016 and the ExoFOP note contents are not yet checked.

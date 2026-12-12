@@ -15,7 +15,9 @@ m4 = L('data/dr4_gaia_source_koi_hosts.parquet')
 nsrc = m4.groupby('kepid').source_id.nunique().rename('n_dr4_sources')
 best = (m4.assign(pm=~m4.probable_match.astype(bool), ad=m4.dmag34.abs())
           .sort_values(['kepid', 'pm', 'ad', 'sep34_mas']).groupby('kepid').head(1))
+best['source_id'] = best.source_id.astype('Int64')   # nullable int: a left join must not turn 19-digit ids into floats
 h = host.merge(best, on='kepid', how='left').merge(nsrc, on='kepid', how='left')
+assert str(h.source_id.dtype) == 'Int64' and h.source_id.dropna().isin(set(m4.source_id)).all(), 'DR4 id corrupted'
 
 def has(table, col=None):
     f = f'data/dr4_{table}.parquet'
