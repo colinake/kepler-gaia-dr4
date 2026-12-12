@@ -2,10 +2,12 @@
 Indexed ID joins in batches, to stay under the Gaia archive's 60 s anonymous limit."""
 import sys, pandas as pd
 sys.path.insert(0, 'scripts'); from tap import tap_query, GAIA
-tic = pd.read_csv('data/tic_for_koi_hosts.csv').dropna(subset=['GAIA'])
-tic['dr2'] = tic.GAIA.astype('int64')
+# Gaia source_ids are 19 digits (> 2**53): read them as text, never as float, or the last digits are silently lost.
+tic = pd.read_csv('data/tic_for_koi_hosts.csv', dtype={'GAIA': str}).dropna(subset=['GAIA'])
+tic['dr2'] = tic.GAIA.map(int).astype('int64')
+assert (tic.dr2.astype(str) == tic.GAIA).all(), 'Gaia DR2 id lost precision'
 up = tic[['KIC', 'dr2']].rename(columns={'KIC': 'kepid'})
-B = int(sys.argv[1]) if len(sys.argv) > 1 else 1000
+B = int(sys.argv[1]) if len(sys.argv) > 1 else 250
 
 def batched(df, q, name):
     out = []
