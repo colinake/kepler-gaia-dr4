@@ -59,3 +59,7 @@ Scripts 06 to 08, figures `fig_three.png`, `fig_period_match.png`, writeup `writ
 - No secondary eclipse found (about 45 ppm limit for KOI-2677). An early apparent detection at the predicted phase was look-elsewhere noise. Withdrawn.
 - Depth increase over time: an artifact of box averaging. Trapezoid fits give constant depth for KOI-5833 (chi2 0.2/2); KOI-2677 depth chi2 10.6/5 is marginal only. Withdrawn.
 - Literature (partial): no prior binary identification found; SIMBAD bibliography, the Villanova EB catalog, Morton 2016 and the ExoFOP note contents are not yet checked.
+
+## Update 12 Dec 2026 (later): Gaia DR4 spectroscopic orbits
+
+`gaiadr4.rvs_two_body_orbit` has independent RV orbits for KOI-2677 (P 237.7 ± 0.9 d, K 9.45 ± 3.36 km/s, e 0.26 ± 0.12) and KOI-5833 (P 440.8 ± 1.8 d, K 4.76 ± 2.28 km/s, e 0.51 ± 0.06). Implied m2 (scripts/12_rv_mass.py, `data/rv_mass.csv`): 0.35 (68%: 0.21 to 0.50) and 0.17 (0.09 to 0.26) Msun; 95% lower bounds 0.095 and 0.028 Msun. A 1 Jupiter-mass planet would give K of about 0.03 km/s. KOI-5850 has no RV orbit. TESS: only one predicted KOI-2677 transit (BTJD 2785.7, sector 54 QLP) falls in a TESS window; not yet examined.

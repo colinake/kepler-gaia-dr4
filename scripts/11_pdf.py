@@ -31,9 +31,10 @@ story = [P('Three Kepler "planet candidates" that Gaia says are orbiting stars',
            'You would expect about 0.4 such matches by chance (p &lt; 0.00005). One of the 10 was Kepler-1541 b, a "confirmed planet" that the Gaia team has already demoted. Finding it again '
            'with no prior knowledge is a good sign the method works. Five others are obvious eclipsing binaries. <b>Three are long-period, high-quality candidates with no published '
            'identification as binaries that we could find: KOI-2677.01, KOI-5833.01 and KOI-5850.01.</b>'),
-         P('<b>Our conclusion:</b> all three are most likely not planets. Each is probably a small star (a red dwarf, roughly 0.2 to 0.4 times the Sun\'s mass or more) on a tilted, '
-           'stretched orbit that clips the edge of its host star once per orbit. Confidence: moderate-to-high that they are not planets; moderate on the exact explanation.'),
-         Image('fig_period_match.png', width=5.2 * inch, height=4.5 * inch),
+         P('<b>Our conclusion:</b> all three are most likely not planets. For two of them, Gaia\'s spectrograph independently measured the star swinging back and forth on the same period, '
+           'which implies companions of about 0.35 and 0.17 solar masses. Each is probably a small red dwarf on a tilted, stretched orbit that clips the edge of its host star once per orbit. '
+           'Confidence: high that KOI-2677 and KOI-5833 are not planets, moderate-to-high for KOI-5850, moderate on the exact geometry.'),
+         Image('fig_period_match.png', width=4.2 * inch, height=3.63 * inch),
          P('Figure 1. Each dot is one Kepler KOI whose host star has a Gaia DR4 orbit. The diagonal line is "same period". Gray = already known false positives, which pile up on the line as '
            'expected. The circled orange and blue points sit on the line but are still listed as planets or planet candidates.', S),
          PageBreak(),
@@ -49,6 +50,7 @@ story = [P('Three Kepler "planet candidates" that Gaia says are orbiting stars',
                 ['Orbit shape (eccentricity)', '0.55 &plusmn; 0.12', '0.38 &plusmn; 0.06', '0.46 &plusmn; 0.12'],
                 ['Orbit tilt (90&deg; = edge-on)', '90 &plusmn; 3&deg;', '90 &plusmn; 2&deg;', '87 &plusmn; 3&deg;'],
                 ['Companion mass (Gaia, Suns)', '0.35 to 2.3', '0.20 to 1.8', '0.42 to 1.3'],
+                ['Gaia velocity swing', '9.5 &plusmn; 3.4 km/s', '4.8 &plusmn; 2.3 km/s', 'not measured'],
                 ['Size if it were a planet', '9.9 Earth radii', '6.0 Earth radii', '3.7 Earth radii'],
                 ['Kepler vetting score', '0.999 (very planet-like)', '0.94', 'none'],
                 ['Official status today', 'Candidate', 'Candidate', 'Candidate']],
@@ -80,9 +82,9 @@ story = [P('Three Kepler "planet candidates" that Gaia says are orbiting stars',
            'eclipsing-binary catalog, and the Morton et al. 2016 false-positive probabilities. Any of these could already flag them. <b>So "new" here means "not found in the sources we could reach."</b>'),
          ]
 if os.path.exists('writeup/other_obs.txt'):
-    story += [P('Other telescopes', H2)] + [P(l) for l in open('writeup/other_obs.txt').read().strip().split('\n\n')]
+    story += [P('Other data: Gaia spectroscopy and other telescopes', H2)] + [P(l) for l in open('writeup/other_obs.txt').read().strip().split('\n\n')]
 story += [P('What would settle it', H2),
-          *bullets(['A few radial-velocity measurements from a ground telescope spectrograph. A red-dwarf companion would make the star swing by several km/s; a planet would barely move it.',
+          *bullets(['A few radial-velocity measurements from a ground telescope spectrograph would confirm Gaia\'s velocity orbits. They would matter most for KOI-5850, which has none.',
                     'The ExoFOP spectra that already exist for all three stars may already show this.',
                     'A careful joint fit of Kepler light curves and Gaia orbits, which could pin down the companion\'s size and mass.']),
           P('Caveats', H2),
