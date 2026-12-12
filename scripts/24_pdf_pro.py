@@ -103,12 +103,12 @@ story = [P('KOI-2677.01, KOI-5833.01 and KOI-5850.01: Gaia DR4 orbits at the Kep
       'Precision: at ~0.1% per 30 min, ~4 h in eclipse plus ~2 h baseline gives a depth error near 600 ppm. In Ks the occultation prediction (3000&ndash;10900 ppm) then differs from an achromatic 1600 ppm by 2.5&ndash;9&sigma; per event, depending on m<sub>2</sub> and primary T<sub>eff</sub>. Ks = 12.14, J = 12.40 (KOI table) for KOI-2677; a 1.5&ndash;4 m telescope with a NIR imager is the right class.',
       'RVs: 6&ndash;8 epochs over one orbit at ~0.3 km/s (1.5 m class) would fix &omega; and T<sub>p</sub> independently of the DR4 epoch convention, test the conjunction assignment directly, and give KOI-5850 its first spectroscopic orbit (predicted K ~14 km/s from the astrometry).']),
  P('Caveats and gaps', H2),
- *bl(['The t_periastron reference epoch and RV &omega; convention were verified empirically on known EBs (above), not from the DR4 documentation.',
+ *bl(['The t_periastron reference epoch and RV &omega; convention were verified empirically on known EBs (above), and agree with Gaia Collaboration (2026, arXiv 2612.06171): epochs relative to J2017.5, astrometric &omega; refers to the photocentre orbit, node restricted to a 180&deg; range.',
       'Flux ratios and colour predictions use blackbodies and R ~ M for the M dwarfs, and the occultation-depth test above used T<sub>eff,1</sub> = 6150 K for KOI-2677 (a 5185 K primary would raise the predicted Kepler-band depth); a joint fit of the Kepler light curves with both DR4 orbits (and a proper M-dwarf SED) is the right next analysis.',
       'Each DR4 RV amplitude is only 2&ndash;3&times; its error; the case rests on the independent period agreement and, for KOI-2677, the archival RVs.',
       'KOI-5850: one archival RV (&minus;41.1 km/s vs DR4 mean &minus;42.1 ' + pm + ' 2.8) is 2.5&ndash;3&sigma; from the astrometric-orbit prediction (' + pm + '8.3 km/s about &gamma;). Unresolved; a planet with a spurious DR4 orbit is not excluded.',
       'Not checked (blocked from our environment): Morton et al. 2016 FPPs, the Kepler certified false-positive table, the Villanova Kepler EB catalogue, SIMBAD bibliography, ExoFOP observing notes '
-      '(five for KOI-2677, two for KOI-5833), ZTF, VizieR (LAMOST/APOGEE). Not found in the NASA Exoplanet Archive notes, arXiv name searches, or DR4 papers we read.',
+      '(five for KOI-2677, two for KOI-5833), ZTF, VizieR (LAMOST/APOGEE). Not found in the NASA Exoplanet Archive notes, arXiv name searches, or the DR4 papers arXiv 2612.06171 (cross-matched against confirmed planets only) and 2612.16695.',
       'Earlier claims from this project that did not hold up and were withdrawn: a secondary eclipse in KOI-2677, depth evolution, and a grazing-transit interpretation.']),
 ]
 SimpleDocTemplate('writeup/technical_summary.pdf', pagesize=letter, leftMargin=.6 * inch, rightMargin=.6 * inch, topMargin=.55 * inch, bottomMargin=.55 * inch,

@@ -126,7 +126,7 @@ story = [P('Three Kepler "planet candidates" that Gaia says are orbiting stars',
            'with realistic red-dwarf values it fits equally well.', S),
          P('Has anyone already found this?', H2),
          P('Not that we could find. The NASA Exoplanet Archive still lists all three as planet candidates. None is in the recent Gaia DR4 papers we read (including the Gaia self-lensing binary '
-           'paper, arXiv 2612.16695), arXiv searches by name, or the Skydex open findings list. KOI-5833 appears in exoplanet.eu as a candidate from Planet Hunters. ExoFOP lists no known stellar companions '
+           'paper, arXiv 2612.16695, and the Gaia team\'s companion paper, arXiv 2612.06171, which compared Gaia\'s orbits with confirmed planets only), arXiv searches by name, or the Skydex open findings list. KOI-5833 appears in exoplanet.eu as a candidate from Planet Hunters. ExoFOP lists no known stellar companions '
            'for any of the three; we could not read its observers\' notes (five for KOI-2677, two for KOI-5833). Places we could not reach from our setup: SIMBAD\'s bibliography, the Villanova Kepler '
            'eclipsing-binary catalog, and the Morton et al. 2016 false-positive probabilities. Any of these could already flag them. <b>So "new" here means "not found in the sources we could reach."</b>'),
          ]
