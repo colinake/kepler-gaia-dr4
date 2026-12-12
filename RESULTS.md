@@ -103,3 +103,26 @@ High-resolution imaging (`fig_ao_zoom.png`): Palomar/Keck AO (all three) and Gem
 - Occultation picture (scripts/19, `data/occultation_consistency.csv`, blackbody fluxes, R ~ M for M dwarfs): the dip is the red dwarf's light disappearing behind the primary. Predicted depth 572 to 3,274 ppm for 0.21 to 0.35 Msun (KOI-2677, observed 1,600) and 373 to 1,458 ppm for 0.17 to 0.26 Msun (KOI-5833, observed 775). The observed durations need occultation impact parameters of 0.7 to 0.96, and the transit at the other conjunction then misses the star (b 1.1 to 1.7 > 1 + k) for every case tried, consistent with no dip seen there.
 - KOI-5850: no RV orbit; a grazing transit or a very grazing occultation (b about 1.4) both fit. Unresolved.
 - Caveats: the conjunction tests depend on the assumed DR4 t_periastron reference epoch (JD 2457936.875) and on the Gaia RV orbits; flux ratios are blackbody estimates (factor of 2 uncertain). A joint light-curve plus orbit fit is the proper test.
+
+## Dip-shape test (scripts 20, 21; data/shape_test*.csv; fig_shape_*.png)
+
+Physical models fitted to all Kepler dips (per-event times free, quadratic detrending, 29.4-min supersampling):
+occultation (companion hidden behind primary, flat bottom) vs transit (dark body in front of limb-darkened primary, grazing allowed).
+
+Unconstrained fits, chi2 (lower is better):
+
+| | occultation | transit, LD fixed | transit, LD free | N points |
+|---|---|---|---|---|
+| KOI-2677 | 564.9 | 569.4 | 568.3 | 578 |
+| KOI-5833 | 328.5 | 329.7 | 330.5 | 340 |
+| Kepler-11 g (control, planet, SNR 83) | 1338.0 | 1329.5 | 1329.6 | 974 |
+| Kepler-1662 c (control, planet, SNR 53) | 425.9 | 429.3 | 425.9 | 396 |
+
+The high-SNR control prefers transit by about 8.5; the lower-SNR control cannot tell. KOI-2677 leans to occultation by 3 to 4.5; KOI-5833 is about even. Unconstrained occultation fits for the targets use unphysical values (k about 0.38-0.44, no M-dwarf limb darkening).
+
+With the companion size fixed to a red dwarf of the Gaia mass (k = M2/R1, M-dwarf linear LD 0.5 or 0.7): occultation chi2 567-570 (KOI-2677) and 330 (KOI-5833), equal to the best transit fits; grazing red dwarf in front 582-584 and 338-339 (V shape, disfavored). Bias check on Kepler-11 g: same constrained comparison gives occultation 1340 vs grazing 1474, so this part only shows the dip is U- not V-shaped. It rules out a grazing red dwarf in front; it cannot separate an occultation from a small dark body in front (excluded instead by the Gaia mass).
+
+Sky speed implied by the fits (R1 / tau) vs Gaia orbit at the conjunctions:
+KOI-2677: occultation needs 43-70 km/s (M2 0.21-0.50; 57 at 0.35); Gaia predicts 49 (RV orbit) to 62 (astrometric) at the primary-in-front conjunction. Grazing red dwarf in front needs about 22; Gaia predicts 32 at the companion-in-front conjunction.
+KOI-5833: occultation needs 25-43 (34 at 0.17); Gaia predicts 37-47. Grazing in front needs 13-16; Gaia predicts 23-28.
+Verdict: consistent with occultation, not proof. Decisive tests remain infrared photometry of a dip or more RVs.
