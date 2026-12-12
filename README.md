@@ -5,7 +5,7 @@ to find planet candidates whose host star DR4 now shows to be a binary, to have 
 otherwise not what the Kepler pipeline assumed.
 
 ## Status
-Work in progress. Nothing here is a claim yet.
+Work in progress. Nothing here is a confirmed claim. See RESULTS.md for leads and what has been checked.
 
 ## Pipeline
 | Step | Script | What it does | Output |
@@ -13,6 +13,11 @@ Work in progress. Nothing here is a claim yet.
 | 0 | (curl) | KOI cumulative table from the NASA Exoplanet Archive (9,564 KOIs, 8,214 host stars) | `data/koi_cumulative.csv` |
 | 0 | `scripts/00_tic_ids.py` | KIC → TIC v8.2 → Gaia DR2 source_id via MAST. Drops TIC rows flagged SPLIT/ARTIFACT/DUPLICATE | `data/tic_for_koi_hosts.csv` |
 | 2 | `scripts/02_ids_to_dr4.py` | DR2 → DR3 (`gaiadr3.dr2_neighbourhood`) → DR4 (`gaiadr4.dr3_neighbourhood`) + `gaiadr4.gaia_source` columns | `data/map_dr2_dr3.parquet`, `data/dr4_gaia_source_koi_hosts.parquet` |
+
+| 3 | `scripts/03_dr4_flags.py`, `scripts/03b_orbit_tables.py` | Pull DR4 NSS, exoplanet and multiplicity tables for every matched source | `data/dr4_*.parquet` |
+| 4 | `scripts/04_summary.py` | One row per host with every DR4 flag; flag rates by Kepler disposition | `data/host_flags.parquet` |
+
+Findings so far: see [`RESULTS.md`](RESULTS.md).
 
 `scripts/tap.py` is a small TAP client that goes through an HTTPS proxy. astroquery's Gaia module opens its own
 sockets and does not.

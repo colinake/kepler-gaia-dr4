@@ -1,0 +1,49 @@
+# Results so far (2026-12-12)
+
+Nothing here is a confirmed claim. These are leads with the checks done so far listed.
+
+## 1. Match coverage
+- 8,214 KOI host stars → 8,004 with a clean TIC row and Gaia DR2 id → 8,002 matched to a Gaia DR4 source.
+- Path: KIC → TIC v8.2 (MAST) → DR2 → `gaiadr3.dr2_neighbourhood` → `gaiadr4.dr3_neighbourhood`.
+- 210 hosts unmatched (no clean TIC row or no DR2 id).
+
+## 2. Controls: DR4 non-single-star rates by Kepler disposition (host level)
+| DR4 flag | Confirmed (1,946) | Candidate (1,598) | False positive (4,458) |
+|---|---|---|---|
+| Two-body orbit (`nss_two_body_orbit`) | 0.7% | 5.1% | 14.4% |
+| Any NSS / RV multiple solution | 6.1% | 14.7% | 24.9% |
+| RUWE > 1.4 | 6.2% | 8.2% | 9.1% |
+
+DR4 orbits are about 20x more common for known false positives than for confirmed planets, and candidates sit in between.
+Caveat: confirmed status partly relied on earlier Gaia RUWE screening, so the confirmed column is not a clean control.
+
+## 3. Gaia orbital period equal to the Kepler transit period
+For non-false-positive KOIs whose host has a DR4 two-body orbit (114 KOI-orbit pairs), 10 have |P_Gaia/P_KOI − 1| < 2%.
+Shuffling Gaia periods across hosts gives 0.43 expected; 0 of 20,000 shuffles reach 10. These matches are physical.
+
+| KOI | Kepler disp. | Score | P_KOI (d) | P_Gaia (d) | Rp (R⊕) | Gaia solution | Signif. | M2 lower (M☉) | Status elsewhere |
+|---|---|---|---|---|---|---|---|---|---|
+| K04024.01 (Kepler-1541 b) | CONFIRMED | 0.99 | 8.4069 | 8.4060 ± 0.0027 | 1.95 | SB1 | 8.4 | 0.37 | **Already demoted** by the Exoplanet Archive: companion reclassified as a white dwarf (Gaia Collaboration 2026). Blind recovery = pipeline check. |
+| K02677.01 | CANDIDATE | 0.999 | 237.79 | 237.28 ± 0.73 | 9.9 | Astrometric orbit | 10.6 | 0.35 (upper 2.3) | Archive: Candidate, no note |
+| K05833.01 | CANDIDATE | 0.94 | 440.17 | 441.2 ± 1.8 | 6.0 | Astrometric orbit | 29.0 | 0.20 (upper 1.8) | Archive: Candidate, no note |
+| K05850.01 | CANDIDATE | — | 303.23 | 304.8 ± 1.7 | 3.7 | Astrometric orbit | 14.4 | 0.42 (upper 1.3) | Archive: Candidate, no note |
+| K03787.01 | CANDIDATE | 0.00 | 141.73 | 142.2 ± 0.6 | 10.3 | Astrometric orbit | 7.6 | 0.13 (upper 1.2) | Archive: Candidate, no note |
+| K05284.01 | CANDIDATE | 0.96 | 389.32 | 388.5 ± 2.3 | 27.6 | Orbital, poorly constrained | 1.0 | — | Archive: Candidate, no note |
+| K01154.01 | CANDIDATE | 0.87 | 6.8108 | 6.8106 ± 0.0008 | 26.1 | SB1 | 12.6 | 0.36 | Archive: Candidate, no note |
+| K05156.01 | CANDIDATE | — | 1.6803 | 1.6803 ± 0.0001 | 30.9 | SB1 | 19.8 | 0.55 | Archive: Candidate, no note |
+| K06068.01 | CANDIDATE | 0.00 | 6.1503 | 6.1509 ± 0.0003 | 100 | SB1 | 42.5 | 0.30 | Archive: Candidate, no note |
+
+Reading: in every case Gaia's companion is at least 0.13–0.55 M☉, i.e. a star or white dwarf, not a planet, orbiting at the
+transit period. Simplest interpretation: these 8 candidates are stellar companions (grazing/diluted eclipsing binaries or
+white-dwarf companions), so they should be false positives. The three long-period, small-radius ones (K02677.01, K05833.01,
+K05850.01) are the interesting cases: a 4–10 R⊕ dip from a ≥0.2 M☉ companion needs either a grazing M-dwarf eclipse or a
+compact (white dwarf) companion, as for Kepler-1541. Which one is not yet tested.
+
+Checked: Exoplanet Archive overview pages (all still "Candidate Planet" on 2026-12-12); Skydex merged findings (none).
+Not yet checked: Gaia DR4 papers and the arXiv since 2026-12-02, SIMBAD bibliography, ExoFOP notes, Kepler light curves
+(secondary eclipse, odd/even depth, shape), DR4 flux ratio (luminous vs dark companion).
+
+## 4. Known gaps
+- Tables not yet pulled (archive errors or 60 s limit): `vari_eclipsing_binary`, `vari_planetary_transit`, `vari_summary`,
+  `spurious_signal`, `bh_two_body_orbit`, `resolved_pair_orbit`, `optical_pair`, `rvs_two_body_orbit`.
+- 13% of matched hosts have more than one DR4 source per DR3 source; not analysed yet.

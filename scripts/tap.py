@@ -22,6 +22,6 @@ def tap_query(url, adql, upload_df=None, upload_name='hosts', poll=5, timeout=36
     if ph != 'COMPLETED':
         raise RuntimeError(requests.get(job + '/error', timeout=60).text[:2000] or requests.get(job, timeout=60).text[:2000])
     res = requests.get(job + '/results/result', timeout=600)
-    return parse_single_table(io.BytesIO(res.content)).to_table().to_pandas()
+    return parse_single_table(io.BytesIO(res.content), verify='ignore').to_table().to_pandas()
 
 GAIA = 'https://gea.esac.esa.int/tap-server/tap'
