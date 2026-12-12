@@ -27,7 +27,7 @@ for name in sys.argv[1:] if len(sys.argv) > 1 and sys.argv[1] != 'none' else CAS
         for kind, uM in [('occultation', 0.5), ('occultation', 0.7), ('transit_fixedLD', None)]:
             r = fit_fixed(kind, t, f, e, ev, tcs, k.koi_duration, k.koi_depth * 1e-6, ld, kk, uM)
             b, ltau = r.x[nev:nev + 2]
-            v = R1 * 6.957e5 / (np.exp(ltau) * 3600)
+            v = R1 * 6.957e5 / (np.exp(ltau) * 86400)   # tau is in days
             rows.append(dict(target=name, M2=m2, k=round(kk, 3), model=kind + (f' uM={uM}' if uM is not None else ''), chi2=round(2 * r.cost, 1),
                              b=round(b, 3), sky_speed_kms=round(v, 1), F2=round(r.x[nev + 3], 5) if kind == 'occultation' else None))
             print(rows[-1], flush=True)

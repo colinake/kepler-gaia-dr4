@@ -126,3 +126,10 @@ Sky speed implied by the fits (R1 / tau) vs Gaia orbit at the conjunctions:
 KOI-2677: occultation needs 43-70 km/s (M2 0.21-0.50; 57 at 0.35); Gaia predicts 49 (RV orbit) to 62 (astrometric) at the primary-in-front conjunction. Grazing red dwarf in front needs about 22; Gaia predicts 32 at the companion-in-front conjunction.
 KOI-5833: occultation needs 25-43 (34 at 0.17); Gaia predicts 37-47. Grazing in front needs 13-16; Gaia predicts 23-28.
 Verdict: consistent with occultation, not proof. Decisive tests remain infrared photometry of a dip or more RVs.
+
+## Colour predictions, TESS tension, observability (2026-12-12)
+- Occultation depth by band, scaled to the Kepler depth (blackbody, `data/band_depths.csv`): KOI-2677 Ks 3,000-10,900 ppm (1.9-6.8x Kepler), TESS band 1,900-2,640 ppm; KOI-5833 Ks 4,150-8,380 ppm. A transit stays near the Kepler depth.
+- Primary Teff disagrees between catalogs for KOI-2677: 5185 K (KOI DR25) vs 6140 K (TIC v8.2). Earlier scripts used 6150 K. The cooler value lowers the IR contrast (Ks 1.9-4.4x) and would raise the predicted Kepler-band occultation depth.
+- TESS S54 (one KOI-2677 event): 1,100 +- 730 ppm vs 1,900-2,640 predicted for occultation, a 1-2 sigma tension; 0.7 sigma from an achromatic 1,600 ppm. Mild evidence against the occultation picture.
+- Fixed: sky-plane speeds in script 21 were 24x too large (tau in days divided by 3600); CSV corrected.
+- Observability (alt > 30 deg, Sun < -12 deg): KOI-2677 2027-10-09 11:59 UT: Mauna Kea ingress, Hanle/Mt Abu egress. 2028-06-03 06:52 UT: La Palma ingress, Mauna Kea egress (best). KOI-5833 2028-05-14 11:52 UT: East Asia egress. T14 ~10-12 h, so full coverage needs two sites.
