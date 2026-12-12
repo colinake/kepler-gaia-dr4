@@ -5,3 +5,5 @@ data/cache/
 data/dr4_tables.xml
 data/kepler_lc/
 data/tess/
+data/exofop/*/files.zip
+data/exofop/*/files/
