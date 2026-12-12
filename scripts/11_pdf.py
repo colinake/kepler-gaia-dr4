@@ -22,7 +22,7 @@ def table(rows, widths):
     return t
 
 story = [P('Three Kepler "planet candidates" that Gaia says are orbiting stars', H1),
-         P('A hobby project using public NASA Kepler and ESA Gaia DR4 data. 12 December 2026, updated after the archival-spectra checks. Code and data: github.com/colinake/kepler-gaia-dr4', S),
+         P('A hobby project using public NASA Kepler and ESA Gaia DR4 data. 12 December 2026, updated after the archival-spectra and dip-shape checks. Code and data: github.com/colinake/kepler-gaia-dr4', S),
          P('The short version', H2),
          P('Kepler watched about 150,000 stars from 2009 to 2013 and flagged thousands of tiny, repeating dips in brightness as possible planets ("Kepler Objects of Interest", or KOIs). '
            'In December 2026 the Gaia mission released DR4, which measures how stars wobble on the sky. If a star wobbles with exactly the same period as its Kepler dip, '
@@ -33,7 +33,9 @@ story = [P('Three Kepler "planet candidates" that Gaia says are orbiting stars',
            'identification as binaries that we could find: KOI-2677.01, KOI-5833.01 and KOI-5850.01.</b>'),
          P('<b>Our conclusion:</b> all three are most likely not planets. For two of them, Gaia\'s spectrograph independently measured the star swinging back and forth on the same period, '
            'which implies companions of about 0.35 and 0.17 solar masses. For KOI-2677, two older spectra from 2013 (McDonald Observatory and Keck) also show the star\'s speed '
-           'dropping by about 8 km/s in 26 days, in line with Gaia\'s orbit. Each companion is probably a small red dwarf on a tilted, stretched orbit that clips the edge of its host star once per orbit. '
+           'dropping by about 8 km/s in 26 days, in line with Gaia\'s orbit. <b>What we think is happening:</b> each bright star has a small red dwarf companion on a stretched, nearly edge-on orbit. '
+           'The Kepler dip is the red dwarf\'s own faint light disappearing as it passes <i>behind</i> the bright star. Half an orbit later it passes the near side '
+           'farther out and misses the star entirely, so there is never a second dip. That is why these systems looked so much like planets. '
            '<b>Confidence that each is not a planet: KOI-2677 high, KOI-5833 high, KOI-5850 moderate.</b> KOI-5850 has the weakest case: no velocity orbit from Gaia, and its one archival '
            'spectrum disagrees mildly with Gaia\'s orbit.'),
          Image('fig_period_match.png', width=3.5 * inch, height=3.03 * inch),
@@ -70,10 +72,9 @@ story = [P('Three Kepler "planet candidates" that Gaia says are orbiting stars',
              '<b>Is the orbit seen edge-on?</b> Yes, all three tilts are within a few degrees of 90&deg;, which is what you need for anything to pass in front of the star. (High confidence.)',
              '<b>Could the companion be a white dwarf (a small, dead star)?</b> Probably not. At these distances a white dwarf in front of the star would act as a lens and make the star '
              '<i>brighter</i> by about 300 to 2,800 ppm, and it is too small to block much light. We see dimming. (High confidence.)',
-             '<b>Is the dip shaped like a planet transit?</b> Partly. The dips are shorter than a full crossing would take at these orbit sizes (we expect 10 to 25 hours; KOI-5850 lasts only 1.8 hours). '
-             'Short, V-ish dips are what you get when a body only clips the edge of the star. (Moderate confidence.)',
-             '<b>Is there a second, smaller dip half an orbit later?</b> None found, down to about 45 ppm for KOI-2677. A faint red dwarf behind a much brighter star would be hard to see, so this does not rule it out. '
-             '(Moderate confidence it is consistent.)',
+             '<b>How long do the dips last?</b> KOI-5850\'s 1.8-hour dip is far too short for a full crossing, so something only clips the edge of the star. KOI-2677 (10 h) and KOI-5833 (12 h) are '
+             '<i>too long</i> for a red dwarf clipping the front of the star (4 to 8 h expected). That mismatch is what led to the explanation in the next section.',
+             '<b>Is there a second dip half an orbit later?</b> None found, down to about 45 ppm for KOI-2677. In the explanation below, none is expected.',
              '<b>Do the dips change over time?</b> Our first quick look suggested they were getting deeper. A proper fit showed that was mostly an artifact of our method. KOI-5833 is steady; KOI-2677 '
              'varies slightly (about a 1-in-16 chance of being noise). We are not claiming any change.',
          ]),
@@ -92,14 +93,32 @@ story = [P('Three Kepler "planet candidates" that Gaia says are orbiting stars',
              'away from its average on that date. That is a 2.5 to 3 sigma disagreement. It could be noise, or a sign that Gaia\'s orbit for this faint star is less reliable. One new spectrum would settle it.',
              '<b>Sharp images:</b> adaptive-optics images (all three) and Gemini speckle images (KOI-5833) show a single star within 1.5 arcseconds. Combined with Kepler\'s own image-shift test, '
              'which found no significant shift for any of them, the dips appear to come from the target stars rather than a neighbor.',
-             '<b>Kepler\'s own fits agree:</b> the Kepler pipeline already fit KOI-2677 and KOI-5833 as barely touching the edge of the star (impact parameter 0.95). For KOI-5850, the planet '
-             'fit only worked by assuming a star about 300 times denser than a Sun-like star can be, a sign that the simple planet model is wrong. KOI-5850 was also not detected again by the final Kepler '
-             'pipeline in 2017.',
+             '<b>Kepler\'s own planet fits were strained:</b> to fit KOI-2677 and KOI-5833 as planets, the Kepler pipeline needed the object to barely touch the edge of the star (impact parameter 0.95). For KOI-5850, the planet fit only worked by assuming a star about 300 times denser than a Sun-like star can be, a sign that the simple planet model is wrong. KOI-5850 was also not detected again by the final Kepler pipeline in 2017.',
          ]),
          Image('fig_rv_2677.png', width=5.4 * inch, height=2.93 * inch),
          P('Figure 3. KOI-2677. Curves: the star\'s speed predicted by Gaia\'s two orbit solutions (shaded: 68% range). Dots: our measurements from the 2013 spectra (about 1 km/s uncertainty). '
            'The drop between the two dates matches the prediction. The second point sits lower than the curves; the shading leaves out the 3.3 km/s uncertainty in Gaia\'s average '
            'speed for the system, so this is about a 1.5 sigma difference.', S),
+         P('What is causing the dips?', H2),
+         P('For KOI-2677 and KOI-5833 our best explanation is an <b>occultation</b>: the dip is the red dwarf companion\'s light being blocked as it passes behind the bright star. '
+           'The red dwarf supplies roughly 0.1% of the system\'s light, so hiding it dims the system by about 0.1%, which is what makes it look like a planet. On the other side of the '
+           'stretched orbit the red dwarf passes farther out and misses the star, so Kepler never saw it cross in front. Every check we could run points the same way:'),
+         table([['Test', 'KOI-2677', 'KOI-5833', 'What it says'],
+                ['Which star is in front at the time of the dips (from Gaia\'s velocity orbit: the front star\'s speed is rising)', 'Bright star in front (dips within ~15 d; the other way round is 76 d off)',
+                 'Bright star in front (within ~10 d; the other way round is 118 d off)', 'Supports'],
+                ['Red dwarf\'s share of the light vs dip depth (rough estimate)', '570 to 3,300 ppm vs 1,600 observed', '370 to 1,500 ppm vs 775 observed', 'Supports'],
+                ['Dip length', 'Fits; red dwarf in front would give 4 to 8 h, not 10', 'Fits; in front would give 4 to 8 h, not 12', 'Supports'],
+                ['Red dwarf misses the star half an orbit later', 'Yes in every case tried', 'Yes in every case tried', 'Consistent'],
+                ['Dip shape (flat vs curved bottom)', 'U-shaped; slightly prefers "hidden behind"', 'U-shaped; can\'t tell', 'Consistent, not decisive'],
+                ['Speed across the sky implied by the dip vs Gaia\'s orbit', 'Needs 43 to 70 km/s; Gaia: 49 to 62', 'Needs 25 to 43 km/s; Gaia: 37 to 47', 'Supports']],
+               [2.0 * inch, 1.7 * inch, 1.7 * inch, 1.1 * inch]),
+         P('Confidence in the occultation explanation: moderate-to-high. Each test leans on Gaia\'s orbits and on rough star sizes. To check the dip-shape test, we ran it on two '
+           'confirmed planets: it correctly preferred a planet for the clearer one and could not decide for the fainter one, so it is a weak test at this signal level. '
+           'KOI-5850 remains unresolved: without a Gaia velocity orbit we cannot tell which star is in front, and a planet with a faulty Gaia orbit is not ruled out.', S),
+         Image('fig_shape_koi2677.png', width=4.6 * inch, height=3.94 * inch),
+         P('Figure 4. KOI-2677, all six Kepler dips stacked. The two models (red dwarf hidden behind the star; something passing in front) are almost indistinguishable, '
+           'so the dip shape alone cannot decide between them. The other tests in the table above can. The fitted "hidden behind" curve shown uses free parameters; '
+           'with realistic red-dwarf values it fits equally well.', S),
          P('Has anyone already found this?', H2),
          P('Not that we could find. The NASA Exoplanet Archive still lists all three as planet candidates. None is in the recent Gaia DR4 papers we read (including the Gaia self-lensing binary '
            'paper, arXiv 2612.16695), arXiv searches by name, or the Skydex open findings list. KOI-5833 appears in exoplanet.eu as a candidate from Planet Hunters. ExoFOP lists no known stellar companions '
@@ -109,13 +128,17 @@ story = [P('Three Kepler "planet candidates" that Gaia says are orbiting stars',
 if os.path.exists('writeup/other_obs.txt'):
     story += [P('Other data: Gaia spectroscopy and other telescopes', H2)] + [P(l) for l in open('writeup/other_obs.txt').read().strip().split('\n\n')]
 story += [P('What would settle it', H2),
-          *bullets(['One or two new velocity measurements of KOI-5850 from a ground telescope spectrograph. Gaia\'s orbit predicts swings of about 14 km/s, easy to see. '
-                    'This is the single most useful observation left.',
+          *bullets(['<b>Watch a dip in infrared light.</b> If the red dwarf is being hidden, the dip should be roughly 3 to 4 times deeper in the near-infrared (K band, about 0.6%) than '
+                    'in Kepler\'s light, because red dwarfs are relatively bright in the infrared. If something passes in front, the depth stays about the same. A 1.5 to 4 m telescope '
+                    'with an infrared camera could settle it in one night. Next well-placed dips: KOI-2677 on 9 October 2027 (about 12:00 UT, &plusmn;1 h, lasts 11 h) and KOI-5833 on 14 May 2028.',
+                    '<b>More speed measurements.</b> Six to eight spectra per star over one orbit, from a 1.5 m-class telescope, would pin down which star is in front at the time of each dip '
+                    'and give KOI-5850 its first velocity orbit (Gaia predicts swings of about 14 km/s).',
                     'A check of the Morton et al. 2016 false-positive probabilities and the Villanova eclipsing-binary catalog, which we could not reach.',
-                    'A careful joint fit of Kepler light curves and Gaia orbits, which could pin down the companion\'s size and mass.']),
+                    'A joint fit of the Kepler light curves and both Gaia orbits, which would give the red dwarfs\' masses, sizes and brightness directly.']),
           P('Caveats', H2),
           P('This was done by one hobbyist with an AI assistant over a couple of days, using public data. It has not been reviewed by a professional astronomer. Our first look made two claims '
-            '(a second eclipse and dips getting deeper) that did not hold up under closer checks and have been withdrawn. Every number here can be reproduced from the code on GitHub.', S)]
+            '(a second eclipse and dips getting deeper) that did not hold up under closer checks and have been withdrawn. An earlier version of this report said the red dwarf '
+            'clips the front of the star; the dip lengths ruled that out for KOI-2677 and KOI-5833. Every number here can be reproduced from the code on GitHub.', S)]
 
 SimpleDocTemplate('writeup/three_kois.pdf', pagesize=letter, leftMargin=.8 * inch, rightMargin=.8 * inch, topMargin=.7 * inch, bottomMargin=.7 * inch,
                   title='Three Kepler planet candidates that Gaia says are orbiting stars').build(story)
