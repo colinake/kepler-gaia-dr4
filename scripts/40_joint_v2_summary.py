@@ -18,8 +18,8 @@ for name in ['KOI-2677', 'KOI-5833']:
     s = System2(name); best = {}
     for hyp in ['OCC', 'TR']:
         zs = [np.load(f) for f in sorted(glob.glob(f'data/joint_v2_{name}_{hyp}_s*.npz'))]
-        ch = np.concatenate([z['chain'].reshape(-1, 12) for z in zs]); lp = np.concatenate([z['logp'].ravel() for z in zs])
-        top = ch[np.argsort(-lp)[:5]]
+        # best 4 points from each seed's chain, so every mode a seed found gets re-optimized
+        top = np.concatenate([z['chain'].reshape(-1, 12)[np.argsort(-z['logp'].ravel())[:4]] for z in zs])
         for v, use in VAR.items():
             L = -np.inf
             for x in top:
