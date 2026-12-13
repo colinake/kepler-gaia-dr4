@@ -1,33 +1,91 @@
 # Kepler × Gaia DR4
 
-Cross-matching every Kepler Object of Interest (KOI) host star against Gaia Data Release 4 (released 2026-12-02),
-to find planet candidates whose host star DR4 now shows to be a binary, to have an unseen companion, or to be
-otherwise not what the Kepler pipeline assumed.
+A hobby project, done with an AI assistant (Anthropic's Claude), that cross-matches every Kepler Object of
+Interest (KOI) host star against Gaia Data Release 4 (released December 2026). The goal is to find Kepler
+planet candidates whose host star Gaia now shows to have a stellar companion at the planet's period.
 
-## Status
-Work in progress. Nothing here is a confirmed claim. See RESULTS.md for leads and what has been checked.
+**Status: not peer reviewed. Critique is very welcome.** Please open an issue, especially on the weak spots below.
+All code was written with an AI assistant and has not been independently reviewed by a person.
 
-## Pipeline
-| Step | Script | What it does | Output |
-|---|---|---|---|
-| 0 | (curl) | KOI cumulative table from the NASA Exoplanet Archive (9,564 KOIs, 8,214 host stars) | `data/koi_cumulative.csv` |
-| 0 | `scripts/00_tic_ids.py` | KIC → TIC v8.2 → Gaia DR2 source_id via MAST. Drops TIC rows flagged SPLIT/ARTIFACT/DUPLICATE | `data/tic_for_koi_hosts.csv` |
-| 2 | `scripts/02_ids_to_dr4.py` | DR2 → DR3 (`gaiadr3.dr2_neighbourhood`) → DR4 (`gaiadr4.dr3_neighbourhood`) + `gaiadr4.gaia_source` columns | `data/map_dr2_dr3.parquet`, `data/dr4_gaia_source_koi_hosts.parquet` |
+## Main result
 
-| 3 | `scripts/03_dr4_flags.py`, `scripts/03b_orbit_tables.py` | Pull DR4 NSS, exoplanet and multiplicity tables for every matched source | `data/dr4_*.parquet` |
-| 4 | `scripts/04_summary.py` | One row per host with every DR4 flag; flag rates by Kepler disposition | `data/host_flags.parquet` |
+KOI-2677.01 (P = 237.8 d) and KOI-5833.01 (P = 440.2 d) have Gaia DR4 astrometric **and** RVS orbits at
+the Kepler period. Those orbits imply companions of about 0.39 and 0.22 solar masses: stars, not planets.
 
-Findings so far: see [`RESULTS.md`](RESULTS.md).
+Our interpretation: each Kepler dip is the **occultation** of an M-dwarf companion (it passes behind the primary
+and its light is blocked). The transit at the other conjunction misses because the orbit is eccentric.
 
-`scripts/tap.py` is a small TAP client that goes through an HTTPS proxy. astroquery's Gaia module opens its own
-sockets and does not.
+| Evidence | Where |
+|---|---|
+| 9 KOIs (10 KOI-orbit pairs) have Gaia periods within 2% of the Kepler period; 0.43 pairs expected by chance | `scripts/05`, RESULTS.md §3 |
+| Archival 2013 spectra show KOI-2677's velocity dropping 8 km/s in 26 d, as the Gaia orbit predicts | `scripts/14-16` |
+| Using DR4 conventions checked on ~180 known Kepler eclipsing binaries, the dips fall at the primary-in-front conjunction | `scripts/18, 26-28` |
+| Joint fit of the Kepler light curve plus the Gaia orbits favours occultation over transit by Δln L = 60 and 103 | `scripts/32-33` |
+| Prediction: the dip is 3 to 6 times deeper in the K<sub>s</sub> band (0.55% and 0.48%) | `scripts/22, 33` |
 
-## Known gaps and choices
-- Positional cone joins against DR3/DR4 exceed the Gaia archive's 60 s anonymous limit even for 50 stars, so matching
-  goes through catalog IDs instead.
-- 195 of 8,214 KOI hosts have no clean TIC row; 15 more have no DR2 id. These 210 are not matched yet.
+Confidence that the companions are stars: high. Confidence in the occultation interpretation: moderate to high.
+The decisive test is near-infrared photometry of a dip (next KOI-2677 events: 2027-10-09 and 2028-06-03).
+
+A third match, **KOI-5850.01**, has no Gaia RVS orbit and is unresolved.
+
+Write-ups: [`writeup/rnaas_draft.pdf`](writeup/rnaas_draft.pdf) (draft research note),
+[`writeup/technical_summary.pdf`](writeup/technical_summary.pdf), [`writeup/three_kois.pdf`](writeup/three_kois.pdf) (plain language).
+The full log, including claims we later withdrew, is [`RESULTS.md`](RESULTS.md); its first section is the current status.
+
+## Known weak spots (please push on these)
+
+1. **Which body is hidden rests on two weak RVS orbits.** K = 9.5 ± 3.4 and 4.8 ± 2.3 km/s are 2 to 3σ.
+   - The astrometric orbits alone cannot tell which body is in front (ω is ambiguous by 180°).
+   - We found one DR4 SB1 orbit to be spurious ourselves (Kepler-509, below).
+   - In mitigation, both RVS orbits land independently on the Kepler period, and for KOI-2677 the 2013 spectra agree.
+2. **The joint model treats the Gaia orbit elements as independent Gaussians.** It ignores the published correlation matrices.
+3. **Companion flux ratios are blackbody estimates.** The catalog Teff of KOI-2677 also disagrees: 5,185 K (DR25) vs 6,140 K (TIC).
+4. **The dip shape alone cannot separate an occultation from a small dark body in front.** That case is excluded only by the Gaia mass.
+5. **The TESS sector 54 dilution correction uses a Gaussian-PSF estimate** (`scripts/34`). The TESS event does not discriminate either way.
+
+## Side results
+
+- **Kepler-1541 b**: blind recovery of a known white-dwarf companion. This is a pipeline check, already published.
+- **Kepler-509 b**: the DR4 SB1 orbit (P = 2.44 d, K = 2.9 km/s) is ruled out by archival TRES RVs and Kepler photometry.
+  The planet's validation stands (`scripts/29-30`).
+- **Kepler-94 c**: combining the Keck M sin i with the Gaia DR4 inclination gives M = 9.6 M<sub>J</sub> (`scripts/31`).
+  This is a small refinement of a result already in Gaia Collaboration (2026, arXiv:2612.06171).
+
+## Reproducing
+
+```
+pip install -r requirements.txt
+python scripts/fetch_raw_data.py     # Kepler/TESS light curves, ExoFOP files, Gaia neighbours (not stored in git)
+python scripts/05_period_match.py    # then any script below, from the repository root
+```
+
+Scripts 00 to 04 rebuild the cross-match from scratch. Their outputs are already in `data/`, so later scripts run without them.
+Gaia queries go through `scripts/tap.py`, which uses `requests` and respects HTTPS proxy settings.
+The joint model (`scripts/32`) takes 20 to 40 minutes per chain; its chains are saved in `data/joint_model_*.npz`.
+
+| Scripts | What they do |
+|---|---|
+| 00-04 | KIC → TIC → Gaia DR2 → DR3 → DR4 matching; pull DR4 non-single-star tables; per-host flag summary |
+| 05, 09 | Gaia orbital period vs Kepler period; significance by shuffling; figure |
+| 06-08, 10 | Kepler light curves, per-dip trapezoid fits, order-of-magnitude physics (white dwarf vs M dwarf) |
+| 12 | Companion mass from the RVS orbit |
+| 13, 34 | TESS sector 54 check of KOI-2677 (34 supersedes 13: dilution and red-noise errors) |
+| 14-16 | Radial velocities from archival ExoFOP spectra, compared with the Gaia orbits |
+| 17-19 | Grazing transit vs occultation geometry; which body is in front at the dips |
+| 20-21 | Dip-shape fits (occultation vs transit), with Kepler-11 g and Kepler-1662 c as planet controls |
+| 22 | Predicted dip depth by photometric band |
+| 26-28 | Empirical check of DR4 conventions (t_periastron epoch, ω) on known Kepler eclipsing binaries and all-sky |
+| 29-31 | Side results: Kepler-509, Kepler-94 c |
+| 32-33 | Joint MCMC model (Kepler light curve + Gaia orbits), occultation vs transit; posterior summaries |
+| 11, 23-25, 35 | Write-ups, schematic, Instagram graphics, research-note draft |
 
 ## Data sources
+
 - NASA Exoplanet Archive, KOI cumulative table (DOI 10.26133/NEA4)
-- MAST, TESS Input Catalog v8.2
-- ESA Gaia DR4, Gaia Archive (gea.esac.esa.int)
+- MAST: Kepler light curves, TESS Input Catalog v8.2, TESS QLP high-level science products
+- ESA Gaia DR4, via the Gaia Archive (gea.esac.esa.int)
+- ExoFOP (exofop.ipac.caltech.edu): archival spectra and high-resolution imaging
+
+## License
+
+Code: MIT (`LICENSE`). Text, figures and derived data: CC BY 4.0 (`LICENSE-content.md`).

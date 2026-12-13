@@ -1,4 +1,40 @@
-# Results so far (2026-12-12)
+# Results log
+
+This file is a dated log, kept in the order the work was done. Later sections sometimes correct earlier ones.
+Read **Current status** first. Nothing here is peer reviewed.
+
+## Current status (2026-12-13)
+
+**Conclusion.** KOI-2677.01 and KOI-5833.01 are eccentric binaries with M-dwarf companions. The Kepler dips are most likely occultations of the companion.
+- Companions are stellar: high confidence.
+- Occultation interpretation: moderate to high confidence.
+- KOI-5850.01 is unresolved. It has no RVS orbit, and its Gaia RVS data are too faint to give one.
+
+| Topic | Current result | Section |
+|---|---|---|
+| Period matches | 10 KOI-orbit pairs (9 KOIs) within 2%; 0.43 expected | §3 |
+| Companion masses (joint model) | 0.39 [0.35, 0.43] and 0.22 [0.21, 0.24] M☉ | Joint model |
+| DR4 conventions | t_periastron relative to J2017.5 and RV ω convention verified on Kepler EBs; astrometric ω has a 180° ambiguity | Convention check |
+| Which body is in front at the dips | Primary in front (companion occulted), from the RVS orbits | Convention check, joint model |
+| Occultation vs transit | Δln L = 59.7 (KOI-2677) and 102.6 (KOI-5833) for occultation | Joint model: final comparison |
+| TESS S54 (KOI-2677) | Consistent with occultation after dilution correction, but uninformative | TESS re-check |
+| K<sub>s</sub> depth prediction | 0.55% [0.49, 0.63] and 0.48% [0.45, 0.51] | Joint model |
+
+**Superseded or withdrawn (kept below for the record):**
+- "Grazing eclipse by a low-mass star" (12 Dec update) was replaced by the occultation picture: durations do not fit a grazing transit.
+- "Assumes DR4 t_periastron is relative to JD 2457936.875" is now verified (Convention check).
+- "Astrometric ω = RV ω + 180°" is not a fixed convention. It is the standard 180° ambiguity (Convention check).
+- "TESS: 1,100 ± 730 ppm, 1–2σ against occultation" is withdrawn. It was a dilution and noise-estimate artifact (TESS re-check).
+- The early secondary-eclipse detection and the depth-increase trend were noise or artifacts (12 Dec update).
+- "Not yet checked" lists in early sections are partly out of date. The Gaia DR4 papers have been checked (Kepler-94 c section). Morton 2016, the Villanova EB catalog and SIMBAD bibliographies still have not.
+
+**Open weak spots:** listed in README.md.
+
+---
+
+# Log
+
+## 0. Results so far (2026-12-12)
 
 Nothing here is a confirmed claim. These are leads with the checks done so far listed.
 
