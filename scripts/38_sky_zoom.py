@@ -70,3 +70,25 @@ ax.text(0.5, 0.12, f'This whole box is {1400 / fov:.0f}× smaller\nthan the Gemi
 fig.text(0.056, 0.07, 'Images: ExoFOP (UKIRT and Palomar: D. Ciardi; Gemini speckle: E. Furlan, PI A. Kraus). '
          'Separation: ~1.2 AU orbit at Gaia\'s distance of ~760 parsecs. Dot sizes not to scale.', fontsize=12, color=MUT)
 fig.savefig('x/tweet4c.png', facecolor=BG); print('wrote x/tweet4c.png')
+
+# ---------- Instagram story panel (900 px wide, sits inside instagram/story.html) ----------
+plt.close(fig); fig = plt.figure(figsize=(9, 9.6), dpi=100)
+labels = [('UKIRT telescope', '1 arcminute'), ('Palomar 5 m, adaptive optics', '8 arcseconds'), ('Gemini 8 m, speckle', '1.4 arcseconds')]
+for i, ((img, scl, fov, t, s), (lt, ls)) in enumerate(zip(panels, labels)):
+    r, c = divmod(i, 2)
+    ax = fig.add_axes([0.01 + c * 0.505, 0.505 - r * 0.475, 0.475, 0.475 * 9 / 9.6])
+    ax.imshow(stretch(img), origin='lower', cmap='magma', extent=[-fov / 2, fov / 2, -fov / 2, fov / 2], interpolation='nearest' if i < 2 else 'bilinear', vmin=0, vmax=1)
+    ax.set_xticks([]); ax.set_yticks([]); [sp.set_color(GRID) for sp in ax.spines.values()]
+    ax.text(0.04, 0.95, lt, transform=ax.transAxes, fontsize=19, fontweight='bold', color=INK, va='top')
+    ax.text(0.04, 0.87, ls + ' across', transform=ax.transAxes, fontsize=17, color=MUT, va='top')
+    if i == 1:
+        ax.add_patch(Rectangle((-1.99, -1.99), 3.98, 3.98, fill=False, ec=BLUE, lw=2.5, ls=(0, (4, 3))))
+        ax.text(0, -2.3, 'one Kepler pixel', color=BLUE, fontsize=17, ha='center', va='top')
+ax = fig.add_axes([0.515, 0.03, 0.475, 0.475 * 9 / 9.6]); ax.set_facecolor('#0e0e0e')
+ax.set_xlim(-3, 3); ax.set_ylim(-3, 3); ax.set_xticks([]); ax.set_yticks([]); [sp.set_color(GRID) for sp in ax.spines.values()]
+ax.add_patch(Circle((-sep_mas * q, 0), 0.12, color='#ffd27a')); ax.add_patch(Circle((sep_mas * (1 - q), 0), 0.07, color=RD))
+ax.text(-sep_mas * q, .4, 'star', ha='center', fontsize=17, color='#ffd27a'); ax.text(sep_mas * (1 - q), .4, 'red dwarf', ha='center', fontsize=17, color=RD)
+ax.text(0.04, 0.95, 'What Gaia measured', transform=ax.transAxes, fontsize=19, fontweight='bold', color=INK, va='top')
+ax.text(0.04, 0.87, '0.006 arcseconds across', transform=ax.transAxes, fontsize=17, color=MUT, va='top')
+ax.text(0.5, 0.1, f'{1400 / 6:.0f}× smaller than\nthe Gemini image', transform=ax.transAxes, ha='center', fontsize=17, color=MUT)
+fig.savefig('instagram/img/story_zoom.png', transparent=True); plt.close(fig); print('wrote instagram/img/story_zoom.png')

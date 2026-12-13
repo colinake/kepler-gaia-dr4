@@ -108,3 +108,20 @@ for i, (name, x) in enumerate(allE):
 fig.text(0.056 + 4 * 0.185, 0.10, 'Grey: each 30-min reading.\nLine: 1.5-hour average.\nBlue: KOI-2677 (0.14% deep)\nGold: KOI-5833 (0.07% deep)', fontsize=14, color=MUT, va='bottom')
 fig.savefig('x/tweet2b.png', facecolor=BG); plt.close(fig)
 print(pd.read_csv('data/kepler_pixel_dips.csv').round(6).to_string(index=False))
+
+# ---------- Instagram story panel (900 px wide, sits inside instagram/story.html) ----------
+fig = plt.figure(figsize=(9, 8.4), dpi=100)
+for i, (name, x) in enumerate(allE):
+    r, c = divmod(i, 3)
+    ax = fig.add_axes([0.01 + c * 0.335, 0.70 - r * 0.33, 0.31, 0.22])
+    t, f = x['t'], x['f'] * 1e6
+    ax.plot(t, f, '.', color='#5a5a5a', ms=4)
+    b = np.arange(-30, 30.1, 1.5); j = np.digitize(t, b)
+    ax.plot(0.5 * (b[1:] + b[:-1]), [np.mean(f[j == k]) if (j == k).sum() > 1 else np.nan for k in range(1, len(b))],
+            color=BLUE if name == 'KOI-2677' else STAR, lw=3)
+    ax.set_xlim(-30, 30); ax.set_ylim(-3000 if name == 'KOI-2677' else -2000, 1500 if name == 'KOI-2677' else 1000)
+    ax.set_xticks([]); ax.set_yticks([]); [ax.spines[s].set_visible(False) for s in ('top', 'right', 'left')]
+    yr = int(2009 + (x['tc'] + 54833 - 54832.5) / 365.25)
+    ax.set_title(f'{yr}', fontsize=24, color=INK, loc='left', pad=2, fontweight='bold')
+    ax.text(1, 1.04, name, transform=ax.transAxes, ha='right', va='bottom', fontsize=17, color=BLUE if name == 'KOI-2677' else STAR)
+fig.savefig('instagram/img/story_dips.png', transparent=True); plt.close(fig)

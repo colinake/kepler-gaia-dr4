@@ -26,7 +26,7 @@ svg text{font-family:Inter}
 .yes{background:#5fb36b}.neu{background:#9c9c9c}
 .src{position:absolute;left:90px;right:90px;bottom:250px;font-size:24px;color:#7a7a7a;line-height:1.35}
 </style></head><body>
-<div class="f" id="f1"><div class="bar"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="f" id="f1"><div class="bar"></div>
 <div class="k">My Saturday</div>
 <h1>I went looking for <span class="hl">planets</span> and found hidden stars</h1>
 <svg viewBox="-450 -330 900 660" width="900" height="660" style="margin-top:auto;margin-bottom:auto;align-self:center"><defs><radialGradient id="g1"><stop offset="0" stop-color="#ffe0a0"/><stop offset=".65" stop-color="#e9a51c"/><stop offset="1" stop-color="#b37600"/></radialGradient>
@@ -37,14 +37,14 @@ svg text{font-family:Inter}
 <p>Just me, an AI assistant, and free data from NASA and the European Space Agency.</p>
 <p class="m sm" style="margin-top:24px">Here&rsquo;s how the day went &rarr;</p></div>
 
-<div class="f" id="f2"><div class="bar"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="f" id="f2"><div class="bar"></div>
 <div class="step">STEP 1</div>
 <h2>Start with Kepler&rsquo;s leftovers</h2>
 <p style="margin-top:30px">NASA&rsquo;s Kepler telescope stared at about 150,000 stars, watching for tiny dips in brightness: the shadow of a planet passing in front.</p>
 <div id="lc" style="margin-top:auto;margin-bottom:auto"></div>
 <p>It flagged thousands of possible planets. About <b>2,000</b> have never been confirmed or ruled out.</p></div>
 
-<div class="f" id="f3"><div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="f" id="f3"><div class="bar"></div>
 <div class="step">STEP 2</div>
 <h2>Bring in a brand-new data set</h2>
 <p style="margin-top:30px">Europe&rsquo;s Gaia spacecraft just released its newest data. It measures where stars are so precisely that it can see them <b>wobble</b> when something orbits them.</p>
@@ -57,28 +57,35 @@ svg text{font-family:Inter}
  <text y="250" fill="#efefef" font-size="34" text-anchor="middle" font-weight="600">tiny side-to-side wobble</text></svg>
 <p class="m sm">A wobble means something is tugging on the star. How big the wobble is tells you how heavy that something is.</p></div>
 
-<div class="f" id="f4"><div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+<div class="f" id="f4"><div class="bar"></div>
 <div class="step">STEP 3</div>
 <h2>Cross-check the two</h2>
 <p style="margin-top:30px">I matched about <b>8,000</b> Kepler stars against Gaia&rsquo;s new list. The question: does any star <b>dim</b> and <b>wobble</b> on the same schedule?</p>
 <div id="xm" style="margin-top:auto;margin-bottom:auto"></div>
 <p class="m sm">If the dimming and the wobble repeat at the same pace, they&rsquo;re almost certainly caused by the same object.</p></div>
 
-<div class="f" id="f5"><div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+<div class="f" id="f5"><div class="bar"></div>
 <div class="step">THE HIT</div>
 <h2>Three stars keep the <span class="hl">same beat</span></h2>
 <p style="margin-top:30px">The other six were huge or fast-orbiting, so already suspicious. These three looked like small, slow planets.</p>
 <div style="margin-top:auto;margin-bottom:auto;display:flex;flex-direction:column;gap:22px" id="beats"></div>
 <p class="m sm">Each tick is one orbit. Blue: Kepler sees a dip. Orange: Gaia sees the wobble peak.</p></div>
 
-<div class="f" id="f6"><div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+<div class="f" id="f6"><div class="bar"></div>
 <div class="step">THE TWIST</div>
 <h2>The wobble is way too big for a planet</h2>
 <p style="margin-top:30px">To shove a star around that much, the hidden partner has to weigh <b>hundreds of Jupiters</b>.</p>
 <div id="mass" style="margin-top:auto;margin-bottom:auto"></div>
 <p>That&rsquo;s not a planet. It&rsquo;s a <b class="rd">red dwarf</b>: a small, cool, dim star.</p></div>
 
-<div class="f" id="f7"><div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+<div class="f" id="fw"><div class="bar"></div>
+<div class="step">GAIA&rsquo;S REAL MEASUREMENT</div>
+<h2>Every dip lands <span class="hl" style="white-space:nowrap">mid-swing</span></h2>
+<p style="margin-top:30px">Gaia sees both orbits edge-on, so each star just slides side to side. Eclipses can only happen as it crosses the middle (dashed line).</p>
+<img src="img/story_wobble.png" width="900" style="margin-top:auto;margin-bottom:auto">
+<p class="m sm">Red lines: when Kepler&rsquo;s timing says a dip should happen. The whole swing is under 0.0006 arcseconds, like spotting a 1-metre ball on the Moon.</p></div>
+
+<div class="f" id="f7"><div class="bar"></div>
 <div class="step">SO WHAT MADE THE DIP?</div>
 <h2>The red dwarf <span class="rd">ducks behind</span> the big star</h2>
 <svg viewBox="-2.75 -2.45 5.5 4.6" width="900" height="752" style="margin-top:auto;margin-bottom:auto">
@@ -96,7 +103,21 @@ svg text{font-family:Inter}
  <text x="0" y="1.7" fill="#eb6263" font-size=".15" text-anchor="middle" font-weight="700">its light goes missing = the dip</text></svg>
 <p>Kepler wasn&rsquo;t seeing a planet&rsquo;s shadow. It was seeing a red dwarf <b>disappear</b> for about 10 hours.</p></div>
 
-<div class="f" id="f8"><div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+<div class="f" id="fd"><div class="bar"></div>
+<div class="step">KEPLER&rsquo;S REAL DATA</div>
+<h2>The disappearing act, <span class="rd">nine times</span></h2>
+<p style="margin-top:30px">Every dip Kepler caught for these two stars, 2009 to 2012. Same shape, same depth, years apart.</p>
+<img src="img/story_dips.png" width="900" style="margin-top:auto;margin-bottom:auto">
+<p class="m sm">Dots: each 30-minute Kepler reading. Line: 1.5-hour average. One 2010 dip fell partly in a data gap.</p></div>
+
+<div class="f" id="fz"><div class="bar"></div>
+<div class="step">REAL TELESCOPE IMAGES</div>
+<h2>Even the sharpest telescopes see <span class="hl">one star</span></h2>
+<p style="margin-top:30px">KOI-5833&rsquo;s red dwarf sits about 0.0016 arcseconds from its star, far too close to separate. Only Gaia&rsquo;s wobble gives it away.</p>
+<img src="img/story_zoom.png" width="820" style="margin-top:auto;margin-bottom:auto;align-self:center">
+<p class="m" style="font-size:24px;line-height:1.35">Images from ExoFOP: UKIRT and Palomar (D. Ciardi), Gemini speckle (E. Furlan, PI A. Kraus).</p></div>
+
+<div class="f" id="f8"><div class="bar"></div>
 <div class="step">WHAT&rsquo;S NEXT</div>
 <h2>Fairly sure. Not proven yet.</h2>
 <p style="margin-top:30px">I spent the rest of the weekend trying to break the idea. It held up for two of the three stars. The third needs more data.</p>
@@ -105,6 +126,7 @@ svg text{font-family:Inter}
  <div style="display:flex;justify-content:space-between;width:100%;align-items:baseline;margin-top:10px"><span class="k" style="font-size:24px">Next chance</span><span class="big" style="font-size:72px">9 Oct 2027</span></div></div>
 <p class="m" style="font-size:28px;margin-top:auto;line-height:1.4">Not peer reviewed. Built with an AI assistant. Code and data: github.com/colinake/kepler-gaia-dr4</p></div>
 <script>
+document.querySelectorAll('.f').forEach((f,i,a)=>{f.querySelector('.bar').innerHTML=Array.from(a,(_,j)=>j<=i?'<i class="on"></i>':'<i></i>').join('')});
 const NS='http://www.w3.org/2000/svg';
 function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
 function txt(p,x,y,s,o={}){const e=el('text',Object.assign({x,y,fill:'#a3a3a3','font-size':28},o),p);e.textContent=s;return e}

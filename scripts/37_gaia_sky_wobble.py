@@ -96,3 +96,20 @@ print('peak-to-peak mas:', np.round(sw, 3), ' equivalent size at the Moon (m):',
 fig.text(0.056, 0.045, f"Line: Gaia DR4 orbit (shaded: 1σ range).   Red: dips predicted from Kepler's 2009-2013 timing.   "
          f"Full swing: {sw[0]*1000:.0f} and {sw[1]*1000:.0f} µas, like spotting a {moon[0]:.1f}-{moon[1]:.1f} m object on the Moon.", fontsize=13, color=MUT)
 fig.savefig('x/tweet4b.png', facecolor=BG); print('wrote x/tweet4b.png')
+
+# ---------- Instagram story panel (900 px wide, sits inside instagram/story.html) ----------
+fig = plt.figure(figsize=(9, 7.4), dpi=100)
+for j, (name, col) in enumerate([('KOI-2677', BLUE), ('KOI-5833', STAR)]):
+    t, best, lo, hi, tdips, o = curves[name]
+    ax = fig.add_axes([0.02, 0.57 - j * 0.50, 0.96, 0.34])
+    yr = Time(t, format='jd').decimalyear
+    ax.fill_between(yr, lo * 1000, hi * 1000, color=col, alpha=.18, lw=0)
+    ax.plot(yr, best * 1000, color=col, lw=3.5)
+    ax.axhline(0, color=MUT, lw=1.5, ls=(0, (4, 4)))
+    for td in tdips: ax.axvline(Time(td, format='jd').decimalyear, color=RD, lw=3, ymin=.03, ymax=.97)
+    ax.set_xlim(2014.6, 2020.05); lim = 1.15 * max(abs(lo).max(), abs(hi).max()) * 1000; ax.set_ylim(-lim, lim)
+    ax.set_yticks([]); [ax.spines[s].set_visible(False) for s in ('top', 'right', 'left')]
+    ax.tick_params(length=0, labelsize=20); ax.set_xticks([2015, 2016, 2017, 2018, 2019])
+    ax.set_xticklabels(['2015', '2016', '2017', '2018', '2019'] if j else [])
+    ax.set_title(f'{name}  ·  seen edge-on ({o.inclination:.0f}° ± {o.inclination_error:.0f}°)', fontsize=24, color=INK, loc='left', pad=10, fontweight='bold')
+fig.savefig('instagram/img/story_wobble.png', transparent=True); plt.close(fig)
