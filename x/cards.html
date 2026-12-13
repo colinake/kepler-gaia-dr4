@@ -1,0 +1,111 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+:root{--bg:#191919;--ink:#efefef;--mut:#a3a3a3;--star:#d28e05;--rd:#eb6263;--blue:#338ced;--orange:#e76624}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;font-family:Inter,sans-serif;color:var(--ink)}
+/* X card: 1600x900 (16:9) shows uncropped in the timeline */
+.c{width:1600px;height:900px;background:radial-gradient(ellipse at 70% 40%,#242424 0%,#191919 65%);position:relative;overflow:hidden;display:flex;padding:80px 90px;gap:60px}
+.c::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1.6px 1.6px at 8% 12%,#555 50%,transparent 51%),radial-gradient(1.6px 1.6px at 91% 8%,#4d4d4d 50%,transparent 51%),radial-gradient(2px 2px at 96% 62%,#474747 50%,transparent 51%),radial-gradient(1.6px 1.6px at 4% 82%,#4d4d4d 50%,transparent 51%),radial-gradient(1.6px 1.6px at 52% 95%,#474747 50%,transparent 51%)}
+.l{width:560px;flex:none;display:flex;flex-direction:column;justify-content:center}
+.r{flex:1;display:flex;align-items:center;justify-content:center}
+.k{font-size:24px;letter-spacing:.16em;font-weight:600;color:var(--star);text-transform:uppercase}
+h1{font-family:"Inter Display",Inter;font-size:66px;line-height:1.04;font-weight:700;margin-top:18px;letter-spacing:-.015em}
+p{font-size:30px;line-height:1.38;color:var(--mut);margin-top:24px}
+p b{color:var(--ink)}
+.hl{color:var(--star)} .rd{color:var(--rd)}
+.ft{position:absolute;left:90px;bottom:34px;font-size:20px;color:#6e6e6e}
+svg text{font-family:Inter}
+</style></head><body>
+
+<div class="c" id="c1"><div class="l"><div class="k">Kepler &times; Gaia DR4</div>
+<h1>Three Kepler &ldquo;planets&rdquo; that are probably <span class="rd">red dwarfs</span></h1>
+<p>A weekend of cross-checking NASA&rsquo;s Kepler candidates against Europe&rsquo;s brand-new Gaia data.</p></div>
+<div class="r"><svg viewBox="-450 -330 900 660" width="860" height="630">
+ <defs><radialGradient id="g1"><stop offset="0" stop-color="#ffe0a0"/><stop offset=".65" stop-color="#e9a51c"/><stop offset="1" stop-color="#b37600"/></radialGradient>
+ <radialGradient id="glow"><stop offset="0" stop-color="#d28e05" stop-opacity=".38"/><stop offset="1" stop-color="#d28e05" stop-opacity="0"/></radialGradient>
+ <radialGradient id="g2"><stop offset="0" stop-color="#ff9a92"/><stop offset="1" stop-color="#c9473f"/></radialGradient></defs>
+ <ellipse cx="40" cy="10" rx="400" ry="80" fill="none" stroke="#5a5a5a" stroke-width="3" stroke-dasharray="10 10" transform="rotate(-8)"/>
+ <circle r="300" fill="url(#glow)"/><circle r="170" fill="url(#g1)"/>
+ <circle cx="-345" cy="70" r="36" fill="url(#g2)"/>
+ <text x="-345" y="150" fill="#efefef" font-size="30" text-anchor="middle" font-weight="600">red dwarf</text>
+ <text x="0" y="245" fill="#efefef" font-size="30" text-anchor="middle" font-weight="600">Sun-like star</text></svg></div>
+<div class="ft">github.com/colinake/kepler-gaia-dr4</div></div>
+
+<div class="c" id="c2"><div class="l"><div class="k">What Kepler saw</div>
+<h1>A tiny dip, every 238 days</h1>
+<p>KOI-2677 gets <b>0.16% dimmer</b> for about <b>10 hours</b>, then recovers. Exactly what a planet passing in front would do.</p></div>
+<div class="r" id="lc"></div>
+<div class="ft">KOI-2677: all six Kepler dips (2009&ndash;2013), stacked and averaged in 1-hour bins</div></div>
+
+<div class="c" id="c3"><div class="l"><div class="k">The cross-check</div>
+<h1>Does any star <span class="hl">dim</span> and <span class="hl">wobble</span> on the same schedule?</h1>
+<p>Random chance would give <b>fewer than 1</b> match. I found 9.</p></div>
+<div class="r" id="xm"></div>
+<div class="ft">Matches: Gaia orbital period within 2% of the Kepler dip period</div></div>
+
+<div class="c" id="c4"><div class="l"><div class="k">The twist</div>
+<h1>Far too heavy to be a planet</h1>
+<p>The size of the wobble tells you the partner&rsquo;s mass. Anything over about <b>13 Jupiters</b> is not a planet.</p></div>
+<div class="r" id="mass"></div>
+<div class="ft">Masses from a joint fit of the Kepler light curve and the Gaia DR4 orbits</div></div>
+
+<div class="c" id="c5"><div class="l"><div class="k">The explanation</div>
+<h1>The red dwarf <span class="rd">ducks behind</span> the big star</h1>
+<p>On the near side its stretched orbit carries it past the star. On the far side it gets hidden, and its light goes missing: <b>that&rsquo;s the dip</b>.</p></div>
+<div class="r"><svg viewBox="-2.75 -2.2 5.5 4.2" width="900" height="687">
+ <defs><radialGradient id="g3"><stop offset="0" stop-color="#ffe0a0"/><stop offset=".65" stop-color="#e9a51c"/><stop offset="1" stop-color="#b37600"/></radialGradient></defs>
+ <line x1="-2.6" x2="2.6" y1="-1.45" y2="-1.45" stroke="#7a7a7a" stroke-width=".014"/>
+ <line x1="-2.6" x2="2.6" y1="0.82" y2="0.82" stroke="#7a7a7a" stroke-width=".014" stroke-dasharray=".07 .06"/>
+ <path d="M2.62 -1.45 l-.14 -.07 v.14z" fill="#7a7a7a"/><path d="M-2.62 0.82 l.14 -.07 v.14z" fill="#7a7a7a"/>
+ <circle cx="-1.25" cy="-1.45" r=".19" fill="#eb6263"/><circle cx="1.25" cy="-1.45" r=".19" fill="#eb6263"/>
+ <circle cx="-1.6" cy=".82" r=".19" fill="#eb6263"/><circle cx="1.35" cy=".82" r=".19" fill="#eb6263"/>
+ <circle cx="0" cy="0" r="1" fill="url(#g3)"/>
+ <circle cx=".25" cy=".82" r=".19" fill="none" stroke="#eb6263" stroke-width=".025" stroke-dasharray=".05 .04"/>
+ <text x=".5" y=".72" fill="#efefef" font-size=".12" font-weight="600">hidden</text>
+ <text x="0" y="-1.75" fill="#efefef" font-size=".16" text-anchor="middle" font-weight="700">Near side: passes, but misses the star</text>
+ <text x="0" y="1.4" fill="#efefef" font-size=".16" text-anchor="middle" font-weight="700">Far side: hidden behind the star</text>
+ <text x="0" y="1.63" fill="#eb6263" font-size=".14" text-anchor="middle" font-weight="700">its light goes missing for ~10 hours</text></svg></div>
+<div class="ft">View from Earth, KOI-2677, sizes roughly to scale</div></div>
+
+<div class="c" id="c6"><div class="l"><div class="k">How to prove it</div>
+<h1>Watch the next dip in <span class="rd">infrared</span></h1>
+<p>Red dwarfs shine brighter in infrared, so a hidden one makes the dip <b>about 3&times; deeper</b>. A planet would look the same in every color.</p>
+<p style="margin-top:34px;color:var(--ink);font-size:34px;font-weight:700">Next chance: 9 Oct 2027</p></div>
+<div class="r" id="ir"></div>
+<div class="ft">KOI-2677. Infrared = K<sub>s</sub> band; bar shows the model&rsquo;s 68% range</div></div>
+
+<script>
+const NS='http://www.w3.org/2000/svg';
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function txt(p,x,y,s,o={}){const e=el('text',Object.assign({x,y,fill:'#a3a3a3','font-size':26},o),p);e.textContent=s;return e}
+const D=[[-19.5,-19.4],[-18.5,3.3],[-17.5,-57.2],[-16.5,-23.7],[-15.5,30.9],[-14.5,11.5],[-13.5,-14.0],[-12.5,-14.3],[-11.5,22.4],[-10.5,29.8],[-9.5,-74.7],[-8.5,95.5],[-7.5,78.9],[-6.5,-61.7],[-5.5,12.3],[-4.5,-350.9],[-3.5,-769.3],[-2.5,-1258.5],[-1.5,-1557.9],[-0.5,-1636.3],[0.5,-1588.1],[1.5,-1580.0],[2.5,-1261.8],[3.5,-746.8],[4.5,-320.7],[5.5,-46.4],[6.5,-63.0],[7.5,-64.0],[8.5,-13.4],[9.5,5.5],[10.5,-30.7],[11.5,-28.6],[12.5,-2.5],[13.5,51.6],[14.5,30.8],[15.5,32.9],[16.5,-86.8],[17.5,29.7],[18.5,10.0],[19.5,-22.3]];
+{const W=840,H=640,s=el('svg',{width:W,height:H},document.getElementById('lc'));const L=130,R=W-10,T=30,B=H-110;
+ const X=h=>L+(h+20)/40*(R-L),Y=p=>T+(300-p)/2200*(B-T);
+ [[0,'normal'],[-1600,'−0.16%']].forEach(([v,l])=>{el('line',{x1:L,x2:R,y1:Y(v),y2:Y(v),stroke:'#3a3a3a','stroke-width':2,'stroke-dasharray':v?'8 8':''},s);txt(s,L-16,Y(v)+9,l,{'text-anchor':'end'})});
+ const pts=D.map(b=>[X(b[0]),Y(b[1])]);
+ el('path',{d:'M'+pts.map(p=>p.join(' ')).join(' L')+` L${R} ${Y(0)} L${L} ${Y(0)}Z`,fill:'#338ced',opacity:.12},s);
+ el('path',{d:'M'+pts.map(p=>p.join(' ')).join(' L'),fill:'none',stroke:'#338ced','stroke-width':5,'stroke-linejoin':'round'},s);
+ pts.forEach(p=>el('circle',{cx:p[0],cy:p[1],r:5,fill:'#338ced',stroke:'#191919','stroke-width':2},s));
+ const yb=Y(-1600)+60;el('path',{d:`M${X(-5)} ${yb-14} V${yb} H${X(5)} V${yb-14}`,fill:'none',stroke:'#efefef','stroke-width':3},s);
+ txt(s,X(0),yb+42,'about 10 hours',{'text-anchor':'middle',fill:'#efefef','font-size':30,'font-weight':600});
+ txt(s,L,B+100,'← 20 hours before',{'font-size':22});txt(s,R,B+100,'20 hours after →',{'font-size':22,'text-anchor':'end'});}
+{const W=840,H=620,s=el('svg',{width:W,height:H},document.getElementById('xm'));
+ const R=[['Kepler stars checked','~8,000',820,'#338ced'],['Planet signals with a Gaia orbit','114',420,'#e76624'],['Stars that dim and wobble on the same schedule','9',230,'#d28e05'],['Small, slow “planets” among them','3',120,'#eb6263']];
+ R.forEach((r,i)=>{const y=10+i*152,w=r[2];el('rect',{x:(W-w)/2,y,width:w,height:88,rx:12,fill:r[3]},s);
+  txt(s,W/2,y+60,r[1],{'text-anchor':'middle',fill:'#191919','font-size':44,'font-weight':800});
+  txt(s,W/2,y+124,r[0],{'text-anchor':'middle',fill:'#efefef','font-size':26,'font-weight':600});});}
+{const W=840,H=560,s=el('svg',{width:W,height:H},document.getElementById('mass'));const R=W-130,X=m=>m/420*R;
+ const rows=[['Jupiter',1,'#9c9c9c','1'],['Heaviest a planet can be',13,'#9c9c9c','13'],['KOI-5833’s red dwarf',235,'#eb6263','235'],['KOI-2677’s red dwarf',406,'#eb6263','406']];
+ txt(s,0,22,'Mass, in Jupiters',{'font-size':24});
+ rows.forEach((r,i)=>{const y=50+i*125;txt(s,0,y+30,r[0],{fill:'#efefef','font-size':30,'font-weight':600});
+  el('rect',{x:0,y:y+48,width:Math.max(8,X(r[1])),height:52,rx:6,fill:r[2]},s);
+  txt(s,Math.max(8,X(r[1]))+18,y+87,r[3],{fill:'#efefef','font-size':36,'font-weight':700});});}
+{const W=840,H=600,s=el('svg',{width:W,height:H},document.getElementById('ir'));const B=H-110,T=50,Y=p=>B-p/0.7*(B-T);
+ const cols=[['Kepler','visible light, measured',0.16,null,'#338ced','0.16%'],['Infrared','if a red dwarf hides',0.55,[0.49,0.63],'#eb6263','0.55%'],['Infrared','if it were a planet',0.16,null,'#9c9c9c','0.16%']];
+ el('line',{x1:20,x2:W-20,y1:B,y2:B,stroke:'#5a5a5a','stroke-width':2},s);
+ txt(s,20,24,'How deep the dip gets',{'font-size':24});
+ cols.forEach((c,i)=>{const cx=140+i*280,w=150;
+  el('rect',{x:cx-w/2,y:Y(c[2]),width:w,height:B-Y(c[2]),rx:6,fill:c[4]},s);
+  if(c[3]){[[c[3][0]],[c[3][1]]].forEach(v=>el('line',{x1:cx-16,x2:cx+16,y1:Y(v[0]),y2:Y(v[0]),stroke:'#efefef','stroke-width':3},s));el('line',{x1:cx,x2:cx,y1:Y(c[3][0]),y2:Y(c[3][1]),stroke:'#efefef','stroke-width':3},s)}
+  txt(s,cx,Y(c[3]?c[3][1]:c[2])-18,c[5],{'text-anchor':'middle',fill:'#efefef','font-size':40,'font-weight':700});
+  txt(s,cx,B+42,c[0],{'text-anchor':'middle',fill:'#efefef','font-size':28,'font-weight':600});txt(s,cx,B+76,c[1],{'text-anchor':'middle','font-size':22});});}
+</script></body></html>
