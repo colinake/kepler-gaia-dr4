@@ -67,7 +67,7 @@ svg text{font-family:Inter}
 <div class="f" id="f5"><div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
 <div class="step">THE HIT</div>
 <h2>Three stars keep the <span class="hl">same beat</span></h2>
-<p style="margin-top:30px">For three of Kepler&rsquo;s unconfirmed planets, the dimming and the wobble line up.</p>
+<p style="margin-top:30px">The other six were huge or fast-orbiting, so already suspicious. These three looked like small, slow planets.</p>
 <div style="margin-top:auto;margin-bottom:auto;display:flex;flex-direction:column;gap:22px" id="beats"></div>
 <p class="m sm">Each tick is one orbit. Blue: Kepler sees a dip. Orange: Gaia sees the wobble peak.</p></div>
 
@@ -125,7 +125,7 @@ const S=[['KOI-2677',237.8,237.3,0.7],['KOI-5833',440.2,441.2,1.8],['KOI-5850',3
 S.forEach(r=>{const box=document.createElement('div');box.className='card';box.style.cssText='flex-direction:column;gap:14px;padding:28px 34px';
  box.innerHTML=`<div style="width:100%;display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:36px;font-weight:700">${r[0]}</span><span style="font-size:28px;color:#a3a3a3">every ${Math.round(r[1])} days</span></div>`;
  document.getElementById('beats').appendChild(box);
- const W=832,H=150,s=el('svg',{width:W,height:H},box);const L=170,R=W-10,X=d=>L+d/(3.3*r[1])*(R-L);
+ const W=832,H=150,s=el('svg',{width:W,height:H},box);const L=200,R=W-10,X=d=>L+d/(3.3*r[1])*(R-L);
  txt(s,0,42,'Kepler dims',{fill:'#338ced','font-size':28,'font-weight':600});txt(s,0,118,'Gaia wobbles',{fill:'#e76624','font-size':28,'font-weight':600});
  el('line',{x1:L,x2:R,y1:34,y2:34,stroke:'#3a3a3a','stroke-width':2},s);el('line',{x1:L,x2:R,y1:110,y2:110,stroke:'#3a3a3a','stroke-width':2},s);
  for(let n=0;n<4;n++){const xk=X(0.15*r[1]+n*r[1]),xg=X(0.15*r[1]+n*r[2]);
@@ -153,7 +153,7 @@ S.forEach(r=>{const box=document.createElement('div');box.className='card';box.s
 
 // f4: crossmatch funnel
 {const W=900,H=560,s=el('svg',{width:W,height:H},document.getElementById('xm'));
- const R=[['Kepler stars checked','~8,000',860,'#338ced'],['Planet signals with a Gaia orbit','114',300,'#e76624'],['Dim and wobble on the same schedule','10',150,'#d28e05'],['Unconfirmed planets with a match','3',80,'#eb6263']];
+ const R=[['Kepler stars checked','~8,000',860,'#338ced'],['Planet signals with a Gaia orbit','114',300,'#e76624'],['Stars that dim and wobble on the same schedule','9',150,'#d28e05'],['Slow, small \u201cplanets\u201d among them','3',80,'#eb6263']];
  R.forEach((r,i)=>{const y=i*138,w=r[2];el('rect',{x:(W-w)/2,y:y,width:w,height:84,rx:12,fill:r[3],opacity:i?1:.85},s);
   txt(s,W/2,y+56,r[1],{'text-anchor':'middle',fill:'#191919','font-size':40,'font-weight':800});
   txt(s,W/2,y+120,r[0],{'text-anchor':'middle',fill:'#efefef','font-size':28,'font-weight':600});});}
