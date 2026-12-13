@@ -9,8 +9,8 @@ All code was written with an AI assistant and has not been independently reviewe
 
 ## Main result
 
-KOI-2677.01 (P = 237.8 d) and KOI-5833.01 (P = 440.2 d) have Gaia DR4 astrometric **and** RVS orbits at
-the Kepler period. Those orbits imply companions of about 0.39 and 0.22 solar masses: stars, not planets.
+KOI-2677.01 (P = 237.8 d) and KOI-5833.01 (P = 440.2 d) have Gaia DR4 astrometric orbits at the Kepler period.
+Those orbits imply companions of about 0.41 and 0.22 solar masses: stars, not planets.
 
 Our interpretation: each Kepler dip is the **occultation** of an M-dwarf companion (it passes behind the primary
 and its light is blocked). The transit at the other conjunction misses because the orbit is eccentric.
@@ -18,29 +18,38 @@ and its light is blocked). The transit at the other conjunction misses because t
 | Evidence | Where |
 |---|---|
 | 9 KOIs (10 KOI-orbit pairs) have Gaia periods within 2% of the Kepler period; 0.43 pairs expected by chance | `scripts/05`, RESULTS.md §3 |
-| Archival 2013 spectra show KOI-2677's velocity dropping 8 km/s in 26 d, as the Gaia orbit predicts | `scripts/14-16` |
-| Using DR4 conventions checked on ~180 known Kepler eclipsing binaries, the dips fall at the primary-in-front conjunction | `scripts/18, 26-28` |
-| Joint fit of the Kepler light curve plus the Gaia orbits favours occultation over transit by Δln L = 60 and 103 | `scripts/32-33` |
-| Prediction: the dip is 3 to 6 times deeper in the K<sub>s</sub> band (0.55% and 0.48%) | `scripts/22, 33` |
+| With the orbit fixed by Gaia, the dip shape measures the eclipsed body's radius: 0.41 and 0.27 R☉, as expected for M dwarfs of these masses (no mass-radius relation assumed) | `scripts/42, 45` |
+| Light curve + Gaia astrometric orbit favour occultation over transit by Δln L = 40 and 13 (120 and 22 with the RVS amplitude and archival RVs) | `scripts/42, 45` |
+| Archival 2013 spectra show KOI-2677's velocity dropping 8 km/s in 26 d, as the Gaia orbit predicts for the occultation orientation | `scripts/14-16` |
+| Prediction: the dip is about 6× (KOI-2677) and 11× (KOI-5833) deeper in K<sub>s</sub>, from empirical dwarf colours | `scripts/43` |
 
-Confidence that the companions are stars: high. Confidence in the occultation interpretation: moderate to high.
-The decisive test is near-infrared photometry of a dip (next KOI-2677 events: 2027-10-09 and 2028-06-03).
+Confidence that the companions are stars: high. Confidence in the occultation interpretation: high for KOI-2677,
+moderate to high for KOI-5833. The decisive test is near-infrared photometry of a dip (next KOI-2677 events: 2027-10-09 and 2028-06-03).
 
 A third match, **KOI-5850.01**, has no Gaia RVS orbit and is unresolved.
 
-Write-ups: [`writeup/rnaas_draft.pdf`](writeup/rnaas_draft.pdf) (draft research note),
-[`writeup/technical_summary.pdf`](writeup/technical_summary.pdf), [`writeup/three_kois.pdf`](writeup/three_kois.pdf) (plain language).
+Write-ups: [`writeup/rnaas/rnaas.pdf`](writeup/rnaas/rnaas.pdf) (research note, current),
+[`writeup/technical_summary.pdf`](writeup/technical_summary.pdf) and [`writeup/three_kois.pdf`](writeup/three_kois.pdf) (older; they predate the v3 model below).
 The full log, including claims we later withdrew, is [`RESULTS.md`](RESULTS.md); its first section is the current status.
+
+## Corrections after review (2026-12-13)
+
+An independent AI review of the analysis found real problems. What changed:
+- **The Gaia RVS orbits are not independent.** In DR4 they reuse P, e, i, ω and Tp from the astrometric solution and fit only K and γ.
+  The earlier model (`scripts/32`) counted them as separate evidence, which inflated Δln L to 60 and 103. Those numbers are withdrawn.
+- **The Gaia astrometry cannot tell occultation from transit by itself** (ω is ambiguous by 180°). What it does is fix the orbit, so the light curve can measure the companion's size.
+- **The v2 transit fits were pinned against a companion mass-radius prior.** v3 (`scripts/42`) drops that prior and the blackbody flux prior; the light curve then measures R2 itself.
+- **The RVS-sign check on known eclipsing binaries was too optimistic.** Computing both conjunctions properly for eccentric orbits, the sign picks the eclipsing conjunction about 2 times in 3, not 9 in 10 (`scripts/44`).
+- **The K<sub>s</sub> prediction was conservative.** Blackbodies gave 3-6×; empirical colours give about 6× and 11× (`scripts/43`).
+- Stellar priors are now documented (Gaia DR3 FLAME for KOI-5833; TIC v8.2 and Kepler DR25 for KOI-2677).
 
 ## Known weak spots (please push on these)
 
-1. **Which body is hidden rests on two weak RVS orbits.** K = 9.5 ± 3.4 and 4.8 ± 2.3 km/s are 2 to 3σ.
-   - The astrometric orbits alone cannot tell which body is in front (ω is ambiguous by 180°).
-   - We found one DR4 SB1 orbit to be spurious ourselves (Kepler-509, below).
-   - In mitigation, both RVS orbits land independently on the Kepler period, and for KOI-2677 the 2013 spectra agree.
-2. **The joint model treats the Gaia orbit elements as independent Gaussians.** It ignores the published correlation matrices.
-3. **Companion flux ratios are blackbody estimates.** The catalog Teff of KOI-2677 also disagrees: 5,185 K (DR25) vs 6,140 K (TIC).
-4. **The dip shape alone cannot separate an occultation from a small dark body in front.** That case is excluded only by the Gaia mass.
+1. **KOI-5833 rests mostly on the light-curve shape.** Δln L = 13 from the light curve + astrometry assumes white noise; correlated Kepler noise would lower it.
+   Its orientation evidence from the RVS amplitude is 2.1σ and only ~2:1 reliable; its archival RVs are uninformative.
+2. **Maximum-likelihood comparison, not Bayesian evidence.** Log-priors differ by at most 5, so this should not change the sign.
+3. **Third light is not modelled.** An unresolved third star would dilute the depths; the photocentre orbit size limits this but does not exclude it.
+4. **The catalog Teff of KOI-2677 disagrees**: 5,185 K (DR25) vs 6,140 K (TIC). This mainly moves the K<sub>s</sub> prediction (3-10×).
 5. **The TESS sector 54 dilution correction uses a Gaussian-PSF estimate** (`scripts/34`). The TESS event does not discriminate either way.
 
 ## Side results
@@ -76,7 +85,11 @@ The joint model (`scripts/32`) takes 20 to 40 minutes per chain; its chains are 
 | 22 | Predicted dip depth by photometric band |
 | 26-28 | Empirical check of DR4 conventions (t_periastron epoch, ω) on known Kepler eclipsing binaries and all-sky |
 | 29-31 | Side results: Kepler-509, Kepler-94 c |
-| 32-33 | Joint MCMC model (Kepler light curve + Gaia orbits), occultation vs transit; posterior summaries |
+| 32-33 | Joint MCMC model v1 (superseded: treated RVS elements as independent) |
+| 39-41 | Joint model v2: Gaia astrometric covariance, signed RVS K, archival RVs (superseded by v3) |
+| 42, 45 | Joint model v3: companion radius and flux free, projected RVS amplitude; term-by-term comparison |
+| 43 | K<sub>s</sub> depth from empirical dwarf colours (Pecaut & Mamajek 2013) |
+| 44 | Corrected RVS-sign check on Kepler false-positive EBs |
 | 11, 23-25, 35 | Write-ups, schematic, Instagram graphics, research-note draft |
 | 36 | Kepler target pixel files: per-dip difference images and raw-pixel depths (downloads TPFs into `data/kepler_tpf/`, ~70 MB) |
 | 37 | Gaia DR4 astrometric orbits as on-sky wobble vs time, with Kepler-predicted dip times |

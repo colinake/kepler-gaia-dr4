@@ -3,24 +3,29 @@
 This file is a dated log, kept in the order the work was done. Later sections sometimes correct earlier ones.
 Read **Current status** first. Nothing here is peer reviewed.
 
-## Current status (2026-12-13)
+## Current status (2026-12-13, after review)
 
 **Conclusion.** KOI-2677.01 and KOI-5833.01 are eccentric binaries with M-dwarf companions. The Kepler dips are most likely occultations of the companion.
 - Companions are stellar: high confidence.
-- Occultation interpretation: moderate to high confidence.
+- Occultation interpretation: high confidence for KOI-2677, moderate to high for KOI-5833.
 - KOI-5850.01 is unresolved. It has no RVS orbit, and its Gaia RVS data are too faint to give one.
 
 | Topic | Current result | Section |
 |---|---|---|
 | Period matches | 10 KOI-orbit pairs (9 KOIs) within 2%; 0.43 expected | §3 |
-| Companion masses (joint model) | 0.39 [0.35, 0.43] and 0.22 [0.21, 0.24] M☉ | Joint model |
-| DR4 conventions | t_periastron relative to J2017.5 and RV ω convention verified on Kepler EBs; astrometric ω has a 180° ambiguity | Convention check |
-| Which body is in front at the dips | Primary in front (companion occulted), from the RVS orbits | Convention check, joint model |
-| Occultation vs transit | Δln L = 59.7 (KOI-2677) and 102.6 (KOI-5833) for occultation | Joint model: final comparison |
+| Companion masses (joint model v3) | 0.41 [0.36, 0.46] and 0.22 [0.21, 0.24] M☉ | Joint model v3 |
+| Companion radius measured from the dip shape | 0.41 [0.33, 0.51] and 0.27 [0.21, 0.36] R☉ (no mass-radius prior) | Joint model v3 |
+| DR4 conventions | t_periastron relative to J2017.5 verified; astrometric ω has a 180° ambiguity; RVS P, e, i, ω, Tp are copied from the astrometric solution | Convention check, joint model v2 |
+| Which body is in front at the dips | Primary in front (companion occulted): from the dip shape at the Gaia orbit; RVS sign agrees (~2:1 reliable); KOI-2677 2013 spectra agree | Joint model v3 |
+| Occultation vs transit | Δln L = 40 and 13 (light curve + astrometry); 120 and 22 with all terms | Joint model v3 |
 | TESS S54 (KOI-2677) | Consistent with occultation after dilution correction, but uninformative | TESS re-check |
-| K<sub>s</sub> depth prediction | 0.55% [0.49, 0.63] and 0.48% [0.45, 0.51] | Joint model |
+| K<sub>s</sub> depth prediction | ~6× (3-10×) and ~11× (7-18×) the Kepler depth: 0.6-1.7% and 0.6-1.4% | Joint model v3 |
 
 **Superseded or withdrawn (kept below for the record):**
+- "Both hosts have independent Gaia RVS orbits" is withdrawn: DR4 RVS orbits reuse the astrometric P, e, i, ω, Tp (Joint model v2).
+- "Δln L = 59.7 and 102.6" (joint model v1) is withdrawn: it double-counted the astrometry. v2's 134 and 45 rested partly on a companion mass-radius prior; v3 gives 40 and 13 without it.
+- "RVS ω convention: 75% vs 5% (59% vs 7% RVS-only)" overstated the check: the 'other' conjunction was put at phase 0.5. Corrected: about 2:1 (Review response).
+- "K<sub>s</sub> depth 0.55% and 0.48%" (blackbody) is superseded by the empirical-colour range.
 - "Grazing eclipse by a low-mass star" (12 Dec update) was replaced by the occultation picture: durations do not fit a grazing transit.
 - "Assumes DR4 t_periastron is relative to JD 2457936.875" is now verified (Convention check).
 - "Astrometric ω = RV ω + 180°" is not a fixed convention. It is the standard 180° ambiguity (Convention check).
@@ -257,3 +262,28 @@ Expected value of those RVs, rough:
   This is a picture of information already inside the joint model (scripts 32-33), not a new independent test.
 - **Zoom (38).** The UKIRT J, Palomar AO K and Gemini speckle images of KOI-5833 show a single star. The expected companion
   separation is about 1.6 mas (1.23 AU at parallax 1.31 mas), roughly 14-16× below Gemini's diffraction limit (22-26 mas at 716-832 nm).
+
+## Review response: joint models v2 and v3 (2026-12-13)
+
+An independent AI review (separate session, given the code and data, not our conclusions) was run on v2. Its demonstrated points, our checks, and the fixes:
+
+- **RVS orbits are not independent** (found before the review, from the DR4 data model, rvs_two_body_orbit): P, Tp, e, i, ω come from a preliminary astrometric solution; only K and γ are fitted. All 638,966 published K are positive, so the 180° choice is carried by the sign of the RV curve. v1 counted P, e, ω, Tp twice. v2 (`scripts/39`) uses the astrometric 7×7 covariance block (parallax, a0, ω, i, e, P, Tp), sums over the four equivalent orientations, and keeps only the signed K.
+- **The astrometric term is orientation-blind.** Reviewer check: the OCC best point evaluated as TR with ω+180 gives an identical chi_ast. So v2's "Gaia astrometry only" gap (62 and 46) came from the light curve plus priors, not from Gaia.
+- **v2 TR solutions were pinned against priors.** KOI-5833 TR (seed 23) sat on the r2 = R2/M2 bound of 0.5, with M1 0.59 and R1 2.16 (log-prior -31). Three TR seeds found different modes (-214.5, -211.0, -215.1).
+- **v3** (`scripts/42`): R2/M2 free in 0.02-4, companion Kepler flux free (1e-6 to 0.1), RVS amplitude projected onto the RVS template (v2's step function at 90° let some TR chains sit on its edge), stellar priors documented (KOI-5833 Gaia DR3 FLAME 1.06 ± 0.08 M☉, 1.54 ± 0.08 R☉; KOI-2677 1.10 ± 0.15 M☉, 1.77 ± 0.20 R☉ from TIC 1.69 and DR25 1.85). Chains: OCC seed 11, TR seeds 11, 23, 37 per star; 3,000 steps × 32 walkers.
+- **v3 results** (`scripts/45`, `data/joint_v3_evidence.csv`; Δ = OCC − TR, max log-posterior, log-likelihood in brackets):
+
+| | light curve + astrometry | + RVS amplitude | + archival RVs | all |
+|---|---|---|---|---|
+| KOI-2677 | 44.6 [39.7] | 54.6 [49.6] | 114.6 [109.5] | 124.8 [119.8] |
+| KOI-5833 | 13.9 [12.6] | 24.0 [23.2] | 13.0 [11.7] | 23.0 [22.3] |
+
+  - OCC fits measure R2 = 0.41 [0.33, 0.51] and 0.27 [0.21, 0.36] R☉ and F2 = 1,690 and 772 ppm, with M2 = 0.41 and 0.22 M☉: on the M-dwarf main sequence, without assuming it.
+  - KOI-2677 TR best: dark body R2 0.11 R☉, M2 0.17, R1 2.34 R☉; fits the light curve equally (chi_lc 581.4 vs 581.2) only by moving the orbit away from Gaia's (chi_ast 81 vs 2).
+  - KOI-5833 TR best: dark body R2 0.046 R☉; astrometry fine (chi_ast 4.5 vs 3.5) but the light curve is worse by Δχ² = 24.
+  - TR seeds agree on max log-posterior to within 0.4.
+- **RVS-sign calibration redone** (`scripts/44`): both conjunctions computed for eccentric orbits. 29 Kepler FP EBs with RVS orbits: at tolerance 0.05 in phase, 13 eclipses at the companion-in-front conjunction, 8 at the other, 8 at neither (tolerance 0.08: 16/8/5). The sign is about 2:1 reliable, not the 59% vs 7% given earlier.
+- **K<sub>s</sub> prediction** (`scripts/43`): empirical colours from Pecaut & Mamajek (2013, v2018.08.02), Kepler band bracketed by Rc and (Rc+Ic)/2, T1 over the catalogue range. KOI-2677 3.4-10.0× (mid 6.0), KOI-5833 7.3-18.1× (mid 11.1). The blackbody values (3.2× and 6.4×) were biased low because Tm(M2) runs 100-400 K hot.
+- **Not yet done:** correlated-noise (red-noise) treatment of the Kepler light curves; third light; nested-sampling evidence.
+- **Reviewer's own confidence (for the record):** occultation 85% (KOI-2677) and 65-70% (KOI-5833), given before v3. Ours after v3: about 90% and 80%.
+
