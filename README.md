@@ -47,10 +47,11 @@ An independent AI review of the analysis found real problems. What changed:
 
 1. **KOI-5833 rests mostly on the light-curve shape.** Δln L = 13 from the light curve + astrometry assumes white noise; correlated Kepler noise would lower it.
    Its orientation evidence from the RVS amplitude is 2.1σ and only ~2:1 reliable; its archival RVs are uninformative.
-2. **Maximum-likelihood comparison, not Bayesian evidence.** Log-priors differ by at most 5, so this should not change the sign.
-3. **Third light is not modelled.** An unresolved third star would dilute the depths; the photocentre orbit size limits this but does not exclude it.
-4. **The catalog Teff of KOI-2677 disagrees**: 5,185 K (DR25) vs 6,140 K (TIC). This mainly moves the K<sub>s</sub> prediction (3-10×).
-5. **The TESS sector 54 dilution correction uses a Gaussian-PSF estimate** (`scripts/34`). The TESS event does not discriminate either way.
+2. **KOI-2677's dip is shallow for its companion.** Empirical colours put a 0.41 M☉ M dwarf's Kepler-band share at 1,500-9,900 ppm; the fitted occultation depth is 1,690 ppm, at the low end (`scripts/43`). Possible causes: lower M2, a hotter primary, or third light.
+3. **Maximum-likelihood comparison, not Bayesian evidence.** Log-priors differ by at most 5, so this should not change the sign.
+4. **Third light is not modelled.** An unresolved third star would dilute the depths; the photocentre orbit size limits this but does not exclude it.
+5. **The catalog Teff of KOI-2677 disagrees**: 5,185 K (DR25) vs 6,140 K (TIC). This mainly moves the K<sub>s</sub> prediction (3-10×).
+6. **The TESS sector 54 dilution correction uses a Gaussian-PSF estimate** (`scripts/34`). The TESS event does not discriminate either way.
 
 ## Side results
 

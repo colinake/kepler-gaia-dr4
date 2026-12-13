@@ -287,3 +287,12 @@ An independent AI review (separate session, given the code and data, not our con
 - **Not yet done:** correlated-noise (red-noise) treatment of the Kepler light curves; third light; nested-sampling evidence.
 - **Reviewer's own confidence (for the record):** occultation 85% (KOI-2677) and 65-70% (KOI-5833), given before v3. Ours after v3: about 90% and 80%.
 
+### Second review of v3 (2026-12-13)
+
+The same reviewer re-checked v3 against its outputs and signed off for submission after two wording fixes, both made:
+- "Dip depths match the expected flux share" held for KOI-5833 (expected 390-1,290 ppm vs 772 observed) but not cleanly for KOI-2677 (1,500-9,900 ppm expected vs 1,690; at the low end). `scripts/43`, `data/kepler_flux_share_expected.csv`.
+- "Both signals are secondary eclipses" softened to "most likely"; KOI-5833 called the weaker case.
+Other checks by the reviewer: Δln L values reproduce; R2 halves of the chain agree; no OCC sample has R2 < 0.1 R☉; KOI-5833's light-curve Δχ² splits 10.1/7.6/7.7 over its three dips; residual lag-1 autocorrelation -0.06 and +0.05 (white). Chains are short (R2 autocorrelation time 180-250 steps; 1,500 post-burn steps).
+The TESS paragraph was cut from the research note for length (1,500-word limit); the TESS result is unchanged (TESS re-check section).
+Reviewer's confidence after v3: occultation about 90% (KOI-2677) and 80% (KOI-5833); stellar companion about 97% and 94%.
+
