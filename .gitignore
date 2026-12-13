@@ -9,3 +9,11 @@ data/exofop/*/files.zip
 data/exofop/*/files/
 logs/
 data/kepler_tpf/
+
+# LaTeX build files
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
