@@ -22,7 +22,7 @@ All are 1600×900. `tweet1`, `2a`, `3`, `4a`, `5a` and `6` are rendered from `ca
 
 **3/7** So I matched ~8,000 Kepler stars against Gaia's new list. 9 of them dim and wobble on the exact same schedule (random chance would give less than 1). Most were already suspicious - but three looked like small planets on slow, year-long orbits.
 
-**4/7** The twist - the wobble is way too big for a planet. Whatever is orbiting KOI-2677 and KOI-5833 weighs a few hundred Jupiters. That's a red dwarf (a small, cool star), not a planet.
+**4/7** The twist - the wobble is way too big for a planet. Whatever is orbiting KOI-2677 and KOI-5833 weighs a few hundred Jupiters. That's a red dwarf (a small, cool star), not a planet. The third, KOI-5850, is still an open question - I couldn't get the data to settle it.
 
 **5/7** Best explanation: the red dwarf ducks behind the big star every orbit and its light goes missing for ~10 hours. Kepler wasn't seeing a planet's shadow - it was seeing a red dwarf disappear. Old 2013 spectra of one of them back it up.
 
