@@ -242,3 +242,18 @@ Expected value of those RVs, rough:
 - Expected K for a 0.2-0.4 Msun companion at P = 304 d is ~5-10 km/s (sin i ~ 1).
 - A 37-point fit gives sigma(K) ~ 5-6 km/s, so the orbit would be at best a 1-2 sigma detection.
 - Verdict: low chance the epoch RVs resolve KOI-5850 (moderate confidence).
+
+## 2026-12-13: Data cards from Kepler pixels and the Gaia astrometric orbit (scripts 36-38)
+
+- **Kepler pixels (36).** For all six KOI-2677 dips and three KOI-5833 dips, the per-dip difference image peaks on the
+  target's Gaia position. Raw-pixel depths are constant within errors: KOI-2677 1284-1417 ppm (±30-46), KOI-5833 645-694 ppm.
+  These are not corrected for crowding, so they sit below the catalog depth (1,628 ppm for KOI-2677). At 4"/pixel, this rules out
+  neighbours more than a few arcseconds away, not a companion at mas separation.
+- **Gaia wobble (37).** Both astrometric orbits are edge-on: i = 90.2 ± 3.4° (KOI-2677) and 89.6 ± 1.9° (KOI-5833),
+  Ω = 20.4 ± 3.1° and 163.9 ± 1.8°. For an edge-on orbit, the photocentre offset along the nodes is zero at both conjunctions
+  (independent of the 180° ω ambiguity). Carried into the Gaia window, the Kepler ephemeris puts the dips at offsets of
+  0.012 mas (median |offset|; a0 = 0.212 mas) for KOI-2677 and 0.038 mas (a0 = 0.277 mas) for KOI-5833. That is within 1σ of zero
+  for every dip, and 0.5-3.5 d and 6-10 d from the nearest zero crossing. A random time lands that close in 3% and 9% of cases.
+  This is a picture of information already inside the joint model (scripts 32-33), not a new independent test.
+- **Zoom (38).** The UKIRT J, Palomar AO K and Gemini speckle images of KOI-5833 show a single star. The expected companion
+  separation is about 1.6 mas (1.23 AU at parallax 1.31 mas), roughly 16× below Gemini's diffraction limit at 716-832 nm.

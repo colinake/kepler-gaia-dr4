@@ -78,6 +78,9 @@ The joint model (`scripts/32`) takes 20 to 40 minutes per chain; its chains are 
 | 29-31 | Side results: Kepler-509, Kepler-94 c |
 | 32-33 | Joint MCMC model (Kepler light curve + Gaia orbits), occultation vs transit; posterior summaries |
 | 11, 23-25, 35 | Write-ups, schematic, Instagram graphics, research-note draft |
+| 36 | Kepler target pixel files: per-dip difference images and raw-pixel depths (downloads TPFs into `data/kepler_tpf/`, ~70 MB) |
+| 37 | Gaia DR4 astrometric orbits as on-sky wobble vs time, with Kepler-predicted dip times |
+| 38 | KOI-5833 zoom card from ExoFOP images (UKIRT, Palomar AO, Gemini speckle) |
 
 ## Data sources
 
