@@ -256,4 +256,4 @@ Expected value of those RVs, rough:
   for every dip, and 0.5-3.5 d and 6-10 d from the nearest zero crossing. A random time lands that close in 3% and 9% of cases.
   This is a picture of information already inside the joint model (scripts 32-33), not a new independent test.
 - **Zoom (38).** The UKIRT J, Palomar AO K and Gemini speckle images of KOI-5833 show a single star. The expected companion
-  separation is about 1.6 mas (1.23 AU at parallax 1.31 mas), roughly 16× below Gemini's diffraction limit at 716-832 nm.
+  separation is about 1.6 mas (1.23 AU at parallax 1.31 mas), roughly 14-16× below Gemini's diffraction limit (22-26 mas at 716-832 nm).
