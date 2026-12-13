@@ -15,16 +15,15 @@ sys.argv = ['x']; exec(open('scripts/42_joint_model_v3.py').read().split("\nif _
 VAR = {'lc_ast': ('chi_lc', 'chi_ast', 'chi_other'), 'lc_ast_rvs': ('chi_lc', 'chi_ast', 'chi_other', 'chi_rvsK'),
        'lc_ast_arch': ('chi_lc', 'chi_ast', 'chi_other', 'chi_arch'), 'all': ('chi_lc', 'chi_ast', 'chi_rvsK', 'chi_arch', 'chi_other')}
 q = lambda x: f'{np.median(x):.3g} [{np.percentile(x, 16):.3g}, {np.percentile(x, 84):.3g}]'
-ev, post = [], []
-for name in ['KOI-2677', 'KOI-5833']:
-    s = System3(name)
-    for hyp in ['OCC', 'TR']:
+from multiprocessing import Pool
+def one(job):
+        name, hyp = job; s = System3(name); ev, post = [], []
         zs = [np.load(f) for f in sorted(glob.glob(f'data/joint_v3_{name}_{hyp}_s*.npz'))]
-        top = np.concatenate([z['chain'].reshape(-1, 12)[np.argsort(-z['logp'].ravel())[:4]] for z in zs])
+        top = np.concatenate([z['chain'].reshape(-1, 12)[np.argsort(-z['logp'].ravel())[:3]] for z in zs])
         for v, use in VAR.items():
             best = (-np.inf, None)
             for x in top:
-                r = minimize(lambda z: -s.loglike(z, hyp, use=use), x, method='Nelder-Mead', options=dict(maxiter=4000, maxfev=4000))
+                r = minimize(lambda z: -s.loglike(z, hyp, use=use), x, method='Nelder-Mead', options=dict(maxiter=3000, maxfev=3000))
                 if -r.fun > best[0]: best = (-r.fun, r.x)
             tot, parts = s.loglike(best[1], hyp, parts=True)
             ll = -0.5 * sum(parts[k] for k in use)
@@ -37,6 +36,9 @@ for name in ['KOI-2677', 'KOI-5833']:
         P, Td, sc, ss, ci, M1, M2, R1, r2, lnF2, uM, plx = ch.T
         post.append(dict(system=name, hyp=hyp, n=len(ch), e=q(sc**2 + ss**2), omega_deg=q(np.degrees(np.arctan2(ss, sc)) % 360),
                          incl_deg=q(np.degrees(np.arccos(ci))), M1=q(M1), R1=q(R1), M2_Msun=q(M2), R2_Rsun=q(r2 * M2), F2_ppm=q(np.exp(lnF2) * 1e6)))
+        return ev, post
+with Pool(4) as pool: res = pool.map(one, [(n, h) for n in ['KOI-2677', 'KOI-5833'] for h in ['OCC', 'TR']])
+ev = sum((r[0] for r in res), []); post = sum((r[1] for r in res), [])
 E = pd.DataFrame(ev); E.to_csv('data/joint_v3_evidence.csv', index=False)
 W = E.pivot_table(index=['system', 'variant'], columns='hyp', values=['logpost', 'loglike'])
 W[('d', 'logpost')] = W[('logpost', 'OCC')] - W[('logpost', 'TR')]; W[('d', 'loglike')] = W[('loglike', 'OCC')] - W[('loglike', 'TR')]
