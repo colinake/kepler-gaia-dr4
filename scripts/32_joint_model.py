@@ -148,14 +148,18 @@ def start(sysm, hyp, rng, ntop=8):
 
 if __name__ == '__main__':
     name, hyp = sys.argv[1], sys.argv[2]; nsteps = int(sys.argv[3]) if len(sys.argv) > 3 else 3000
-    rng = np.random.default_rng(11); sysm = System(name)
-    x0, L0 = start(sysm, hyp, rng); print(name, hyp, 'start logL', round(L0, 1), flush=True)
+    seed = int(sys.argv[4]) if len(sys.argv) > 4 else 11; ntop = int(sys.argv[5]) if len(sys.argv) > 5 else 8
+    rng = np.random.default_rng(seed); sysm = System(name)
+    x0, L0 = start(sysm, hyp, rng, ntop); print(name, hyp, 'start logL', round(L0, 1), flush=True)
     nw, nd = 32, len(x0)
-    p0 = x0 + 1e-4 * np.abs(x0) * rng.normal(size=(nw, nd)) + 1e-6 * rng.normal(size=(nw, nd)); p0[:, 4] = np.abs(p0[:, 4])
+    scale = np.array([1e-4, 1e-3, 0.01, 0.01, 1e-4, 0.01, 0.01, 0.01, 0.01, 0.05, 0.02])   # absolute, per parameter
+    p0 = x0 + scale * rng.normal(size=(nw, nd)); p0[:, 4] = np.abs(p0[:, 4])
+    for j in range(nw):
+        while not np.isfinite(sysm.loglike(p0[j], hyp)): p0[j] = x0 + 0.3 * scale * rng.normal(size=nd); p0[j, 4] = abs(p0[j, 4])
     sam = emcee.EnsembleSampler(nw, nd, sysm.loglike, args=(hyp,)); t0 = time.time()
     sam.run_mcmc(p0, nsteps, progress=False)
     ch = sam.get_chain(); lp = sam.get_log_prob()
-    np.savez_compressed(f'data/joint_model_{name}_{hyp}.npz', chain=ch, logp=lp)
+    np.savez_compressed(f'data/joint_model_{name}_{hyp}_s{seed}.npz', chain=ch, logp=lp)
     j = np.unravel_index(np.argmax(lp), lp.shape); best = ch[j]
     tot, parts = sysm.loglike(best, hyp, parts=True)
     print(name, hyp, f'done in {time.time() - t0:.0f}s; max logL {tot:.1f}; acc {np.mean(sam.acceptance_fraction):.2f}', flush=True)
