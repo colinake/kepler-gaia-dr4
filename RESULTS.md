@@ -190,3 +190,19 @@ Both hypotheses have the same parameters, so max log-likelihoods compare directl
   - TR acceptance is 0.12-0.14. A better TR optimum can't be fully excluded, but 20,000 steps plus the initial multi-start optimiser found none.
   - The conclusion rests on DR4 conventions checked on ~180 EBs.
   - KOI-5850 is not modelled (no RV orbit).
+
+## KOI-5850 Gaia RVs: what exists (2026-12-13)
+
+Gaia DR4 gaia_source for KOI-5850 (2086549886125285504):
+- G 14.86, Grvs 14.00, rv_nb_transits 37, rv_expected_sig_to_noise 4.1 (KOI-2677: 15.6; KOI-5833: 23.2).
+- radial_velocity -42.1 +- 2.8 km/s (all_source_rvs, has_systemic_rv False).
+- No row in vari_rad_vel_statistics (the other two have one) and no rvs_two_body_orbit.
+- all_source_flags has_epoch_rv = True, so per-transit RVs exist, but only via DataLink/bulk files.
+  - DataLink is returning HTTP 500 or empty replies on 12-13 Dec.
+  - The archive is down for maintenance on 14 Dec 08:00-16:00 UT.
+
+Expected value of those RVs, rough:
+- Per-transit error is about 2.8 x sqrt(37) ~ 17 km/s, if the quoted error reflects the per-transit scatter.
+- Expected K for a 0.2-0.4 Msun companion at P = 304 d is ~5-10 km/s (sin i ~ 1).
+- A 37-point fit gives sigma(K) ~ 5-6 km/s, so the orbit would be at best a 1-2 sigma detection.
+- Verdict: low chance the epoch RVs resolve KOI-5850 (moderate confidence).
