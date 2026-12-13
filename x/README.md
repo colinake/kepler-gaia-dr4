@@ -29,3 +29,9 @@ All are 1600×900. `tweet1`, `2a`, `3`, `4a`, `5a` and `6` are rendered from `ca
 **6/7** Not proven yet. The real test is watching the next dip in infrared, where red dwarfs shine brighter - it should be ~3x deeper if I'm right. Next chance is Oct 9, 2027. Writing it up as a short research note now.
 
 **7/7** Built with Claude over a weekend using free public data. Code, data and the known weak spots: github.com/colinake/kepler-gaia-dr4. Would love an astronomer to poke holes in it.
+
+## As posted
+
+Tweet 4 went out without the KOI-5850 sentence, and tweet 1 went out with the old "Three" headline image. This closing tweet was added after tweet 7:
+
+**8/** One correction - the first image says three, but it's two. KOI-2677 and KOI-5833 hold up as red dwarfs. The third, KOI-5850, matches Gaia's timing too, but I couldn't get the velocity data to tell planet from star. If anyone can pull its Gaia epoch RVs, I'd love a look.
