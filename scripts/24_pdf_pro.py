@@ -38,7 +38,7 @@ story = [P('KOI-2677.01, KOI-5833.01 and KOI-5850.01: Gaia DR4 orbits at the Kep
    'show an RV change of &minus;8.0 km/s in 26 d, consistent with the DR4 orbits (0.6&ndash;1.5&sigma;). '
    '<b>We propose that the Kepler signals of KOI-2677.01 and KOI-5833.01 are secondary eclipses (occultations of the M dwarf) with no primary eclipse</b>, because the eccentric orbit puts the '
    'companion farther out, and at larger projected separation, at the other conjunction. Conjunction phase, depth vs expected flux ratio, duration and implied sky-plane velocity all '
-   'support this; light-curve shape is consistent but not decisive; a single noisy TESS event is in 1&ndash;2&sigma; tension. KOI-5850.01 has no RV orbit and is unresolved. '
+   'support this; light-curve shape is consistent but not decisive; a single TESS event is consistent once QLP aperture dilution (target share 0.55&ndash;0.71) is removed, but uninformative. KOI-5850.01 has no RV orbit and is unresolved. '
    'A two-site near-IR light curve of one KOI-2677 event would discriminate: the occultation hypothesis predicts a Ks depth 2&ndash;7&times; the Kepler depth; a transit is nearly achromatic.'),
  P('Method', H2),
  *bl(['ID chain: KIC &rarr; TIC v8.2 &rarr; Gaia DR2 &rarr; <font face="Courier">gaiadr3.dr2_neighbourhood</font> &rarr; <font face="Courier">gaiadr4.dr3_neighbourhood</font>; 8,002 of 8,214 hosts matched '
@@ -80,7 +80,7 @@ story = [P('KOI-2677.01, KOI-5833.01 and KOI-5850.01: Gaia DR4 orbits at the Kep
         ['Sky-plane speed implied by the fitted ingress/duration vs DR4 orbit at that conjunction', 'Occultation needs 43&ndash;70 km/s, orbit gives 49&ndash;62; in-front needs ~22, orbit gives ~32', 'Occ. 25&ndash;43 vs 37&ndash;47; in-front 13&ndash;16 vs 23&ndash;28', 'Supports occultation'],
         ['Shape: occultation vs transit, unconstrained (&chi;<sup>2</sup>)', '564.9 vs 569.4 (fixed LD), 568.3 (free LD)', '328.5 vs 329.7, 330.5', 'Not decisive. Controls: Kepler-11 g prefers transit (1338.0 vs 1329.5); Kepler-1662 c undecided'],
         ['Shape with physical k, LD (&chi;<sup>2</sup>)', 'Occ. 567&ndash;570 vs grazing transit 582&ndash;584', '330 vs 338&ndash;339', 'Measures U vs V only: Kepler-11 g gives 1340 vs 1474'],
-        ['TESS S54 (QLP), one event, 2022-07-25', 'Observed 1100 ' + pm + ' 730 ppm; occultation predicts 1900&ndash;2640 (TESS band)', 'No event in a TESS window', '1&ndash;2&sigma; against occultation; 0.7&sigma; from achromatic'],
+        ['TESS S54 (QLP), one event, 2022-07-25', 'QLP 1.75-px aperture 1850 ' + pm + ' 630 ppm (red-noise error); /0.71 for Gaia-neighbour dilution = 2600 ' + pm + ' 890; occultation predicts 2330 [2220, 2500]', 'No event in a TESS window', 'Consistent (0.3&sigma;) but uninformative; also 1.1&sigma; from achromatic 1600'],
         ['Centroids (DR25 dikco/dicco) and imaging', '1.3&sigma;, 2.7&sigma;; AO single within 1.5"', '2.5&sigma;, 2.2&sigma;; AO + speckle single', 'On target at the ~1" level (KOI-5850 1.5&sigma;)']],
        [1.75 * inch, 1.85 * inch, 1.6 * inch, 1.8 * inch]),
  P('Sky-plane speeds in the repository were affected by a days/hours unit bug in script 21 (now fixed; values above are corrected). Duration and b computations assume R<sub>2</sub> &asymp; M<sub>2</sub> '

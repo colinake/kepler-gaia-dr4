@@ -150,3 +150,25 @@ Verdict: consistent with occultation, not proof. Decisive tests remain infrared 
 - Consistency with the Keck RV orbit (Weiss et al. 2024: P = 816.38 +- 0.70 d, e = 0.346, K = 236.0 +- 3.1 m/s, M sin i = 8.885 +- 0.117 M_J): period 0.8 sigma, e 1.1 sigma; K implied by the Gaia astrometry 273 [240, 306] m/s with the RV eccentricity (306 [260, 373] with Gaia's).
 - Combining the RV M sin i with the Gaia inclination: M = 9.62 [9.26, 10.09] M_J (95% upper 10.7), more precise than the Gaia-only 11.1 M_J; firmly below 13 M_J. A small refinement, not a discovery.
 - That paper also documents the conventions verified in scripts 27-28: epochs relative to J2017.5; astrometric omega refers to the photocentre orbit (companion differs by 180 deg); node restricted to a 180-deg range. Its cross-match used only the Exoplanet Archive planetary-systems table, so KOI-2677/5833/5850 (candidates) are not discussed.
+
+## TESS re-check (2026-12-13, scripts/34_tess_recheck.py, fig_tess_recheck.png)
+
+Script 13's 1,100 +- 730 ppm had three problems:
+- **Dilution.** QLP apertures are 1.75/2.5/3.0 px (37-63"), and the QLP data-release notes describe no dilution correction. Gaia DR4 neighbours (G 15.2 at 28", 16.0 at 17", 16.1 at 24", plus ~100 fainter) give the target only 0.71 / 0.55 / 0.42 of the aperture flux (Gaussian PSF, sigma 0.65 px). Local background subtraction removes part of the faint-star floor, so the true share is somewhat higher.
+- **Error.** The white-noise error was underestimated. Sliding the same template + quadratic-baseline fit across the rest of the sector gives empirical scatter of 630 (small aperture) to 1,090 ppm (best aperture).
+- **Baseline.** The result depends on the baseline choice: a linear baseline gives ~1,100-1,350 ppm, a quadratic or cubic gives 1,770-2,220 ppm.
+
+Joint template fit, quadratic baseline, diluted depths:
+
+| Aperture | Depth (ppm) | Corrected for dilution (ppm) |
+|---|---|---|
+| SAP (best aperture) | 2,220 +- 1,080 | 4,070 +- 1,990 |
+| KSPSAP | 1,770 +- 1,090 | 3,240 +- 1,990 |
+| Small aperture | 1,850 +- 630 | 2,610 +- 890 |
+| Large aperture | 2,030 +- 1,450 | 4,860 +- 3,470 |
+
+The joint-model OCC prediction is 2,330 [2,220, 2,500]. All four apertures are consistent with it (-0.3 to -0.9 sigma, i.e. at or above the prediction). The small-aperture value is 1.1 sigma from an achromatic 1,600.
+
+The fitted depth at the predicted time exceeds 91% of the noise trials, so TESS does not detect the dip significantly either.
+
+Verdict: the earlier "1-2 sigma against" was a measurement artifact (high confidence that it should be withdrawn; moderate confidence in the exact dilution factor). TESS is uninformative between the two hypotheses.
