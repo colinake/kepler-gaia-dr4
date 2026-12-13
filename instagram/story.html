@@ -1,0 +1,168 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+:root{--bg:#191919;--ink:#efefef;--mut:#a3a3a3;--grid:#333;--star:#d28e05;--rd:#eb6263;--blue:#338ced;--orange:#e76624}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;font-family:Inter,sans-serif;color:var(--ink)}
+/* Instagram story: 1080x1920. Keep text inside y 250..1600 (top bar and reply box cover the rest). */
+.f{width:1080px;height:1920px;background:radial-gradient(ellipse at 50% 30%,#232323 0%,#191919 60%);position:relative;overflow:hidden;padding:260px 90px 330px;display:flex;flex-direction:column}
+.f::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:
+ radial-gradient(1.6px 1.6px at 12% 8%,#5a5a5a 50%,transparent 51%),radial-gradient(1.6px 1.6px at 81% 5%,#4d4d4d 50%,transparent 51%),
+ radial-gradient(2px 2px at 92% 22%,#474747 50%,transparent 51%),radial-gradient(1.6px 1.6px at 5% 40%,#4d4d4d 50%,transparent 51%),
+ radial-gradient(1.6px 1.6px at 58% 96%,#474747 50%,transparent 51%),radial-gradient(1.6px 1.6px at 35% 3%,#474747 50%,transparent 51%),
+ radial-gradient(1.6px 1.6px at 95% 70%,#4d4d4d 50%,transparent 51%),radial-gradient(1.6px 1.6px at 3% 88%,#474747 50%,transparent 51%)}
+.bar{position:absolute;top:200px;left:90px;right:90px;display:flex;gap:10px}
+.bar i{flex:1;height:6px;border-radius:3px;background:#3a3a3a}.bar i.on{background:var(--ink)}
+.k{font-size:30px;letter-spacing:.16em;font-weight:600;color:var(--mut);text-transform:uppercase}
+h1{font-family:"Inter Display",Inter;font-size:104px;line-height:1.0;font-weight:700;margin-top:26px;letter-spacing:-.02em}
+h2{font-family:"Inter Display",Inter;font-size:80px;line-height:1.04;font-weight:700;margin-top:24px;letter-spacing:-.015em}
+p{font-size:40px;line-height:1.36}
+.m{color:var(--mut)} .sm{font-size:32px;line-height:1.4}
+.hl{color:var(--star)} .rd{color:var(--rd)} .bl{color:var(--blue)}
+.big{font-family:"Inter Display",Inter;font-weight:700;line-height:1}
+svg text{font-family:Inter}
+.card{background:#232323;border-radius:24px;padding:34px 38px;display:flex;gap:28px;align-items:flex-start}
+.card .ic{flex:none;width:64px;height:64px;border-radius:32px;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:700;color:#191919}
+.card p{font-size:34px;line-height:1.34}
+.yes{background:#5fb36b}.neu{background:#9c9c9c}
+.src{position:absolute;left:90px;right:90px;bottom:250px;font-size:24px;color:#7a7a7a;line-height:1.35}
+</style></head><body>
+
+<!-- 1: hook -->
+<div class="f" id="f1"><div class="bar"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="k">A hobby space mystery</div>
+<h1>Three Kepler &ldquo;planets&rdquo; that are probably hidden <span class="hl">stars</span></h1>
+<svg viewBox="-450 -330 900 660" width="900" height="660" style="margin-top:auto;margin-bottom:auto;align-self:center">
+ <defs><radialGradient id="g1"><stop offset="0" stop-color="#ffe0a0"/><stop offset=".65" stop-color="#e9a51c"/><stop offset="1" stop-color="#b37600"/></radialGradient>
+ <radialGradient id="glow"><stop offset="0" stop-color="#d28e05" stop-opacity=".38"/><stop offset="1" stop-color="#d28e05" stop-opacity="0"/></radialGradient>
+ <radialGradient id="g2"><stop offset="0" stop-color="#ff9a92"/><stop offset="1" stop-color="#c9473f"/></radialGradient></defs>
+ <ellipse cx="60" cy="10" rx="400" ry="80" fill="none" stroke="#5a5a5a" stroke-width="3" stroke-dasharray="10 10" transform="rotate(-8)"/>
+ <circle r="300" fill="url(#glow)"/><circle r="165" fill="url(#g1)"/>
+ <circle cx="-330" cy="70" r="34" fill="url(#g2)"/>
+ <text x="-330" y="150" fill="#efefef" font-size="30" text-anchor="middle" font-weight="600">small red star</text>
+ <text x="0" y="240" fill="#efefef" font-size="30" text-anchor="middle" font-weight="600">Sun-like star</text>
+</svg>
+<p>NASA&rsquo;s Kepler telescope flagged these as possible planets. New data from Europe&rsquo;s Gaia mission says something far heavier than a planet orbits each one: <b>a second, smaller star</b>.</p>
+<p class="m sm" style="margin-top:28px">2,500 to 3,600 light-years away, in the constellations Cygnus and Draco.</p>
+</div>
+
+<!-- 2: what Kepler saw -->
+<div class="f" id="f2"><div class="bar"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="k">What Kepler saw</div>
+<h2>Every 238 days, the star dims a tiny bit</h2>
+<p style="margin-top:30px">For about <b>10 hours</b> it gets <b>0.16%</b> dimmer, then recovers. That is exactly what a planet passing in front would do.</p>
+<div id="lc" style="margin-top:auto;margin-bottom:auto"></div>
+<p class="m sm">KOI-2677: all six dips Kepler caught (2009&ndash;2013), stacked and averaged.</p>
+</div>
+
+<!-- 3: what Gaia saw -->
+<div class="f" id="f3"><div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+<div class="k">What Gaia saw</div>
+<h2>The star wobbles to the <span class="hl">same beat</span></h2>
+<p style="margin-top:30px">Gaia measures stars&rsquo; positions so precisely it can see them sway as something orbits them. These three sway exactly as often as they dim.</p>
+<div style="margin-top:auto;margin-bottom:auto;display:flex;flex-direction:column;gap:22px" id="beats"></div>
+<p class="m sm">Out of every Kepler candidate with a Gaia orbit, 10 lined up like this. Pure coincidence would give fewer than 1.</p>
+</div>
+
+<!-- 4: too heavy -->
+<div class="f" id="f4"><div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+<div class="k">The weigh-in</div>
+<h2>Far too heavy to be a planet</h2>
+<p style="margin-top:30px">How hard the star gets pulled tells us how heavy its partner is. Measured in Jupiters:</p>
+<div id="mass" style="margin-top:auto;margin-bottom:auto"></div>
+<p class="sm">Nothing over about <b>13 Jupiters</b> counts as a planet. These partners are <b>small red stars</b>, a fifth to two-fifths the mass of our Sun.</p>
+</div>
+
+<!-- 5: the trick -->
+<div class="f" id="f5"><div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+<div class="k">So where does the dip come from?</div>
+<h2>The red star <span class="rd">ducks behind</span> the big one</h2>
+<svg viewBox="-2.75 -2.45 5.5 4.6" width="900" height="752" style="margin-top:auto;margin-bottom:auto">
+ <defs><radialGradient id="g3"><stop offset="0" stop-color="#ffe0a0"/><stop offset=".65" stop-color="#e9a51c"/><stop offset="1" stop-color="#b37600"/></radialGradient></defs>
+ <line x1="-2.6" x2="2.6" y1="-1.45" y2="-1.45" stroke="#7a7a7a" stroke-width=".014"/>
+ <line x1="-2.6" x2="2.6" y1="0.82" y2="0.82" stroke="#7a7a7a" stroke-width=".014" stroke-dasharray=".07 .06"/>
+ <path d="M2.62 -1.45 l-.14 -.07 v.14z" fill="#7a7a7a"/><path d="M-2.62 0.82 l.14 -.07 v.14z" fill="#7a7a7a"/>
+ <circle cx="-1.25" cy="-1.45" r=".19" fill="#eb6263"/><circle cx="1.25" cy="-1.45" r=".19" fill="#eb6263"/>
+ <circle cx="-1.6" cy=".82" r=".19" fill="#eb6263"/><circle cx="1.35" cy=".82" r=".19" fill="#eb6263"/>
+ <circle cx="0" cy="0" r="1" fill="url(#g3)"/>
+ <circle cx=".25" cy=".82" r=".19" fill="none" stroke="#eb6263" stroke-width=".025" stroke-dasharray=".05 .04"/>
+ <text x=".5" y=".72" fill="#efefef" font-size=".12" font-weight="600">hidden</text>
+ <text x="0" y="-1.98" fill="#efefef" font-size=".17" text-anchor="middle" font-weight="700">Passing in front</text>
+ <text x="0" y="-1.75" fill="#a3a3a3" font-size=".15" text-anchor="middle">far out on its stretched orbit, it misses the star</text>
+ <text x="0" y="1.42" fill="#efefef" font-size=".17" text-anchor="middle" font-weight="700">Passing behind</text>
+ <text x="0" y="1.66" fill="#a3a3a3" font-size=".15" text-anchor="middle">close in, it gets hidden, and its light</text>
+ <text x="0" y="1.86" fill="#eb6263" font-size=".15" text-anchor="middle" font-weight="700">goes missing. That&rsquo;s the dip.</text>
+</svg>
+<p class="m sm">View from Earth, KOI-2677, sizes roughly to scale. The red star is too faint to spot by eye, but it still adds about 0.16% of the light.</p>
+</div>
+
+<!-- 6: how sure -->
+<div class="f" id="f6"><div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+<div class="k">How sure are we?</div>
+<h2>Fairly sure, not proven</h2>
+<div style="margin-top:auto;margin-bottom:auto;display:flex;flex-direction:column;gap:22px">
+ <div class="card"><div class="ic yes">&#10003;</div><p><b>Timing fits.</b> Gaia&rsquo;s orbits put the red star behind the big one right when the dips happen.</p></div>
+ <div class="card"><div class="ic yes">&#10003;</div><p><b>Head to head.</b> &ldquo;Ducks behind&rdquo; matched all the data far better than &ldquo;passes in front&rdquo; for both stars we could test.</p></div>
+ <div class="card"><div class="ic yes">&#10003;</div><p><b>Method checked.</b> Same approach tried on ~180 known double stars first, and it worked.</p></div>
+ <div class="card"><div class="ic neu">?</div><p><b>Still open.</b> Not peer reviewed. The third star (KOI-5850) lacks the data to test. One TESS check was too blurry to help.</p></div>
+</div>
+</div>
+
+<!-- 7: how to prove -->
+<div class="f" id="f7"><div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+<div class="k">How to prove it</div>
+<h2>Watch the next dip in <span class="rd">infrared</span></h2>
+<p style="margin-top:30px">Red stars shine much brighter in infrared. If one is hiding, the dip should be about <b>3&times; deeper</b> there. A planet would make the same dip in every color.</p>
+<div id="ir" style="margin-top:auto;margin-bottom:auto"></div>
+<div style="display:flex;gap:24px">
+ <div class="card" style="flex:1;flex-direction:column;gap:6px"><div class="k" style="font-size:24px">Next dip</div><div class="big" style="font-size:66px">9 Oct 2027</div></div>
+ <div class="card" style="flex:1;flex-direction:column;gap:6px"><div class="k" style="font-size:24px">And then</div><div class="big" style="font-size:66px">3 Jun 2028</div></div>
+</div>
+<p class="m" style="font-size:26px;margin-top:26px;line-height:1.4">Public Kepler + Gaia DR4 data, analyzed with an AI assistant. Code: github.com/colinake/kepler-gaia-dr4</p>
+</div>
+
+<script>
+const NS='http://www.w3.org/2000/svg';
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function txt(p,x,y,s,o={}){const e=el('text',Object.assign({x,y,fill:'#a3a3a3','font-size':28},o),p);e.textContent=s;return e}
+// f2: light curve (hourly bins, ppm)
+const D=[[-19.5,-19.4],[-18.5,3.3],[-17.5,-57.2],[-16.5,-23.7],[-15.5,30.9],[-14.5,11.5],[-13.5,-14.0],[-12.5,-14.3],[-11.5,22.4],[-10.5,29.8],[-9.5,-74.7],[-8.5,95.5],[-7.5,78.9],[-6.5,-61.7],[-5.5,12.3],[-4.5,-350.9],[-3.5,-769.3],[-2.5,-1258.5],[-1.5,-1557.9],[-0.5,-1636.3],[0.5,-1588.1],[1.5,-1580.0],[2.5,-1261.8],[3.5,-746.8],[4.5,-320.7],[5.5,-46.4],[6.5,-63.0],[7.5,-64.0],[8.5,-13.4],[9.5,5.5],[10.5,-30.7],[11.5,-28.6],[12.5,-2.5],[13.5,51.6],[14.5,30.8],[15.5,32.9],[16.5,-86.8],[17.5,29.7],[18.5,10.0],[19.5,-22.3]];
+{const W=900,H=700,s=el('svg',{width:W,height:H},document.getElementById('lc'));const L=200,R=W-20,T=40,B=H-110;
+ const X=h=>L+(h+20)/40*(R-L),Y=p=>T+(300-p)/2200*(B-T);
+ [[0,'normal'],[-1600,'0.16% dimmer']].forEach(([v,l])=>{el('line',{x1:L,x2:R,y1:Y(v),y2:Y(v),stroke:'#3a3a3a','stroke-width':2,'stroke-dasharray':v?'8 8':''},s);txt(s,L-16,Y(v)+10,l,{'text-anchor':'end','font-size':26})});
+ const pts=D.map(b=>[X(b[0]),Y(b[1])]);
+ el('path',{d:'M'+pts.map(p=>p.join(' ')).join(' L')+` L${R} ${Y(0)} L${L} ${Y(0)}Z`,fill:'#338ced',opacity:.12},s);
+ el('path',{d:'M'+pts.map(p=>p.join(' ')).join(' L'),fill:'none',stroke:'#338ced','stroke-width':5,'stroke-linejoin':'round','stroke-linecap':'round'},s);
+ // 10-hour bracket
+ const yb=Y(-1600)+70;el('path',{d:`M${X(-5)} ${yb-14} V${yb} H${X(5)} V${yb-14}`,fill:'none',stroke:'#efefef','stroke-width':3},s);
+ txt(s,X(0),yb+46,'about 10 hours',{'text-anchor':'middle',fill:'#efefef','font-size':32,'font-weight':600});
+ txt(s,L,B+90,'← 20 hours before',{'font-size':24});txt(s,R,B+90,'20 hours after →',{'font-size':24,'text-anchor':'end'});}
+// f3: beats. Kepler dip ticks and Gaia wobble ticks over 3 cycles, per star
+const S=[['KOI-2677',237.8,237.3,0.7],['KOI-5833',440.2,441.2,1.8],['KOI-5850',303.2,304.8,1.7]];
+S.forEach(r=>{const box=document.createElement('div');box.className='card';box.style.cssText='flex-direction:column;gap:14px;padding:28px 34px';
+ box.innerHTML=`<div style="width:100%;display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:36px;font-weight:700">${r[0]}</span><span style="font-size:28px;color:#a3a3a3">every ${Math.round(r[1])} days</span></div>`;
+ document.getElementById('beats').appendChild(box);
+ const W=832,H=150,s=el('svg',{width:W,height:H},box);const L=170,R=W-10,X=d=>L+d/(3.3*r[1])*(R-L);
+ txt(s,0,42,'Kepler dims',{fill:'#338ced','font-size':28,'font-weight':600});txt(s,0,118,'Gaia wobbles',{fill:'#e76624','font-size':28,'font-weight':600});
+ el('line',{x1:L,x2:R,y1:34,y2:34,stroke:'#3a3a3a','stroke-width':2},s);el('line',{x1:L,x2:R,y1:110,y2:110,stroke:'#3a3a3a','stroke-width':2},s);
+ for(let n=0;n<4;n++){const xk=X(0.15*r[1]+n*r[1]),xg=X(0.15*r[1]+n*r[2]);
+  el('rect',{x:xk-7,y:14,width:14,height:40,rx:4,fill:'#338ced'},s);
+  // Gaia: wobble peak = small sine bump centred on its own beat
+  el('circle',{cx:xg,cy:110,r:12,fill:'#e76624',stroke:'#232323','stroke-width':3},s);
+  if(n<3)el('line',{x1:xk,x2:xk,y1:58,y2:96,stroke:'#5a5a5a','stroke-width':2,'stroke-dasharray':'4 5'},s);}
+});
+// f4: mass bars in Jupiter masses (linear)
+{const W=900,H=600,s=el('svg',{width:W,height:H},document.getElementById('mass'));const L=0,R=W-150,X=m=>L+m/420*(R-L);
+ const rows=[['Jupiter',1,'#9c9c9c','1'],['Heaviest possible planet',13,'#9c9c9c','13'],['KOI-5833 partner',235,'#eb6263','235'],['KOI-2677 partner',406,'#eb6263','406']];
+ rows.forEach((r,i)=>{const y=20+i*145;txt(s,0,y+30,r[0],{fill:'#efefef','font-size':32,'font-weight':600});
+  el('rect',{x:L,y:y+52,width:Math.max(8,X(r[1])-L),height:54,rx:6,fill:r[2]},s);
+  txt(s,Math.max(8,X(r[1]))+18,y+92,r[3],{fill:'#efefef','font-size':38,'font-weight':700});});}
+// f7: dip depth in visible vs infrared (KOI-2677, joint-model Ks 0.55% [0.49, 0.63])
+{const W=900,H=520,s=el('svg',{width:W,height:H},document.getElementById('ir'));const B=H-120,T=40,Y=p=>B-p/0.7*(B-T);
+ const cols=[['Kepler\n(visible)',0.16,null,'#338ced','0.16%','measured'],['Infrared\nif it hides',0.55,[0.49,0.63],'#eb6263','0.55%','predicted'],['Infrared\nif a planet',0.16,null,'#9c9c9c','0.16%','predicted']];
+ el('line',{x1:40,x2:W-40,y1:B,y2:B,stroke:'#5a5a5a','stroke-width':2},s);
+ cols.forEach((c,i)=>{const cx=150+i*300,w=150;
+  el('rect',{x:cx-w/2,y:Y(c[1]),width:w,height:B-Y(c[1]),rx:6,fill:c[3]},s);
+  if(c[2]){el('line',{x1:cx,x2:cx,y1:Y(c[2][0]),y2:Y(c[2][1]),stroke:'#efefef','stroke-width':3},s);el('line',{x1:cx-16,x2:cx+16,y1:Y(c[2][1]),y2:Y(c[2][1]),stroke:'#efefef','stroke-width':3},s);el('line',{x1:cx-16,x2:cx+16,y1:Y(c[2][0]),y2:Y(c[2][0]),stroke:'#efefef','stroke-width':3},s)}
+  txt(s,cx,Y(c[2]?c[2][1]:c[1])-18,c[4],{'text-anchor':'middle',fill:'#efefef','font-size':38,'font-weight':700});
+  c[0].split('\n').forEach((l,j)=>txt(s,cx,B+42+j*34,l,{'text-anchor':'middle',fill:j?'#a3a3a3':'#efefef','font-size':28,'font-weight':j?400:600}));});
+ txt(s,40,24,'How deep the dip gets',{'font-size':26});}
+</script></body></html>
