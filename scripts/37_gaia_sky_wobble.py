@@ -5,7 +5,7 @@ At either conjunction (omega + f = 90 or 270 deg) the offset is zero, whatever t
 So if the Kepler dips are eclipses of this pair, every dip must fall where the wobble crosses zero.
 t_periastron is relative to JD 2457936.875 (DR4 reference epoch J2017.5, same as scripts 18 and 28).
 Inputs: data/gaia_astrometric_orbits_2677_5833.csv (from the Gaia TAP query below), data/event_fits.csv.
-Output: x/data_wobble.png, data/gaia_wobble_dip_offsets.csv"""
+Output: x/tweet4b.png, data/gaia_wobble_dip_offsets.csv"""
 import os, sys, numpy as np, pandas as pd, matplotlib
 matplotlib.use('Agg'); import matplotlib.pyplot as plt
 sys.path.insert(0, 'scripts')
@@ -95,4 +95,4 @@ moon = [x / 3.6e6 * np.pi / 180 * 384400e3 for x in sw]                  # metre
 print('peak-to-peak mas:', np.round(sw, 3), ' equivalent size at the Moon (m):', np.round(moon, 2))
 fig.text(0.056, 0.045, f"Line: Gaia DR4 orbit (shaded: 1σ range).   Red: dips predicted from Kepler's 2009-2013 timing.   "
          f"Full swing: {sw[0]*1000:.0f} and {sw[1]*1000:.0f} µas, like spotting a {moon[0]:.1f}-{moon[1]:.1f} m object on the Moon.", fontsize=13, color=MUT)
-fig.savefig('x/data_wobble.png', facecolor=BG); print('wrote x/data_wobble.png')
+fig.savefig('x/tweet4b.png', facecolor=BG); print('wrote x/tweet4b.png')

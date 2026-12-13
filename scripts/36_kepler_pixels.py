@@ -1,7 +1,7 @@
 """Data-driven social cards from Kepler's own pixels (1600x900, dark palette):
-  x/data_pixels.png : KOI-2677 Kepler pixel stamp, the difference image (where the light went missing), and the
+  x/tweet5b.png : KOI-2677 Kepler pixel stamp, the difference image (where the light went missing), and the
                       depth measured in raw pixels at each of the six dips
-  x/data_dips.png   : every individual Kepler dip of KOI-2677 (6) and KOI-5833 (3), raw aperture photometry
+  x/tweet2b.png   : every individual Kepler dip of KOI-2677 (6) and KOI-5833 (3), raw aperture photometry
 Target pixel files: python scripts/fetch_raw_data.py does not fetch these; this script downloads them (about 70 MB)."""
 import os, re, glob, requests, numpy as np, pandas as pd
 from astropy.io import fits
@@ -85,7 +85,7 @@ ax.set_ylim(0, 2000); ax.set_xlim(.5, 6.5); ax.set_xticks(range(1, 7)); ax.set_x
 ax.set_ylabel('dip depth (ppm), raw pixels'); ax.grid(axis='y', color=GRID); [ax.spines[s].set_visible(False) for s in ('top', 'right')]
 ax.set_title('Same depth at all six dips', fontsize=22, fontweight='bold', color=INK, loc='left', pad=34)
 ax.text(0, 1.03, 'raw pixels, not corrected for neighbours (catalog: 1,628 ppm)', transform=ax.transAxes, fontsize=14, color=MUT)
-fig.savefig('x/data_pixels.png', facecolor=BG); plt.close(fig)
+fig.savefig('x/tweet5b.png', facecolor=BG); plt.close(fig)
 
 # ---------- card 2: every dip ----------
 fig = plt.figure(figsize=(16, 9), dpi=100)
@@ -106,5 +106,5 @@ for i, (name, x) in enumerate(allE):
     yr = int(2009 + (x['tc'] + 54833 - 54832.5) / 365.25)
     ax.set_title(f'{name}  ·  {yr}', fontsize=14, color=INK, loc='left', pad=4)
 fig.text(0.056 + 4 * 0.185, 0.10, 'Grey: each 30-min reading.\nLine: 1.5-hour average.\nBlue: KOI-2677 (0.14% deep)\nGold: KOI-5833 (0.07% deep)', fontsize=14, color=MUT, va='bottom')
-fig.savefig('x/data_dips.png', facecolor=BG); plt.close(fig)
+fig.savefig('x/tweet2b.png', facecolor=BG); plt.close(fig)
 print(pd.read_csv('data/kepler_pixel_dips.csv').round(6).to_string(index=False))

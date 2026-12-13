@@ -4,7 +4,7 @@ Inputs (downloaded by fetch_raw_data.py into data/exofop/399827109/):
   5833Ic-dc20140807K.fits               Palomar 5 m PHARO adaptive optics, K_short, 0.025"/px (Ciardi)
   TIC399827109I-ef20200610-716.fits     Gemini North speckle reconstruction, PIXSCL 0.01095"/px (Furlan; PI Kraus)
 Companion separation: a_rel = 1.23 AU (data/physics_checks.csv, M-dwarf model) x parallax 1.310 mas = 1.6 mas.
-Output: x/data_zoom.png"""
+Output: x/tweet4c.png"""
 import glob, numpy as np, pandas as pd, matplotlib
 matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle, ConnectionPatch, Circle
@@ -69,4 +69,4 @@ ax.text(0, 1.035, 'drawn to scale · 0.006 arcseconds', transform=ax.transAxes, 
 ax.text(0.5, 0.12, f'This whole box is {1400 / fov:.0f}× smaller\nthan the Gemini image', transform=ax.transAxes, ha='center', fontsize=12, color=MUT)
 fig.text(0.056, 0.07, 'Images: ExoFOP (UKIRT and Palomar: D. Ciardi; Gemini speckle: E. Furlan, PI A. Kraus). '
          'Separation: ~1.2 AU orbit at Gaia\'s distance of ~760 parsecs. Dot sizes not to scale.', fontsize=12, color=MUT)
-fig.savefig('x/data_zoom.png', facecolor=BG); print('wrote x/data_zoom.png')
+fig.savefig('x/tweet4c.png', facecolor=BG); print('wrote x/tweet4c.png')
