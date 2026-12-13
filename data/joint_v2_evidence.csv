@@ -1,9 +1,9 @@
 system,variant,logL_OCC,logL_TR,dlnL_OCC_minus_TR
-KOI-2677,all,-294.06,-428.41,134.35
-KOI-2677,no_archival,-293.64,-364.61,70.97
-KOI-2677,gaia_astro_only,-293.43,-355.56,62.13
-KOI-2677,archival_sig2,-293.76,-380.58,86.82
-KOI-5833,all,-168.88,-214.12,45.24
-KOI-5833,no_archival,-167.95,-213.87,45.93
-KOI-5833,gaia_astro_only,-167.89,-213.86,45.97
-KOI-5833,archival_sig2,-168.88,-214.12,45.24
+KOI-2677,all,-294.06,-428.44,134.37
+KOI-2677,no_archival,-293.64,-363.86,70.22
+KOI-2677,gaia_astro_only,-293.43,-354.98,61.55
+KOI-2677,archival_sig2,-293.76,-379.84,86.08
+KOI-5833,all,-168.85,-210.44,41.59
+KOI-5833,no_archival,-167.92,-210.44,42.52
+KOI-5833,gaia_astro_only,-167.86,-201.29,33.43
+KOI-5833,archival_sig2,-168.85,-210.44,41.59

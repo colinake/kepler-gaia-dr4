@@ -1,0 +1,3 @@
+SOURCE_ID,teff_gspphot,teff_gspphot_lower,teff_gspphot_upper,radius_flame,radius_flame_lower,radius_flame_upper,mass_flame,mass_flame_lower,mass_flame_upper,logg_gspphot,mh_gspphot,teff_gspspec,lum_flame
+2128520920714120192,,,,,,,,,,,,,
+2131133948754549376,5814.9233,5812.887,5818.216,1.5418909,1.5054514,1.5758706,1.0570905,1.0169698,1.0974128,4.0368,-0.401,,2.448467
