@@ -32,6 +32,6 @@ All are 1600×900. `tweet1`, `2a`, `3`, `4a`, `5a` and `6` are rendered from `ca
 
 ## As posted
 
-Tweet 4 went out without the KOI-5850 sentence, and tweet 1 went out with the old "Three" headline image. This closing tweet was added after tweet 7:
+Tweet 1 went out with the "Two" image; tweet 4 went out without the KOI-5850 sentence. This closing tweet was added after tweet 7:
 
-**8/** One correction - the first image says three, but it's two. KOI-2677 and KOI-5833 hold up as red dwarfs. The third, KOI-5850, matches Gaia's timing too, but I couldn't get the velocity data to tell planet from star. If anyone can pull its Gaia epoch RVs, I'd love a look.
+**8/** About the third one from tweet 3: KOI-5850 matches Gaia's timing too, but I couldn't get the velocity data needed to tell planet from star. So it's still an open question. If anyone can pull its Gaia epoch RVs, I'd love a look.
