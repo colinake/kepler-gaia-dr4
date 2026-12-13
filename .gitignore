@@ -7,3 +7,4 @@ data/kepler_lc/
 data/tess/
 data/exofop/*/files.zip
 data/exofop/*/files/
+logs/
