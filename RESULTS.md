@@ -172,3 +172,21 @@ The joint-model OCC prediction is 2,330 [2,220, 2,500]. All four apertures are c
 The fitted depth at the predicted time exceeds 91% of the noise trials, so TESS does not detect the dip significantly either.
 
 Verdict: the earlier "1-2 sigma against" was a measurement artifact (high confidence that it should be withdrawn; moderate confidence in the exact dilution factor). TESS is uninformative between the two hypotheses.
+
+## Joint model: final hypothesis comparison (scripts/32, resumed TR chains, 2026-12-13)
+
+Both hypotheses have the same parameters, so max log-likelihoods compare directly. The TR values are after 4,000 + 16,000 steps.
+
+| | OCC (dip = companion hidden) | TR (dip = companion in front) | Delta logL |
+|---|---|---|---|
+| KOI-2677 | -295.1 | -354.8 | 59.7 |
+| KOI-5833 | -170.7 | -273.3 | 102.6 |
+
+- **What penalizes TR.** The Kepler light curve fits equally well under both. The TR penalty comes entirely from the Gaia orbit terms (chi^2 contributions):
+  - KOI-2677: RV omega 41.5, astrometric a0 25.1.
+  - KOI-5833: RV Tp 45.2, astrometric Tp 43.3, astrometric e 33.0, RV e 10.6.
+- **Robustness to Gaia errors.** If every Gaia uncertainty were underestimated by a factor 2, the gaps shrink to roughly 15 and 26. That still favors OCC.
+- **Caveats.**
+  - TR acceptance is 0.12-0.14. A better TR optimum can't be fully excluded, but 20,000 steps plus the initial multi-start optimiser found none.
+  - The conclusion rests on DR4 conventions checked on ~180 EBs.
+  - KOI-5850 is not modelled (no RV orbit).
