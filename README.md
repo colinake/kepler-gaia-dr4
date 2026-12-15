@@ -29,6 +29,7 @@ moderate to high for KOI-5833. The decisive test is near-infrared photometry of 
 A third match, **KOI-5850.01**, has no Gaia RVS orbit and is unresolved.
 
 Write-ups: [`writeup/rnaas/rnaas.pdf`](writeup/rnaas/rnaas.pdf) (research note, current),
+[`writeup/explainer.pdf`](writeup/explainer.pdf) (plain-language explainer, current),
 [`writeup/technical_summary.pdf`](writeup/technical_summary.pdf) and [`writeup/three_kois.pdf`](writeup/three_kois.pdf) (older; they predate the v3 model below).
 The full log, including claims we later withdrew, is [`RESULTS.md`](RESULTS.md); its first section is the current status.
 
@@ -91,6 +92,7 @@ The joint model (`scripts/32`) takes 20 to 40 minutes per chain; its chains are 
 | 42, 45 | Joint model v3: companion radius and flux free, projected RVS amplitude; term-by-term comparison |
 | 43 | K<sub>s</sub> depth from empirical dwarf colours (Pecaut & Mamajek 2013) |
 | 44 | Corrected RVS-sign check on Kepler false-positive EBs |
+| 46-47 | Size-test figure and plain-language explainer PDF |
 | 11, 23-25, 35 | Write-ups, schematic, Instagram graphics, research-note draft |
 | 36 | Kepler target pixel files: per-dip difference images and raw-pixel depths (downloads TPFs into `data/kepler_tpf/`, ~70 MB) |
 | 37 | Gaia DR4 astrometric orbits as on-sky wobble vs time, with Kepler-predicted dip times |
