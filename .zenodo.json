@@ -1,0 +1,11 @@
+{
+  "title": "kepler-gaia-dr4: Gaia DR4 orbits of Kepler planet candidates KOI-2677.01 and KOI-5833.01",
+  "upload_type": "software",
+  "description": "Code and derived data for a cross-match of Kepler Objects of Interest with Gaia DR4 two-body orbits. Shows that the long-period planet candidates KOI-2677.01 and KOI-5833.01 are most likely occultations of M-dwarf companions in eccentric binaries. Accompanies a Research Note of the AAS.",
+  "creators": [
+    {"name": "Ake, Colin", "affiliation": "Independent Researcher", "orcid": "0000-0003-4689-9966"}
+  ],
+  "license": "MIT",
+  "keywords": ["Kepler", "Gaia DR4", "eclipsing binaries", "M dwarfs", "astrometric binaries", "exoplanet false positives"],
+  "access_right": "open"
+}

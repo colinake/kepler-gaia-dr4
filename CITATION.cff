@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite it as below."
+title: "kepler-gaia-dr4: Gaia DR4 orbits of Kepler planet candidates KOI-2677.01 and KOI-5833.01"
+type: software
+authors:
+  - family-names: Ake
+    given-names: Colin
+    affiliation: Independent Researcher
+    orcid: "https://orcid.org/0000-0003-4689-9966"
+license: MIT
+repository-code: "https://github.com/colinake/kepler-gaia-dr4"
+version: "1.0.0"
+date-released: "2026-12-15"
+keywords: [Kepler, "Gaia DR4", "eclipsing binaries", "M dwarfs"]
