@@ -1,5 +1,7 @@
 # Kepler × Gaia DR4
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25263725.svg)](https://doi.org/10.5281/zenodo.25263725)
+
 A hobby project, done with an AI assistant (Anthropic's Claude), that cross-matches every Kepler Object of
 Interest (KOI) host star against Gaia Data Release 4 (released December 2026). The goal is to find Kepler
 planet candidates whose host star Gaia now shows to have a stellar companion at the planet's period.
