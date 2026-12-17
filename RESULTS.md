@@ -13,11 +13,11 @@ Read **Current status** first. Nothing here is peer reviewed.
 | Topic | Current result | Section |
 |---|---|---|
 | Period matches | 10 KOI-orbit pairs (9 KOIs) within 2%; 0.43 expected | §3 |
-| Companion masses (joint model v3) | 0.41 [0.36, 0.46] and 0.22 [0.21, 0.24] M☉ | Joint model v3 |
-| Companion radius measured from the dip shape | 0.41 [0.33, 0.51] and 0.27 [0.21, 0.36] R☉ (no mass-radius prior) | Joint model v3 |
+| Companion masses (joint model v4) | 0.35 [0.33, 0.38] and 0.22 [0.21, 0.24] M☉ | Joint model v4 |
+| Companion radius measured from the dip shape | 0.35 [0.30, 0.39] and 0.27 [0.21, 0.37] R☉ (no mass-radius prior) | Joint model v4 |
 | DR4 conventions | t_periastron relative to J2017.5 verified; astrometric ω has a 180° ambiguity; RVS P, e, i, ω, Tp are copied from the astrometric solution | Convention check, joint model v2 |
 | Which body is in front at the dips | Primary in front (companion occulted): from the dip shape at the Gaia orbit; RVS sign agrees (~2:1 reliable); KOI-2677 2013 spectra agree | Joint model v3 |
-| Occultation vs transit | Δln L = 40 and 13 (light curve + astrometry); 120 and 22 with all terms | Joint model v3 |
+| Occultation vs transit | Δln L = 7 and 13 (light curve + astrometry); 20 and 23 adding RVS K; ~10⁴ and 29 with ground RVs. (v3's 40 and 120 for KOI-2677 were wrong; see below) | Joint model v4 |
 | TESS S54 (KOI-2677) | Consistent with occultation after dilution correction, but uninformative | TESS re-check |
 | K<sub>s</sub> depth prediction | ~6× (3-10×) and ~11× (7-18×) the Kepler depth: 0.6-1.7% and 0.6-1.4% | Joint model v3 |
 
@@ -296,3 +296,31 @@ Other checks by the reviewer: Δln L values reproduce; R2 halves of the chain ag
 The TESS paragraph was cut from the research note for length (1,500-word limit); the TESS result is unchanged (TESS re-check section).
 Reviewer's confidence after v3: occultation about 90% (KOI-2677) and 80% (KOI-5833); stellar companion about 97% and 94%.
 
+
+
+## Update 17 Dec 2026: joint model v4 (two independent implementations)
+
+Spec: v3 plus, for KOI-2677, the 21 APOGEE DR17 visits (error sqrt(vrelerr² + 0.08²), γ profiled) replacing the
+McDonald-Keck term; for KOI-5833, v(2014-02-21) − v(2014-07-26) = +3.5 ± 1.3 km/s replacing the absolute-RV term.
+Run separately by two agents (`scripts/v4/opus`, `scripts/v4/fable`; tables in `data/joint_v4/`). 32 walkers,
+4000-5000 steps, two seeds each; τ 130-340 steps, R-hat ≤ 1.02 except non-converged KOI-2677 TR (irrelevant, 10⁴ worse).
+
+| | KOI-2677 OCC | KOI-5833 OCC |
+|---|---|---|
+| e | 0.452 [0.450, 0.455] | 0.36 [0.32, 0.40] |
+| ω (°) | 329.7 [329.2, 330.2] | 217 [211, 224] |
+| M2 (M☉) | 0.354 [0.326, 0.381] | 0.22 [0.21, 0.24] |
+| R2 (R☉) | 0.35 [0.30, 0.39] | 0.27 [0.21, 0.37] |
+| F2 (ppm) | 1,720 [1,644, 1,860] | 776 [740, 900] |
+| K (km/s) | 10.53 | 5.68 |
+
+Δln L (OCC − TR): KOI-2677 6.8 (lc+ast), 20.2 (+RVS), ~9,930 (+APOGEE); KOI-5833 13.4-13.7, 23.4-23.9, 28.8-29.5.
+The KOI-2677 lc+ast transit mode (e 0.40, ω ≈ 170°, M1 0.85, R1 2.39, M2 0.28, R2 0.11, F2 ≈ 0) was found only by
+the Opus run's per-variant MCMC; I confirmed it in the Fable code (logpost −304.36 both). Note: in
+`data/joint_v4/opus/v4_evidence_final.csv` the chi columns of rows marked "variant MCMC" are stale; the
+logpost/loglike values are right (see its log).
+
+Other checks: KOI-2677 Td unchanged from v3 (0.13 min); APOGEE conjunction pull +0.05 ± 0.08 to +0.18 ± 0.16 d;
+χ²_ast 2.2 → 5.1 (a0 0.186 vs Gaia 0.212 ± 0.020 mas); T1 = 5700 vs 6055 vs 6140 K in the G-band flux share changes
+the fit by 0.01 in ln L. K_s depth: empirical colours 0.99-1.96% (KOI-2677) and 0.57-1.40% (KOI-5833)
+(`scripts/51`); blackbody 0.71% and 0.50%.

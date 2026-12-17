@@ -1,0 +1,3 @@
+system,kepler_depth_ppm,T1_range,M2_range,amp_min,amp_mid,amp_max,Ks_depth_ppm_min,Ks_depth_ppm_max
+KOI-2677,1721,6000-6180,0.326-0.381,5.78,8.06,11.36,9950,19551
+KOI-5833,776,5815-6261,0.209-0.236,7.32,11.1,18.08,5679,14031

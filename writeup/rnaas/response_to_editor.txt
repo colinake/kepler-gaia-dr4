@@ -1,0 +1,42 @@
+Response to the editor, AAS85303
+
+Thank you for the careful read. I've made each change requested, and I've also corrected one error of my own (described under "Additional changes"). The revised text is 1,497 words including references and acknowledgments.
+
+1. Comparison of matched pairs against chance.
+I removed the global comparison (10 matches against 0.43 expected, and the shuffle test). Its only purpose was to show that the period matches are physical rather than coincidental, and one per-object sentence now does that: an unrelated Kepler-field orbit matches either period this closely only about 0.1% of the time.
+
+2. First person singular.
+The text now uses "I" throughout.
+
+3. Morton et al. 2016.
+Now cited in the introduction, with their false-positive probabilities (0.66 for KOI-2677.01, 0.43 for KOI-5833.01) and their most likely false-positive scenario (an eclipsing binary, probabilities 0.57 and 0.39). These probabilities are also in Table 1. The Caveats section also discusses their very low on-target probability for KOI-5833.01 (8 x 10^-7). I measure the same centroid offset, and I explain why I still consider the target the likely source: an unrelated eclipsing star would have to match both the period and the conjunction time of the target's own Gaia orbit.
+
+4. Meaning of "occultation".
+The introduction now defines both terms: occultation means the primary passes in front of the companion (a secondary eclipse), and transit means the companion passes in front of the primary.
+
+5. "A decisive test" paragraph.
+Removed, including the radial-velocity sentence. One sentence with the predicted Ks depths and the dates of the next well-placed events remains in the Caveats section. On planet occultations: a Jupiter-sized planet at these periods would reflect less than 1 ppm, so a planet occultation could not produce the observed dips of 784-1,628 ppm.
+
+Additional changes
+
+a. Error in the likelihood comparison. While rerunning the joint model with new data (below), I found that my earlier fit had not found the best transit solution for KOI-2677 when only the light curve and astrometric orbit are used. With that solution found, occultation is preferred by Delta ln L = 7, not 40 as submitted. A second, independent implementation of the model confirms the corrected value. That transit solution needs a 2.4 R_sun primary and a 0.28 M_sun companion that emits no light, so it is physically implausible. The conclusion for KOI-2677 now rests mainly on the APOGEE velocities in (b). The values for KOI-5833 were unaffected (13).
+
+b. APOGEE velocities for KOI-2677. Twenty-one public APOGEE DR17 velocities give an independent orbit (e = 0.456 +/- 0.005, K = 10.57 km/s). They place the conjunction with the companion behind the primary 0.17 +/- 0.16 d from the Kepler dips and the opposite conjunction 60 d away, which rules out a transit. With these data the companion mass changes from 0.41 to 0.35 M_sun, and the predicted companion flux now agrees with the observed depth. The earlier note that the KOI-2677 depth was low for its companion mass is therefore removed. Cited: Abdurro'uf et al. 2022.
+
+c. Archival velocities for KOI-5833. An archival Keck/HIRES spectrum (2014 Feb) and TRES and HIRES spectra on ExoFOP give a velocity change of +3.5 +/- 1.3 km/s, against +2.6 predicted for occultation and -1.0 for transit.
+
+d. Removed a claim. I removed the earlier claim of an 8.0 km/s velocity drop between two 2013 spectra of KOI-2677. On rechecking, that measurement mixed telluric references from different detector chips and was biased. Measured consistently, the drop is 6.9 km/s, which agrees with the APOGEE orbit (6.86 predicted).
+
+e. Removed an introduction claim. I removed the statement that long-period candidates are hard to vet with radial velocities.
+
+f. Prior discovery. Cited Wang et al. 2013 and 2015 (Planet Hunters), who first reported both candidates.
+
+g. Temperature. Removed the caveat about conflicting catalog temperatures for KOI-2677. APOGEE (6,094 K) and Wang et al. 2013 (6,133 K) agree, and the model results do not depend on the choice.
+
+h. Infrared predictions. The predicted Ks depths are updated for the new masses: 0.7-2.0% and 0.5-1.4%, from empirical dwarf colors and blackbodies.
+
+i. Acknowledgments. Added acknowledgments for the Keck Observatory Archive and SDSS-IV/APOGEE, and the corresponding facilities.
+
+The code, data and both model implementations are in the public repository cited in the paper.
+
+Colin Ake

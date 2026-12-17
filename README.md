@@ -12,21 +12,22 @@ All code was written with an AI assistant and has not been independently reviewe
 ## Main result
 
 KOI-2677.01 (P = 237.8 d) and KOI-5833.01 (P = 440.2 d) have Gaia DR4 astrometric orbits at the Kepler period.
-Those orbits imply companions of about 0.41 and 0.22 solar masses: stars, not planets.
+Those orbits imply companions of about 0.35 and 0.22 solar masses: stars, not planets.
 
 Our interpretation: each Kepler dip is the **occultation** of an M-dwarf companion (it passes behind the primary
 and its light is blocked). The transit at the other conjunction misses because the orbit is eccentric.
 
 | Evidence | Where |
 |---|---|
-| 9 KOIs (10 KOI-orbit pairs) have Gaia periods within 2% of the Kepler period; 0.43 pairs expected by chance | `scripts/05`, RESULTS.md §3 |
-| With the orbit fixed by Gaia, the dip shape measures the eclipsed body's radius: 0.41 and 0.27 R☉, as expected for M dwarfs of these masses (no mass-radius relation assumed) | `scripts/42, 45` |
-| Light curve + Gaia astrometric orbit favour occultation over transit by Δln L = 40 and 13 (120 and 22 with the RVS amplitude and archival RVs) | `scripts/42, 45` |
-| Archival 2013 spectra show KOI-2677's velocity dropping 8 km/s in 26 d, as the Gaia orbit predicts for the occultation orientation | `scripts/14-16` |
-| Prediction: the dip is about 6× (KOI-2677) and 11× (KOI-5833) deeper in K<sub>s</sub>, from empirical dwarf colours | `scripts/43` |
+| An unrelated Kepler-field Gaia orbit matches either period this closely only about 0.1% of the time | RESULTS.md (chance estimates) |
+| With the orbit fixed by Gaia, the dip shape measures the eclipsed body's radius: 0.35 and 0.27 R☉, as expected for M dwarfs of these masses (no mass-radius relation assumed) | `scripts/v4` |
+| 21 APOGEE DR17 velocities of KOI-2677 put the companion-behind conjunction 0.17 ± 0.16 d from the dips and the companion-in-front conjunction 60 d away: transit excluded | `scripts/49` |
+| KOI-5833: archival Keck/HIRES and TRES velocities change by +3.5 ± 1.3 km/s; occultation predicts +2.6, transit −1.0 | `scripts/50` |
+| Joint model v4, occultation minus transit Δln L: 7 and 13 (light curve + astrometry), ~10⁴ and 29 (all terms) | `scripts/v4`, `data/joint_v4` |
+| Prediction: K<sub>s</sub> occultation depths 0.7–2.0% (KOI-2677) and 0.5–1.4% (KOI-5833) | `scripts/51` |
 
-Confidence that the companions are stars: high. Confidence in the occultation interpretation: high for KOI-2677,
-moderate to high for KOI-5833. The decisive test is near-infrared photometry of a dip (next KOI-2677 events: 2027-10-09 and 2028-06-03).
+Confidence that the companions are stars: high. Confidence in the occultation interpretation: very high for KOI-2677
+(APOGEE), high for KOI-5833. Near-infrared photometry of a dip would confirm it (next KOI-2677 events: 2027-10-09 and 2028-06-03).
 
 A third match, **KOI-5850.01**, has no Gaia RVS orbit and is unresolved.
 
@@ -34,6 +35,17 @@ Write-ups: [`writeup/rnaas/rnaas.pdf`](writeup/rnaas/rnaas.pdf) (research note, 
 [`writeup/explainer.pdf`](writeup/explainer.pdf) (plain-language explainer, current),
 [`writeup/technical_summary.pdf`](writeup/technical_summary.pdf) and [`writeup/three_kois.pdf`](writeup/three_kois.pdf) (older; they predate the v3 model below).
 The full log, including claims we later withdrew, is [`RESULTS.md`](RESULTS.md); its first section is the current status.
+
+## Corrections (2026-12-17, joint model v4)
+
+- **The v3 Δln L = 40 for KOI-2677 (light curve + astrometry) was wrong.** The v3 search never found the best transit
+  solution under that likelihood. Two independent v4 implementations agree it is 7 (the transit solution needs a
+  2.4 R☉ primary and a dark 0.28 M☉ companion). The v3 "120 with all terms" also included the biased 8 km/s term below.
+- **The 8.0 km/s drop between the 2013 McDonald and Keck spectra was biased** (telluric reference bands from different
+  chips). Measured on the same chip it is 6.9 km/s, matching the APOGEE orbit (6.86).
+- KOI-2677 now uses APOGEE: e = 0.452, M2 = 0.35 M☉, R2 = 0.35 R☉. The old "shallow dip" concern is gone: the
+  expected companion flux, 1,090–3,140 ppm, now brackets the observed 1,720 ppm.
+- The ExoFOP HIRES files do not share chip zero points between epochs; the earlier KOI-5833 +5.5 km/s was an artefact.
 
 ## Corrections after review (2026-12-13)
 
@@ -50,7 +62,7 @@ An independent AI review of the analysis found real problems. What changed:
 
 1. **KOI-5833 rests mostly on the light-curve shape.** Δln L = 13 from the light curve + astrometry assumes white noise; correlated Kepler noise would lower it.
    Its orientation evidence from the RVS amplitude is 2.1σ and only ~2:1 reliable; its archival RVs are uninformative.
-2. **KOI-2677's dip is shallow for its companion.** Empirical colours put a 0.41 M☉ M dwarf's Kepler-band share at 1,500-9,900 ppm; the fitted occultation depth is 1,690 ppm, at the low end (`scripts/43`). Possible causes: lower M2, a hotter primary, or third light.
+2. ~~KOI-2677's dip is shallow for its companion.~~ Resolved by v4: with M2 = 0.35 M☉ (APOGEE) the expected Kepler-band share is 1,090-3,140 ppm against 1,720 ppm fitted (`scripts/51`).
 3. **Maximum-likelihood comparison, not Bayesian evidence.** Log-priors differ by at most 5, so this should not change the sign.
 4. **Third light is not modelled.** An unresolved third star would dilute the depths; the photocentre orbit size limits this but does not exclude it.
 5. **The catalog Teff of KOI-2677 disagrees**: 5,185 K (DR25) vs 6,140 K (TIC). This mainly moves the K<sub>s</sub> prediction (3-10×).

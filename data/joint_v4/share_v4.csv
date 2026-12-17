@@ -1,0 +1,3 @@
+system,observed_ppm,expected_ppm_min,expected_ppm_max,ratio_expected_over_observed
+KOI-2677,1721,1085,3139,0.6-1.8
+KOI-5833,776,378,1257,0.5-1.6

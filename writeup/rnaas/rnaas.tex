@@ -19,46 +19,48 @@
 \email{FILL IN email}
 
 \begin{abstract}
-Cross-matching \kepler\ Objects of Interest with \gaia\ Data Release 4 (DR4) two-body orbits, we find 10 KOI--orbit pairs with periods agreeing within 2\%, against 0.43 expected by chance. Two are long-period planet candidates, KOI-2677.01 (237.8\,d) and KOI-5833.01 (440.2\,d), whose orbits require companions of 0.41 and 0.22\,\msun. With the orbit fixed by \gaia, the shape of each \kepler\ dip measures the radius of the eclipsed body: 0.41 and 0.27\,$R_\odot$, as expected for M dwarfs of these masses. A body this size passing in front of the primary would block 30--40 times more light than the observed dips. Fits of the light curves and astrometric orbits favor occultation of the companion over transit by $\Delta\ln L = 40$ and 13. Both signals are most likely secondary eclipses of M dwarfs; KOI-5833.01 is the weaker case. We predict $K_s$-band depths of about 1\%.
+Two long-period \kepler\ planet candidates, KOI-2677.01 (237.8\,d) and KOI-5833.01 (440.2\,d), have \gaia\ DR4 astrometric orbits at the \kepler\ period, requiring companions of 0.35 and 0.22\,\msun. With the orbit fixed, the dip shapes give eclipsed-body radii of 0.35 and 0.27\,$R_\odot$, as expected for M dwarfs; such a body passing in front of the primary would block 25--40 times more light than observed. Both dips are therefore occultations, in which the primary hides the M dwarf. For KOI-2677, 21 APOGEE velocities place the conjunction with the companion behind the primary within 0.2\,d of the dips. For KOI-5833, archival velocities change with the sign an occultation predicts. I predict $K_s$-band depths of 0.7--2.0\% and 0.5--1.4\%.
 \end{abstract}
 
 \keywords{Eclipsing binary stars (444) --- M dwarf stars (982) --- Exoplanet detection methods (489) --- Astrometric binary stars (79)}
 
 \section{Introduction}
 
-Long-period \kepler\ candidates \citep{borucki2010, thompson2018} are hard to vet with radial velocities; a \gaia\ \citep{prusti2016} DR4 orbit \citep{gaia2026} at the \kepler\ period is a direct test. We report two such cases.
+KOI-2677.01 and KOI-5833.01 were reported by Planet Hunters \citep{wang2013, wang2015} and remain candidates in the NASA Exoplanet Archive. \citet{morton2016} gave them false-positive probabilities of 0.66 and 0.43, with an eclipsing binary the most likely false-positive scenario (probabilities 0.57 and 0.39); neither was validated. A \gaia\ \citep{prusti2016} DR4 orbit \citep{gaia2026} at the \kepler\ period now identifies the companion. Throughout, \emph{occultation} means the primary passes in front of the companion (a secondary eclipse), and \emph{transit} means the companion passes in front of the primary.
 
 \section{Cross-match}
 
-We matched 8,214 KOI hosts to \gaia\ DR4 through TIC v8.2 \citep{stassun2019} and the \gaia\ neighbourhood tables, matching 8,002. Among 114 pairs of a non-false-positive KOI and a DR4 two-body orbit, 10 (nine distinct KOIs) have $|P_\mathrm{Gaia}/P_\mathrm{KOI} - 1| < 2\%$, against 0.43 expected from shuffling periods among hosts (0 of 20,000 shuffles reach 10). Two are KOI-2677.01 and KOI-5833.01 (Table~\ref{tab:params}). Both are still candidates in the NASA Exoplanet Archive; \citet{gaia2026} cross-matched only confirmed planets. Both hosts also have DR4 RVS orbits, but these fit only $K$ and the systemic velocity on the astrometric elements, so they add only the sign of the velocity curve.
-
-For KOI-2677, McDonald 2.7\,m and Keck/HIRES \citep{petigura2017} spectra taken 26 days apart in 2013 show the velocity falling by 8.0\,\kms; the astrometric orbit predicts a fall of $6.8 \pm 1.7$\,\kms\ in one of its two 180$^\circ$-equivalent orientations and an equal rise in the other. Adaptive-optics and speckle images on ExoFOP show no other star between about 0\farcs15 and 1\farcs5 of either host, to their contrast limits.
+I matched 8,214 KOI hosts \citep{thompson2018} to \gaia\ DR4 through TIC v8.2 \citep{stassun2019}. Among 114 pairs of a non-false-positive KOI and a DR4 two-body orbit, 10 have periods agreeing within 2\%. Two are long-period candidates, KOI-2677.01 and KOI-5833.01 (Table~\ref{tab:params}). An unrelated \kepler-field orbit matches either period this closely only about 0.1\% of the time, so these matches are physical. High-resolution images on ExoFOP show no other star 0\farcs15--1\farcs5 from either host, to their contrast limits.
 
 \section{Which body is eclipsed?}
 
-The astrometric orbit fixes the conjunction times and the companion's sky speed, so the dip duration fixes the chord and ingress and egress fix the smaller body's radius. With the companion's radius and \kepler-band flux free (no mass--radius relation), the eclipsed body has $R_2 = 0.41$ and 0.27\,$R_\odot$ (Table~\ref{tab:params}; 95\% ranges 0.27--0.64 and 0.17--0.69\,$R_\odot$), close to main-sequence values for the measured masses. It supplies 1,690 and 770\,ppm of the \kepler-band light. Empirical dwarf colours \citep{pecaut2013} predict 390--1,290\,ppm for the KOI-5833 companion, consistent, and 1,500--9,900\,ppm for KOI-2677, where the observed depth sits at the low end. A body of this size crossing the primary would produce dips of about 6\% and 2\%.
+The orbit fixes the companion's sky speed, so the dip duration and ingress time measure the eclipsed body's radius. With the companion's radius and flux free, the eclipsed body has $R_2 = 0.35$ and 0.27\,$R_\odot$, close to main-sequence values for the measured masses, and supplies 1,720 and 780\,ppm of the \kepler-band light. Empirical dwarf colours \citep{pecaut2013} predict 1,090--3,140 and 380--1,260\,ppm, consistent with both. A body of this size crossing the primary would produce dips of about 4\% and 3\%.
 
-A dark transiting body must be small to match the depths (0.11 and 0.05\,$R_\odot$ in the best fits), shortening ingress and egress. For KOI-2677 the best transit solution then needs an orbit far from \gaia's ($\Delta\chi^2 = 79$) and a 2.3\,$R_\odot$ primary; for KOI-5833 it fits the light curve worse by $\Delta\chi^2 = 24$. A white dwarf (about 0.02\,$R_\odot$) is too small for either fit.
+A dark transiting body must be small to match the depths (0.11 and 0.05\,$R_\odot$), shortening ingress and egress. For KOI-2677 the best transit solution needs a 2.4\,$R_\odot$ primary (3$\sigma$ above its prior) and a 0.28\,\msun\ companion that emits no light; for KOI-5833 it fits the light curve worse by $\Delta\chi^2 = 23$.
 
-The RVS amplitude has the occultation sign for both stars (2.8$\sigma$, 2.1$\sigma$), though among 29 \kepler\ false-positive eclipsing binaries this sign picks the eclipsing conjunction only two times in three. The 2013 spectra of KOI-2677 agree; archival velocities of KOI-5833 are uninformative (about 1$\sigma$).
+DR4 RVS orbits fit only $K$ and the systemic velocity on the astrometric elements. Their amplitudes have the occultation sign for both stars (2.8$\sigma$, 2.1$\sigma$), a sign that picks the eclipsing conjunction for only two in three of 29 \kepler\ false-positive eclipsing binaries.
+
+\section{Ground-based velocities}
+
+A Keplerian fit to 21 APOGEE DR17 velocities of KOI-2677 \citep{abdurrouf2022} gives $P = 237.71 \pm 0.10$\,d, $e = 0.456 \pm 0.005$, $\omega = 329.6 \pm 0.5^\circ$ and $K = 10.57 \pm 0.06$\,\kms, so $M_2 \sin i \approx 0.35$\,\msun. It places the companion-behind conjunction $0.17 \pm 0.16$\,d from the \kepler\ dips and the opposite conjunction $59.6 \pm 0.4$\,d away.
+
+For KOI-5833, archival Keck/HIRES and TRES spectra, tied through telluric lines, give a velocity change of $+3.5 \pm 1.3$\,\kms\ from 2014 February to 2014 July and 2019 May, the error dominated by wavelength zero points. The occultation model predicts $+2.6$\,\kms\ and the transit model $-1.0$\,\kms.
 
 \section{Joint model}
 
-We fit the \kepler\ long-cadence light curves with \texttt{emcee} \citep{foreman-mackey2013} together with the \gaia\ astrometric orbit, using its published covariance and summing over the four equivalent sky orientations. Primary masses and radii have Gaussian priors (\gaia\ DR3 FLAME, \citealt{vallenari2023}, for KOI-5833; TIC v8.2 and \kepler\ DR25 for KOI-2677); both hypotheses have the same free parameters. With the light curve and astrometric orbit only, occultation is preferred by $\Delta\ln L = 40$ (KOI-2677) and 13 (KOI-5833), differences of maximum log-likelihood; adding the RVS amplitude and archival velocities gives 120 and 22. Log-priors differ by at most 5. In the occultation solutions the other conjunction misses the primary, explaining the lack of a second dip. Three sampler seeds agree on the transit maximum to within 0.4; the chains are short (6--8 autocorrelation times for $R_2$), so quoted ranges are good to about 10\%.
-
-\section{A decisive test}
-
-An occultation of an M dwarf is strongly chromatic. Using empirical dwarf colours \citep{pecaut2013}, we predict $K_s$-band depths of about 6 (range 3 to 10) times the \kepler\ depth for KOI-2677 and 11 (7 to 18) times for KOI-5833 (Table~\ref{tab:params}); a dark transiting body would give nearly the \kepler\ depth, and a hot white dwarf a shallower one. The next KOI-2677 events are centred near 2027 October 9 12:00 UT and 2028 June 3 06:50 UT, and the next KOI-5833 event near 2028 May 14 11:50 UT. A few radial velocities with a 1.5\,m class telescope would independently fix the orientation.
+I fit the \kepler\ light curves with \texttt{emcee} \citep{foreman-mackey2013} together with the \gaia\ astrometric orbit (with its covariance, over the four equivalent sky orientations), the RVS amplitude and the ground velocities, with priors on primary mass and radius (\gaia\ DR3 FLAME, \citealt{vallenari2023}; TIC v8.2). Differences of maximum log-likelihood (occultation $-$ transit) are 7 (KOI-2677) and 13 (KOI-5833) from the light curve and astrometric orbit alone, 20 and 23 adding the RVS amplitude, and about $10^4$ and 29 adding the ground velocities. Log-priors differ by at most 6. In the occultation solutions the other conjunction misses the primary, explaining the lack of a second dip. Two independent implementations, each with two sampler seeds, agree on posterior medians within 1$\sigma$ and on maxima within 0.5.
 
 \section{Caveats}
 
-The comparison uses maximum likelihoods, not Bayesian evidence, and assumes white noise; the fit residuals show no significant correlation. The shallow KOI-2677 depth may mean a lower companion mass, a hotter primary, or light from an unresolved third star, which the size of the photocentre orbit limits but does not exclude. Catalog temperatures for KOI-2677 disagree (5,185\,K in \citealt{thompson2018}; 6,140\,K in TIC v8.2), which mainly changes the predicted infrared contrast. A third match, KOI-5850.01 (303.2\,d), lacks an RVS orbit and remains unresolved.
+The comparison uses maximum likelihoods, not Bayesian evidence, and assumes white noise (the residuals show none). The KOI-5833 orientation rests on the RVS amplitude and one velocity difference. \citet{morton2016} gave KOI-5833.01 an on-target probability of $8 \times 10^{-7}$ from its centroid; I also find the in-dip centroid offset by 1--1\farcs5 (about 3$\sigma$). But an unrelated eclipsing star would have to match both the period and the conjunction time of the target's own \gaia\ orbit (chance about $10^{-4}$). A third match, KOI-5850.01 (303.2\,d), lacks an RVS orbit and remains unresolved.
 
-We conclude that KOI-2677.01 and KOI-5833.01 are not planets but eccentric binaries with M-dwarf companions, most likely seen in occultation, and suggest they be treated as astrophysical false positives pending infrared confirmation. Code and data: \url{https://github.com/colinake/kepler-gaia-dr4}, archived as \dataset[doi:10.5281/zenodo.25263726]{https://doi.org/10.5281/zenodo.25263726} \citep{ake2026}.
+Empirical colours give $K_s$ occultation depths 6--18 times the \kepler\ depths (blackbodies 4--6); a dark transiting body would give about the \kepler\ depth. The next well-placed events are near 2027 October 9 12:00 UT and 2028 June 3 06:50 UT (KOI-2677) and 2028 May 14 11:50 UT (KOI-5833).
+
+I conclude that KOI-2677.01 and KOI-5833.01 are not planets but eccentric binaries with M-dwarf companions seen in occultation, and suggest they be treated as astrophysical false positives. Code and data: \url{https://github.com/colinake/kepler-gaia-dr4}, archived as \dataset[doi:10.5281/zenodo.25263726]{https://doi.org/10.5281/zenodo.25263726} \citep{ake2026}.
 
 \begin{table}[h]
 \centering
-\caption{\kepler\ and \gaia\ DR4 parameters. $M_2$, $R_2$, $e$ and $i$ are joint-model posterior medians with 68\% ranges; $\Delta\ln L$ (occultation $-$ transit) uses the light curve and astrometric orbit only, or (in parentheses) all terms.}
+\caption{\kepler\ and \gaia\ DR4 parameters. $M_2$, $R_2$, $e$ and $i$ are joint-model posterior medians with 68\% ranges. $\Delta\ln L$ (occultation $-$ transit) uses the light curve and astrometric orbit only, or (in parentheses) all terms.}
 \label{tab:params}
 \footnotesize
 \begin{tabular}{lcc}
@@ -71,23 +73,25 @@ KIC & 9958387 & 10850327 \\
 \gaia\ astrometric period (d) & $237.28 \pm 0.73$ & $441.2 \pm 1.8$ \\
 \gaia\ RVS $K$ (\kms) & $9.5 \pm 3.4$ & $4.8 \pm 2.3$ \\
 \kepler\ depth (ppm); duration (h) & 1,628; 10.5 & 784; 12.2 \\
-$M_2$ (\msun) & 0.41 [0.36, 0.46] & 0.22 [0.21, 0.24] \\
-$R_2$ ($R_\odot$), from the light curve & 0.41 [0.33, 0.51] & 0.27 [0.21, 0.36] \\
-$e$; $i$ (deg) & 0.51 [0.47, 0.56]; 89.3 & 0.36 [0.33, 0.40]; 89.6 \\
-Predicted $K_s$ occultation depth (\%) & 0.6--1.7 & 0.6--1.4 \\
-$\Delta\ln L$ (occultation $-$ transit) & 40 (120) & 13 (22) \\
+FPP \citep{morton2016} & 0.66 & 0.43 \\
+$M_2$ (\msun) & 0.35 [0.33, 0.38] & 0.22 [0.21, 0.24] \\
+$R_2$ ($R_\odot$), from the light curve & 0.35 [0.30, 0.39] & 0.27 [0.21, 0.37] \\
+$e$; $i$ (deg) & 0.452 [0.450, 0.455]; 89.3 & 0.36 [0.32, 0.40]; 89.6 \\
+Predicted $K_s$ occultation depth (\%) & 0.7--2.0 & 0.5--1.4 \\
+$\Delta\ln L$ (occultation $-$ transit) & 7 ($\sim$$10^4$) & 13 (29) \\
 \hline
 \end{tabular}
 \end{table}
 
 \begin{acknowledgments}
-This paper includes data collected by the \kepler\ mission and obtained from the MAST data archive at the Space Telescope Science Institute (STScI), \dataset[doi:10.17909/T9488N]{https://doi.org/10.17909/T9488N}. Funding to US Institutions for the \kepler\ mission was provided by the NASA Science Mission Directorate. STScI is operated by the Association of Universities for Research in Astronomy, Inc., under NASA contract NAS5--26555. This work has made use of data from the European Space Agency (ESA) mission \gaia\ (\url{https://www.cosmos.esa.int/gaia}), processed by the \gaia\ Data Processing and Analysis Consortium (DPAC, \url{https://www.cosmos.esa.int/web/gaia/dpac/consortium}). Funding for the DPAC has been provided by national institutions, in particular the institutions participating in the \gaia\ Multilateral Agreement. This research has made use of the NASA Exoplanet Archive \citep{christiansen2025}, which is operated by the California Institute of Technology, under contract with the National Aeronautics and Space Administration under the Exoplanet Exploration Program (KOI table, \dataset[doi:10.26133/NEA4]{https://doi.org/10.26133/NEA4}), and of ExoFOP (\dataset[doi:10.26134/ExoFOP5]{https://doi.org/10.26134/ExoFOP5}). The analysis and text used an AI model (Anthropic's Claude); the author checked all results and is responsible for the content.
+This paper includes data collected by the \kepler\ mission and obtained from the MAST data archive at the Space Telescope Science Institute (STScI), \dataset[doi:10.17909/T9488N]{https://doi.org/10.17909/T9488N}. Funding to US Institutions for the \kepler\ mission was provided by the NASA Science Mission Directorate. STScI is operated by the Association of Universities for Research in Astronomy, Inc., under NASA contract NAS5--26555. This work has made use of data from the European Space Agency (ESA) mission \gaia\ (\url{https://www.cosmos.esa.int/gaia}), processed by the \gaia\ Data Processing and Analysis Consortium (DPAC, \url{https://www.cosmos.esa.int/web/gaia/dpac/consortium}). Funding for the DPAC has been provided by national institutions, in particular the institutions participating in the \gaia\ Multilateral Agreement. This research has made use of the NASA Exoplanet Archive \citep{christiansen2025}, which is operated by the California Institute of Technology, under contract with the National Aeronautics and Space Administration under the Exoplanet Exploration Program (KOI table, \dataset[doi:10.26133/NEA4]{https://doi.org/10.26133/NEA4}), and of ExoFOP (\dataset[doi:10.26134/ExoFOP5]{https://doi.org/10.26134/ExoFOP5}). This research has made use of the Keck Observatory Archive, operated by the W.~M. Keck Observatory and NExScI under contract with NASA, and of SDSS-IV APOGEE data (funded by the Alfred P. Sloan Foundation, the U.S. Department of Energy Office of Science and the Participating Institutions). The analysis and text used an AI model (Anthropic's Claude); the author checked all results and is responsible for the content.
 \end{acknowledgments}
 
-\facilities{Kepler, Gaia, Exoplanet Archive, ExoFOP}
+\facilities{Kepler, Gaia, Sloan (APOGEE), Keck:I (HIRES), FLWO:1.5m (TRES), Exoplanet Archive, ExoFOP}
 \software{kepler-gaia-dr4 \citep{ake2026}, emcee \citep{foreman-mackey2013}, astropy \citep{astropy2022}, astroquery \citep{ginsburg2019}}
 
 \begin{thebibliography}{}
+\bibitem[{Abdurro'uf} et~al.(2022)]{abdurrouf2022} Abdurro'uf, Accetta, K., Aerts, C., et al. 2022, ApJS, 259, 35
 \bibitem[{Ake}(2026)]{ake2026} Ake, C. 2026, kepler-gaia-dr4: Gaia DR4 orbits of Kepler planet candidates KOI-2677.01 and KOI-5833.01, v1.0.0, Zenodo, doi:10.5281/zenodo.25263726
 \bibitem[{Astropy Collaboration} et~al.(2022)]{astropy2022} Astropy Collaboration, Price-Whelan, A.~M., Lim, P.~L., et al. 2022, ApJ, 935, 167
 \bibitem[{Borucki} et~al.(2010)]{borucki2010} Borucki, W.~J., Koch, D., Basri, G., et al. 2010, Science, 327, 977
@@ -97,10 +101,13 @@ This paper includes data collected by the \kepler\ mission and obtained from the
 \bibitem[{Gaia Collaboration} et~al.(2023)]{vallenari2023} Gaia Collaboration, Vallenari, A., Brown, A.~G.~A., et al. 2023, A\&A, 674, A1
 \bibitem[{Gaia Collaboration} et~al.(2026)]{gaia2026} Gaia Collaboration, S\'egransan, D., Delisle, J.-B., et al. 2026, arXiv:2612.06171
 \bibitem[{Ginsburg} et~al.(2019)]{ginsburg2019} Ginsburg, A., Sip{\H o}cz, B.~M., Brasseur, C.~E., et al. 2019, AJ, 157, 98
+\bibitem[{Morton} et~al.(2016)]{morton2016} Morton, T.~D., Bryson, S.~T., Coughlin, J.~L., et al. 2016, ApJ, 822, 86
 \bibitem[{Pecaut} \& {Mamajek}(2013)]{pecaut2013} Pecaut, M.~J., \& Mamajek, E.~E. 2013, ApJS, 208, 9
 \bibitem[{Petigura} et~al.(2017)]{petigura2017} Petigura, E.~A., Howard, A.~W., Marcy, G.~W., et al. 2017, AJ, 154, 107
 \bibitem[{Stassun} et~al.(2019)]{stassun2019} Stassun, K.~G., Oelkers, R.~J., Paegert, M., et al. 2019, AJ, 158, 138
 \bibitem[{Thompson} et~al.(2018)]{thompson2018} Thompson, S.~E., Coughlin, J.~L., Hoffman, K., et al. 2018, ApJS, 235, 38
+\bibitem[{Wang} et~al.(2013)]{wang2013} Wang, J., Fischer, D.~A., Barclay, T., et al. 2013, ApJ, 776, 10
+\bibitem[{Wang} et~al.(2015)]{wang2015} Wang, J., Fischer, D.~A., Barclay, T., et al. 2015, ApJ, 815, 127
 \end{thebibliography}
 
 \end{document}
