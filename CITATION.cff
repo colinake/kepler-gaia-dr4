@@ -9,6 +9,6 @@ authors:
     orcid: "https://orcid.org/0000-0003-4689-9966"
 license: MIT
 repository-code: "https://github.com/colinake/kepler-gaia-dr4"
-version: "1.0.0"
-date-released: "2026-12-15"
+version: "1.1.0"
+date-released: "2026-12-18"
 keywords: [Kepler, "Gaia DR4", "eclipsing binaries", "M dwarfs"]

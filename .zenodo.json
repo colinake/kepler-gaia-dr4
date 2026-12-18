@@ -1,11 +1,23 @@
 {
   "title": "kepler-gaia-dr4: Gaia DR4 orbits of Kepler planet candidates KOI-2677.01 and KOI-5833.01",
   "upload_type": "software",
-  "description": "Code and derived data for a cross-match of Kepler Objects of Interest with Gaia DR4 two-body orbits. Shows that the long-period planet candidates KOI-2677.01 and KOI-5833.01 are most likely occultations of M-dwarf companions in eccentric binaries. Accompanies a Research Note of the AAS.",
+  "description": "Code and derived data for a cross-match of Kepler Objects of Interest with Gaia DR4 two-body orbits. Shows that the long-period planet candidates KOI-2677.01 and KOI-5833.01 are eccentric binaries with M-dwarf companions, and that the Kepler dips are best explained as occultations (secondary eclipses). v1.1.0 adds joint model v4 (APOGEE DR17 velocities for KOI-2677, corrected archival velocities for KOI-5833; two independent implementations), corrects the v1.0.0 light-curve likelihood difference for KOI-2677 (40 to 7) and the biased 8 km/s velocity claim, and contains the revised Research Note of the AAS and a plain-language explainer.",
   "creators": [
-    {"name": "Ake, Colin", "affiliation": "Independent Researcher", "orcid": "0000-0003-4689-9966"}
+    {
+      "name": "Ake, Colin",
+      "affiliation": "Independent Researcher",
+      "orcid": "0000-0003-4689-9966"
+    }
   ],
   "license": "MIT",
-  "keywords": ["Kepler", "Gaia DR4", "eclipsing binaries", "M dwarfs", "astrometric binaries", "exoplanet false positives"],
-  "access_right": "open"
+  "keywords": [
+    "Kepler",
+    "Gaia DR4",
+    "eclipsing binaries",
+    "M dwarfs",
+    "astrometric binaries",
+    "exoplanet false positives"
+  ],
+  "access_right": "open",
+  "version": "1.1.0"
 }
