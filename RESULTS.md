@@ -19,7 +19,7 @@ Read **Current status** first. Nothing here is peer reviewed.
 | Which body is in front at the dips | Primary in front (companion occulted): from the dip shape at the Gaia orbit; RVS sign agrees (~2:1 reliable); KOI-2677 2013 spectra agree | Joint model v3 |
 | Occultation vs transit | Δln L = 7 and 13 (light curve + astrometry); 20 and 23 adding RVS K; ~10⁴ and 29 with ground RVs. (v3's 40 and 120 for KOI-2677 were wrong; see below) | Joint model v4 |
 | TESS S54 (KOI-2677) | Consistent with occultation after dilution correction, but uninformative | TESS re-check |
-| K<sub>s</sub> depth prediction | ~6× (3-10×) and ~11× (7-18×) the Kepler depth: 0.6-1.7% and 0.6-1.4% | Joint model v3 |
+| K<sub>s</sub> depth prediction | 6-11× and 7-18× the Kepler depth (empirical colours): 1.0-2.0% and 0.6-1.4%; blackbody gives 0.7% and 0.5% | Joint model v4, `scripts/51` |
 
 **Superseded or withdrawn (kept below for the record):**
 - "Both hosts have independent Gaia RVS orbits" is withdrawn: DR4 RVS orbits reuse the astrometric P, e, i, ω, Tp (Joint model v2).
@@ -324,3 +324,19 @@ Other checks: KOI-2677 Td unchanged from v3 (0.13 min); APOGEE conjunction pull 
 χ²_ast 2.2 → 5.1 (a0 0.186 vs Gaia 0.212 ± 0.020 mas); T1 = 5700 vs 6055 vs 6140 K in the G-band flux share changes
 the fit by 0.01 in ln L. K_s depth: empirical colours 0.99-1.96% (KOI-2677) and 0.57-1.40% (KOI-5833)
 (`scripts/51`); blackbody 0.71% and 0.50%.
+
+### Chance-coincidence estimates (Dec 2026)
+
+Per object, the probability that an unrelated Kepler-field Gaia DR4 orbit matches the KOI period as closely as observed
+(0.21% for KOI-2677, 0.24% for KOI-5833): 0.04-0.08% and 0.11-0.12% (two independent recounts over 33,000-94,000 field
+orbits; within 2% it is 0.4-1.0%). Adding that the Kepler dips also fall at the Gaia orbit's predicted conjunction
+(3% and 9% chance) gives about 10^-4 or less for an unrelated eclipsing source behind KOI-5833.
+
+### Review of the revision (18 Dec 2026)
+
+An independent review (Fable) checked the revised note against the editor's email and the data. Fixes applied: KOI-5833
+velocity sign wording and transit prediction (-1.2 to -1.9 km/s from fits without the ground datum; -1.0 was from chains
+already fitted to it); "both dips are therefore occultations" softened; implementation-agreement sentence made accurate;
+centroid offsets stated as 1.3-1.8 arcsec (2-3 sigma); uncited references removed. Note: `data/joint_v4/fable/joint_v4_dlnL.csv`
+and `joint_v4_evidence.csv` list KOI-2677 TR lc_ast/lc_ast_rvs maxima (39.7, 49.6) that are superseded by the Opus
+per-variant MCMC (6.8, 20.2), which reproduces in the Fable code.
