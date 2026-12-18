@@ -198,7 +198,7 @@ Remaining caveats, in plain terms:
 
 - All data are public: Kepler light curves (NASA MAST archive), Gaia DR4 (ESA), APOGEE DR17 (SDSS), archival spectra (Keck Observatory Archive and the ExoFOP follow-up site), and the NASA Exoplanet Archive.
 - The analysis code was written with an AI assistant (Claude). Colin directed the work, made the decisions, and is responsible for the content. Independent AI reviewers were used several times to check the reasoning, and the most important model was built twice independently.
-- Everything, including the scripts, the data products and a running log with every claim later withdrawn, is public at github.com/colinake/kepler-gaia-dr4 and archived on Zenodo (doi:10.5281/zenodo.25263726).
+- Everything, including the scripts, the data products and a running log with every claim later withdrawn, is public at github.com/colinake/kepler-gaia-dr4 and archived on Zenodo (doi:10.5281/zenodo.25366021).
 
 ---
 
