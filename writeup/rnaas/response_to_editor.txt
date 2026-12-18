@@ -37,6 +37,8 @@ h. Infrared predictions. The predicted Ks depths are updated for the new masses:
 
 i. Acknowledgments. Added acknowledgments for the Keck Observatory Archive and SDSS-IV/APOGEE, and the corresponding facilities.
 
+j. AI use. Per the AAS guidelines on large language models, Claude (Anthropic, via Claude Code) is now cited in the software list with a link, in addition to the acknowledgment. It is a tool, not an author; I checked all results and references and am responsible for the content.
+
 The code, data and both model implementations are in the public repository cited in the paper.
 
 Colin Ake
