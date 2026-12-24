@@ -36,6 +36,8 @@ Write-ups: [`writeup/rnaas/rnaas.pdf`](writeup/rnaas/rnaas.pdf) (research note, 
 [`writeup/technical_summary.pdf`](writeup/technical_summary.pdf) and [`writeup/three_kois.pdf`](writeup/three_kois.pdf) (older; they predate the v3 model below).
 The full log, including claims we later withdrew, is [`RESULTS.md`](RESULTS.md); its first section is the current status.
 
+Public ledger entry: [skydex.org/koi-2677-koi-5833-gaia-dr4-eccentric-binaries](https://skydex.org/koi-2677-koi-5833-gaia-dr4-eccentric-binaries) (SkyDex, 24 Dec 2026; matches the revised RNAAS submission).
+
 ## Corrections (2026-12-17, joint model v4)
 
 - **The v3 Δln L = 40 for KOI-2677 (light curve + astrometry) was wrong.** The v3 search never found the best transit
