@@ -64,7 +64,33 @@ Robo-AO; seeded random order (`data/pilot_sample.csv`). 18 more hosts with known
 - **Planet radii barely change.** The brightest neighbour beyond 0.7" (Kepler-710 b, 0.77", 4.0 mag) dilutes by 2.4%, a 1.2% radius change.
 - **What matters is which star the planet transits.** By brightness alone, many neighbours could produce the shallowest dip if they were
   eclipsing binaries. F146 contrast is an upper bound on this: redder neighbours are fainter in the Kepler band. This does not
-  undo any validation. The Kepler centroid test has not been applied (Exoplanet Archive service was down).
+  undo any validation. The Kepler centroid test below rules most of them out.
 
 Detections inside 0.7", or in only one of several frames, are in the table as `inner` or `weak` and should not be used.
 Halos of masked Gaia stars are removed with an approximate wing profile; some may remain among `single` entries. Figure: `fig_pilot.png`.
+
+### Kepler centroid test: can a neighbour be the source of the dip?
+
+Each repeat neighbour's position is compared with Kepler's in-transit difference-image offset (Exoplanet Archive, cumulative and DR25 tables),
+taking the more forgiving of the two centroid measures and of the bound and background positions, with 0.2" added in quadrature. Excluded = more
+than 4 sigma away. Stars already in Gaia DR4 are left out. Table: `data/pilot_centroid_test.csv`; script: `pilot_centroid_test.py`.
+
+43 star-planet pairs (33 stars, 20 hosts; candidates in the same systems included) are bright enough by F146 contrast. **38 are excluded, 5 are not:**
+
+| KOI | Status | Neighbour | dmag (needed) | Sigma from neighbour | Sigma from host |
+|---|---|---|---|---|---|
+| 1106.02 (Kepler-769) | confirmed | 1.06", PA 161 | 4.7 (9.4) | 1.9 | 0.5 |
+| 1106.03 | candidate | 1.06", PA 161 | 4.7 (9.5) | 2.8 | 2.0 |
+| 4117.01 (Kepler-1553 b) | confirmed | 2.24", PA 299 | 8.6 (9.3) | 3.2 | 0.6 |
+| 566.02 | candidate | 2.86", PA 12 | 9.0 (9.7) | 3.3 | 2.7 |
+| 598.02 (Kepler-195) | confirmed | 3.35", PA 84 | 7.0 (8.3) | 3.4 | 0.5 |
+
+Only the two KOI-1106 cases are within 3 sigma. For every confirmed planet here the host fits better than the neighbour: "not excluded" is not
+"likely". The 4 sigma cut is a choice: at 3 sigma 2 pairs survive, at 5 sigma 12. Catalogue centroids can have systematic errors near bright neighbours.
+
+- **KOI-5284:** the dip sits on the host (0.4 sigma). The 2.13" neighbour is 7.5 sigma away and the 1.2" one 4.05 sigma, only just past the cut.
+  Both are also too faint by F146 contrast (6.51 and 7.5 mag; 6.46 needed), the first by only 0.05 mag, well within the flux uncertainty.
+- **Kepler-825 b (KOI-1342.01):** the one confirmed planet whose dip is more than 2.5 sigma from its own host (3.0 sigma; catalogue offset 0.9-1.0",
+  PA about 220-230). No repeat Roman neighbour lies there. An unreliable `inner` residual at 0.52", PA 277 does lie on that side. Among 39 KOIs one
+  3 sigma outlier is not surprising, so this is a follow-up target, not a finding.
+- Stars inside 0.7" are untested here: Kepler centroids generally cannot separate them from the host.
