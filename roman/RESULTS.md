@@ -36,7 +36,7 @@ Needed contrast = total eclipse of a star of the host's colour. "Excluded beyond
 
 **KOI-5284 has two neighbours**, each seen in two dithers: 2.13", PA 221, dmag 6.51; and about 1.2", PA 62, dmag 7.5. Neither is in Gaia DR3
 (G < 20.5) and ExoFOP lists no companion. They may be background stars. The first sits at the needed contrast (6.46), so it could make the dip only
-if totally eclipsed and no redder than the host. Not yet checked against Furlan et al. 2017 (VizieR was down) or Gaia DR4.
+if totally eclipsed and no redder than the host. Neither is in Gaia DR4 or in the Furlan et al. 2017 compilation as carried by ExoFOP.
 
 ## Checks and caveats
 
@@ -46,3 +46,25 @@ if totally eclipsed and no redder than the host. Not yet checked against Furlan 
 - November frames: taken during the AMS temperature test; PSFs up to 1.5x broader.
 - Hosts are saturated, so contrasts rest on a G/colour relation from unsaturated stars. Calibration is preliminary.
 - A star bluer than the host has a larger F146 contrast than Kepler contrast, so the exclusion is weaker for hot stars and white dwarfs.
+
+## Pilot survey: 50 confirmed small-planet hosts (29 Dec 2026)
+
+Sample: hosts of a confirmed planet < 2.5 Earth radii, Kp 12-15.5, in the November frames, with no high-resolution imaging on ExoFOP beyond
+Robo-AO; seeded random order (`data/pilot_sample.csv`). 18 more hosts with known companions form a blind test (Gaia's companions hidden from the code).
+
+- **Blind test: 21 of 22 known companions at 0.6-3.8" recovered.** Missed: KOI-2463, 0.66" and only 1.1 mag fainter; bright close companions
+  merge into the saturated core. Matching allows either a co-moving star or a stationary background star since about 2012. The matching rule was
+  fixed after seeing the first results (nearest peak replaced by brightest, background motion added), so the test is not fully blind.
+- **Background and bound stars separate.** KOI-1499's neighbour is within 0.01" of the stationary-background position and 0.53" from the co-moving
+  one; KOI-4292's is within 0.01" of co-moving and 0.36" from background. The older epochs are assumed to be 2012.5.
+- **Typical depth:** 6 mag at 0.6", 7 at 0.8", at least 8 beyond 1.0" (grid limit).
+- **43 neighbours around 23 of the 50 hosts, each seen in two or more frames, are in neither Gaia DR4 nor ExoFOP** (`data/pilot_detections.csv`, tier `repeat`).
+  "Not in Gaia DR4 or ExoFOP" is not "new": other catalogues have not been searched. By brightness 31 of them, around 18 hosts, could in principle matter for the dip.
+- **Mostly background.** Density is roughly flat with separation (0.006-0.024 per square arcsec per host, dmag < 8), as for field stars.
+- **Planet radii barely change.** The brightest neighbour beyond 0.7" (Kepler-710 b, 0.77", 4.0 mag) dilutes by 2.4%, a 1.2% radius change.
+- **What matters is which star the planet transits.** By brightness alone, many neighbours could produce the shallowest dip if they were
+  eclipsing binaries. F146 contrast is an upper bound on this: redder neighbours are fainter in the Kepler band. This does not
+  undo any validation. The Kepler centroid test has not been applied (Exoplanet Archive service was down).
+
+Detections inside 0.7", or in only one of several frames, are in the table as `inner` or `weak` and should not be used.
+Halos of masked Gaia stars are removed with an approximate wing profile; some may remain among `single` entries. Figure: `fig_pilot.png`.
