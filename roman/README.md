@@ -1,8 +1,10 @@
 # Roman commissioning imaging (F146) of the period-matched KOIs
 
-Run from the repository root. Large files go to `$ROMAN_WORK` (default `data/cache/roman`, git-ignored; make `raw/` inside it; about 25 GB for everything).
+Self-contained follow-up, separate from the work in the RNAAS note. Results: `RESULTS.md`. Scripts are in `scripts/`, tables in `data/`.
 
-1. `footprint.py`: Roman frame list from MAST; which frames contain each KOI (`data/roman/lead_frames.csv`)
+Run from the repository root (`python roman/scripts/<name>.py`). Large files go to `$ROMAN_WORK` (default `data/cache/roman`, git-ignored; make `raw/` inside it; about 25 GB for everything).
+
+1. `footprint.py`: Roman frame list from MAST; which frames contain each KOI (`roman/data/lead_frames.csv`)
 2. `gasync.py`: Gaia DR3 stars for those fields
 3. `lib.py <frame> 9`, `stamps.py <frame> 4`: L2 frames; reference-star and unsaturated-star cutouts
 4. `contrast.py <KOI> <frame>`: PSF subtraction, injection/recovery, leave-one-out controls (`contrast_fine.py`: finer grid, used for KOI-5833)

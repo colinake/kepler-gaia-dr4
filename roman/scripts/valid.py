@@ -11,5 +11,5 @@ for t,koi in(('r0108702030001001011_0001_wfi05_f146','K05833.01'),('r01087010160
         x,y=int(round(X))+H,int(round(Y))+H; W=np.s_[y-1:y+2,x-1:x+2]
         if not np.isfinite(sn[W]).any(): rows.append((koi,s['g'],d[w[0]],G-s['g'],np.nan,np.nan)); continue
         F0=10**(np.polyval(p,s['bprp'])-.4*s['g']); rows.append((koi,s['g'],d[w[0]],G-s['g'],np.nanmax(sn[W]),-2.5*np.log10(max(np.nanmax(F[W]),1e-3)/F0)))
-D=pd.DataFrame(rows,columns=['field','G','sep','dG','sn','dF146']).sort_values(['field','sep']); D.to_csv('data/roman/gaia_companion_recovery.csv',index=False)
+D=pd.DataFrame(rows,columns=['field','G','sep','dG','sn','dF146']).sort_values(['field','sep']); D.to_csv('roman/data/gaia_companion_recovery.csv',index=False)
 print(D.round(2).to_string()); print(D.groupby('field').sn.agg(n='size',rec=lambda v:(v>5).sum(),masked=lambda v:v.isna().sum()))

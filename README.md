@@ -72,7 +72,6 @@ An independent AI review of the analysis found real problems. What changed:
 
 ## Side results
 
-- **Roman imaging of KOI-5833**: no neighbour bright enough to cause the dip between 0.8" and 3.6", so the Kepler centroid offset is most likely systematic (`scripts/roman`, RESULTS.md).
 - **Kepler-1541 b**: blind recovery of a known white-dwarf companion. This is a pipeline check, already published.
 - **Kepler-509 b**: the DR4 SB1 orbit (P = 2.44 d, K = 2.9 km/s) is ruled out by archival TRES RVs and Kepler photometry.
   The planet's validation stands (`scripts/29-30`).
@@ -114,12 +113,11 @@ The joint model (`scripts/32`) takes 20 to 40 minutes per chain; its chains are 
 | 36 | Kepler target pixel files: per-dip difference images and raw-pixel depths (downloads TPFs into `data/kepler_tpf/`, ~70 MB) |
 | 37 | Gaia DR4 astrometric orbits as on-sky wobble vs time, with Kepler-predicted dip times |
 | 38 | KOI-5833 zoom card from ExoFOP images (UKIRT, Palomar AO, Gemini speckle) |
-| `roman/` | Roman F146 commissioning images: PSF subtraction and companion limits for the period-matched KOIs |
 
 ## Data sources
 
 - NASA Exoplanet Archive, KOI cumulative table (DOI 10.26133/NEA4)
-- MAST: Roman WFI commissioning images (program 1087), Kepler light curves, TESS Input Catalog v8.2, TESS QLP high-level science products
+- MAST: Kepler light curves, TESS Input Catalog v8.2, TESS QLP high-level science products
 - ESA Gaia DR4, via the Gaia Archive (gea.esac.esa.int)
 - ExoFOP (exofop.ipac.caltech.edu): archival spectra and high-resolution imaging
 

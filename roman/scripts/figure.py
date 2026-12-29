@@ -11,4 +11,4 @@ for i,(koi,t,ttl,need) in enumerate([('K05833.01','r0108702030001001011_0001_wfi
     L=o['lim']; a=ax[i,2]; a.plot(list(L),list(L.values()),'o-',color='#20639b',label='90% of injected stars recovered (S/N > 5)'); a.axhline(need,color='#b3392f',ls='--',label='faintest neighbour that could make the dip')
     if i==0: a.axvspan(1.3,1.8,color='#ddd',label='Kepler centroid offset')
     a.set(xlabel='separation (arcsec)',ylabel='contrast (F146 mag)',ylim=(11,3),xlim=(.4,3.8)); a.legend(fontsize=8,loc='upper right'); a.set_title('Detection limit (curve is capped by the grid)')
-plt.tight_layout(); plt.savefig('fig_roman.png',dpi=110)
+plt.tight_layout(); plt.savefig('roman/fig_roman.png',dpi=110)

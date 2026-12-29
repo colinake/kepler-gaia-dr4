@@ -8,7 +8,7 @@ def submit(k,todo):
         r=requests.post(U,data=dict(REQUEST='doQuery',LANG='ADQL',FORMAT='csv',QUERY=q,PHASE='RUN'),timeout=40,allow_redirects=False)
         if r.status_code in(302,303): return r.headers['Location'].replace('http://','https://')
         print(k,r.status_code,re.sub('<[^>]+>|\s+',' ',r.text)[-200:]); time.sleep(4)
-leads=pd.read_csv('data/roman/lead_frames.csv').obs.tolist(); todo={}
+leads=pd.read_csv('roman/data/lead_frames.csv').obs.tolist(); todo={}
 for a in leads:
     l,B=near(a,9)
     for o in l:

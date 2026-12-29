@@ -22,5 +22,5 @@ rows=[]
 for n in dict.fromkeys(p.kepoi_name):
     r=k.loc[n]; hit=[o for o,P in zip(A.obs_id,poly) if abs(P[0,1]-r.dec)<.4 and Path(P).contains_point((r.ra,r.dec))]
     print(n,r.koi_kepmag,r.koi_disposition,hit); rows+=[(n,h) for h in hit]
-pd.DataFrame(rows,columns=['koi','obs']).to_csv('data/roman/lead_frames.csv',index=False)
+pd.DataFrame(rows,columns=['koi','obs']).to_csv('roman/data/lead_frames.csv',index=False)
 B=A[A.obs_id.str.contains('r0108702030')&A.obs_id.str.contains('wfi05')].sort_values('t_min'); print(B[['obs_id','t_min','s_ra','s_dec']].to_string())

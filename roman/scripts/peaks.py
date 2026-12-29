@@ -15,5 +15,5 @@ for i,f in enumerate(fs):
         rows.append((h['koi'],h['frame'],s,np.degrees(np.arctan2(v[0],v[1]))%360,sn[y,x],dm,(C[:,2+b]>sn[y,x]).mean())); sn[max(0,y-4):y+5,max(0,x-4):x+5]=np.nan
     n=T['nb']; dd=np.hypot(n[:,0]-fx,n[:,1]-fy)*PX
     print(h['koi'],h['frame'],'F0 %.0f'%h['F0'],'host max',h['host'],'Gaia within 5.5"',[(round(a,2),round(m-T['g'],1)) for a,m in zip(dd,n[:,2]) if a<5.5],{k:v for k,v in o['lim'].items()})
-D=pd.DataFrame(rows,columns=['koi','frame','sep','PA','SN','dF146','frac_controls_higher']); print(D.round(2).to_string()); D.to_csv('data/roman/detections.csv',index=False)
+D=pd.DataFrame(rows,columns=['koi','frame','sep','PA','SN','dF146','frac_controls_higher']); print(D.round(2).to_string()); D.to_csv('roman/data/detections.csv',index=False)
 plt.tight_layout(); plt.savefig(S+'peaks.png',dpi=40)

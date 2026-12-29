@@ -10,7 +10,7 @@ for o in near(tgt,int(sys.argv[2]))[0]:
     m=dm.meta; dt=m.exposure.start_time.jyear-2016
     ra=(g.ra+np.nan_to_num(g.pmra)*dt/3.6e6/np.cos(np.radians(g.dec))).values; de=(g.dec+np.nan_to_num(g.pmdec)*dt/3.6e6).values
     x,y=[np.asarray(v) for v in m.wcs.invert(ra,de,with_bounding_box=False)]
-    d=np.array(dm.data,np.float32); q=np.array(dm.dq); b=np.nanmedian(d); G=g.g.values
+    d=np.array(dm.data,np.float32)+(np.nan_to_num(np.array(dm.dumo,np.float32)) if o.startswith('r0108701') else 0); q=np.array(dm.dq); b=np.nanmedian(d); G=g.g.values
     for i in np.where((G>15.6)&(G<18.6))[0]:
         X,Y=int(round(x[i])),int(round(y[i]))
         if not(H<=X<4088-H and H<=Y<4088-H): continue

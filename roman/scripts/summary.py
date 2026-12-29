@@ -10,5 +10,5 @@ for f in sorted(glob.glob(W+'out_*.pkl')):
     while i and ok[i-1]: i-=1
     rows.append(dict(koi=h['koi'],frame=h['frame'],koi_depth_ppm=k.loc[h['koi']].koi_depth,dmag_needed=round(need,2),excluded_beyond_arcsec=s[i] if i<len(s) else np.nan,n_refs=h['refs']))
     c=o['A'].assign(d=o['A'].sn>5).groupby(['sep','dm']).d.mean().reset_index(); cc.append(c.assign(koi=h['koi'],frame=h['frame']))
-D=pd.DataFrame(rows); D.to_csv('data/roman/exclusion_summary.csv',index=False); print(D.to_string())
-pd.concat(cc).rename(columns=dict(d='completeness',dm='dmag_F146')).round(3).to_csv('data/roman/completeness.csv',index=False)
+D=pd.DataFrame(rows); D.to_csv('roman/data/exclusion_summary.csv',index=False); print(D.to_string())
+pd.concat(cc).rename(columns=dict(d='completeness',dm='dmag_F146')).round(3).to_csv('roman/data/completeness.csv',index=False)

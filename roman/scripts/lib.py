@@ -39,7 +39,7 @@ def proc(o,host,fr):
     yr=m.exposure.start_time.jyear; dt=yr-2016.0
     ra=g.ra+np.nan_to_num(g.pmra)*dt/3.6e6/np.cos(np.radians(g.dec)); de=g.dec+np.nan_to_num(g.pmdec)*dt/3.6e6
     x,y=[np.asarray(v) for v in m.wcs.invert(ra.values,de.values,with_bounding_box=False)]
-    d=np.array(dm.data,np.float32); q=np.array(dm.dq); e=np.array(dm.err,np.float32); bkg=np.nanmedian(d)
+    d=np.array(dm.data,np.float32)+(np.nan_to_num(np.array(dm.dumo,np.float32)) if o.startswith('r0108701') else 0); q=np.array(dm.dq); e=np.array(dm.err,np.float32); bkg=np.nanmedian(d)
     out=[]
     for i in np.where(g.g.values<15.3)[0]:
         X,Y=int(round(x[i])),int(round(y[i]))

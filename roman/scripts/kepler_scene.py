@@ -48,6 +48,6 @@ def run(kn,kic,frame,A,B):
             if A is not None:
                 for nm,i in(('A',ia),('B',ib)): v=c2(cx+sx[i],cy+sy[i]); r['chi_'+nm]=v[0]; r['reqdepth%_'+nm]=v[1]/1e4/fl[i]
             out.append(r)
-    pd.DataFrame(out).round(3).to_csv(f'data/roman/kepler_scene_{kn}.csv',index=False); print(kn); print(pd.DataFrame(out).round(2).to_string())
+    pd.DataFrame(out).round(3).to_csv(f'roman/data/kepler_scene_{kn}.csv',index=False); print(kn); print(pd.DataFrame(out).round(2).to_string())
 run('K05833.01',10850327,'r0108702030001001011_0001_wfi05_f146',(7.2,148),(7.0,307))
 run('K02677.01',9958387,'r0108701016001001007_0002_wfi17_f146',None,None)
