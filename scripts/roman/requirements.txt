@@ -1,0 +1,9 @@
+roman_datamodels==1.2.0
+gwcs==1.0.4
+scipy
+numpy
+pandas
+pyarrow
+astropy
+matplotlib
+requests
