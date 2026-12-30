@@ -14,9 +14,12 @@ A 783 ppm dip needs a star within 7.8 mag of the host even if it is totally ecli
 **The 6.9" neighbours are not the source** (PA 148, G 17.1; PA 306, G 20.0). In Kepler pixels a dip on either fits worse than a dip on the
 host in all three events, and would need eclipse depths of about 3.7% and 52%. They bias the centroid estimator by only 0.02".
 
-**The centroid offset is most likely systematic.** With the neighbours modelled, the three dips give offsets of (-0.3, +1.4), (+0.3, +1.0) and
-(-2.0, -0.9)" (RA, Dec): no common position. KOI-2677, whose dip APOGEE ties to the target, also has one dip offset by 1.1-1.4".
-Caveat: the Gaussian PRF fits poorly in two of the three quarters (reduced chi2 about 5-6).
+**The centroid offset is consistent with noise.** Planting a 783 ppm dip on the host at about 120 other times per quarter gives offsets as large as
+the real ones in 21%, 15% and 6% of cases for the three events (12%, 42%, 8% with a quadratic baseline; `data/kepler_null_test.csv`). True errors are
+about 0.3-1.2" per axis, not the 0.13-0.20" formal errors. Single-event values also move by up to 0.8" with the baseline chosen.
+Corrected 30 Dec: an earlier version argued from the three offsets disagreeing in direction, which was the weaker argument and used the formal errors.
+All three do lean west by about 0.7" on average, at roughly 1.5-2.5 sigma. KOI-2677's Q7 dip (1.1" offset) is unusual: 1-5% of planted dips match it.
+The Gaussian PRF fits poorly in two of the three quarters (reduced chi2 about 5-6). KOI-5833 and KOI-2677 each have only one usable Roman frame.
 
 ## All period matches
 
@@ -25,11 +28,11 @@ Needed contrast = total eclipse of a star of the host's colour. "Excluded beyond
 | KOI | Needed dmag | Excluded beyond | Note |
 |---|---|---|---|
 | 1154.01 | 4.6 | 0.6" | |
-| 2677.01 | 7.0 | 1.0" | October epoch |
+| 2677.01 | 7.0 | 1.0" | October epoch; residual at 0.56" (4.3 mag) is weaker than in 30% of controls: probably an artifact, but not excluded |
 | 3787.01 | 5.3 | 0.8" | October epoch; residual at 0.6" is weaker than in 40% of controls: artifact |
 | 4024.01 (Kepler-1541 b) | 9.4 | not tested | needed contrast is deeper than the grid (9) |
 | 5156.01 | 3.2 | 0.6" | |
-| 5284.01 | 6.5 | 0.6", except the 2.1" star | see below |
+| 5284.01 | 6.5 | 0.8", except the 2.1" star | see below; the weaker frame does not support 0.6" |
 | 5833.01 | 7.8 | 0.8" | |
 | 5850.01 | 7.1 | 0.8" | three stars at 3.0-3.5", dmag 8.0-8.4: too faint |
 | 6068.01 | 6.7 | 0.8" | |
@@ -40,7 +43,8 @@ if totally eclipsed and no redder than the host. Neither is in Gaia DR4 or in th
 
 ## Checks and caveats
 
-- 41 of 42 real Gaia companions at 0.7-3.7" recovered; the other fell on masked pixels.
+- 41 of 42 real Gaia companions at 0.7-3.7" recovered; the other fell on masked pixels. Nearly all are less than 6 mag fainter than their star, so
+  they do not test the 8-9.5 mag limits; those rest on injected stars. Injected limits inside 1" may be about 0.5 mag optimistic.
 - October frames: before final focus, streaked PSFs, 0.1 Hz pointing oscillation. The pipeline misflags this as jumps, so these frames use
   `data + dumo`, as the Roman documentation suggests. KOI-5833 (November) gives the same answer either way.
 - November frames: taken during the AMS temperature test; PSFs up to 1.5x broader.
@@ -61,7 +65,7 @@ Robo-AO; seeded random order (`data/pilot_sample.csv`). 18 more hosts with known
 - **43 neighbours around 23 of the 50 hosts, each seen in two or more frames, are in neither Gaia DR4 nor ExoFOP** (`data/pilot_detections.csv`, tier `repeat`).
   "Not in Gaia DR4 or ExoFOP" is not "new": other catalogues have not been searched. By brightness 31 of them, around 18 hosts, could in principle matter for the dip.
 - **Mostly background.** Density is roughly flat with separation (0.006-0.024 per square arcsec per host, dmag < 8), as for field stars.
-- **Planet radii barely change.** The brightest neighbour beyond 0.7" (Kepler-710 b, 0.77", 4.0 mag) dilutes by 2.4%, a 1.2% radius change.
+- **Planet radii barely change from neighbours beyond 0.7".** Closer companions can matter much more: see the next section. The brightest neighbour beyond 0.7" (Kepler-710 b, 0.77", 4.0 mag) dilutes by 2.4%, a 1.2% radius change.
 - **What matters is which star the planet transits.** By brightness alone, many neighbours could produce the shallowest dip if they were
   eclipsing binaries. F146 contrast is an upper bound on this: redder neighbours are fainter in the Kepler band. This does not
   undo any validation. The Kepler centroid test below rules most of them out.
@@ -94,3 +98,28 @@ Only the two KOI-1106 cases are within 3 sigma. For every confirmed planet here 
   PA about 220-230). No repeat Roman neighbour lies there. An unreliable `inner` residual at 0.52", PA 277 does lie on that side. Among 39 KOIs one
   3 sigma outlier is not surprising, so this is a follow-up target, not a finding.
 - Stars inside 0.7" are untested here: Kepler centroids generally cannot separate them from the host.
+
+## Independent blind re-analysis and corrections (30 Dec 2026)
+
+A second AI model was given the raw Roman frames, Gaia DR3 and Kepler pixels for six unlabelled stars and neutral questions, without these results or
+code. A check of its activity log found no access to either. It then reviewed the code. It used the same images, so shared data problems would not show up.
+It is not a substitute for human review.
+
+| KOI | This work | Blind re-analysis |
+|---|---|---|
+| 5833 | nothing that could make the dip beyond 0.8" | same, beyond 0.7"; margin only 0.25 mag at 0.8" |
+| 2677 | nothing that could make the dip beyond 1.0" | same |
+| 5284 | 2.13", 6.51 mag; 1.21", 7.5 mag | 2.14", 6.53; 1.24", 7.52 |
+| 4150 (Kepler-1941) | 1.77", 4.37 mag | 1.77", 4.30 |
+| 3363 | none | none |
+| 1377 (Kepler-830) | unreliable residual at 0.45", PA 74 | **close pair: 0.145", PA 77, about 0.75 mag** |
+
+**KOI-1377 / Kepler-830 is very likely a close double, missed by the pilot.** The pair shows in the unsaturated first read of both frames. 1-2 of 40
+comparison stars per frame mimic it, but Gaia points the same way: RUWE 34.7 in DR3 and 23.6 in DR4. A separate elongation test
+(`scripts/core_check_koi1377.py`) gives PA 73 and 81. ExoFOP lists no companion and Gaia DR4 no binary solution; a short literature search found nothing
+specific, but the high RUWE was already public. If the planet orbits the brighter star, its catalogue radius of 1.74 rises by about 22% to 2.1 Earth radii;
+more if it orbits the fainter one. This assumes F146 and Kepler contrasts are similar and that the radius was not already corrected.
+
+**The pilot should have screened for this.** Six of the 50 hosts have Gaia DR3 signs of multiplicity (`data/pilot_gaia_flags.csv`): Kepler-830, 1384,
+1401, 1075, 1563 and 1854. Gaia DR4 already splits Kepler-1384 (0.22", 0.4 mag) and Kepler-1401 (0.18", 1.5 mag).
+The saturated Level 2 cores hide such pairs; Level 1 first reads can show them.

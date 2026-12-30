@@ -10,4 +10,4 @@ Run from the repository root (`python roman/scripts/<name>.py`). Large files go 
 4. `contrast.py <KOI> <frame>`: PSF subtraction, injection/recovery, leave-one-out controls (`contrast_fine.py`: finer grid, used for KOI-5833)
 5. `valid.py`: recovery of real Gaia companions; `peaks.py`, `summary.py`, `figure.py`: tables and figure
 6. `fetch_tpf.py`, `kepler_scene.py`: which star lost the light, from Kepler pixels
-7. `pilot_grab.py`, `pilot_run.py`, `pilot_report.py`: pilot survey of confirmed small-planet hosts; `pilot_figure.py`: figure; `pilot_centroid_fetch.py`, `pilot_centroid_test.py`: Kepler centroid test
+7. `pilot_grab.py`, `pilot_run.py`, `pilot_report.py`: pilot survey of confirmed small-planet hosts; `pilot_figure.py`: figure; `pilot_centroid_fetch.py`, `pilot_centroid_test.py`: Kepler centroid test; `kepler_null.py`: planted-dip test of the centroid errors; `core_check_koi1377.py`: elongation check of KOI-1377
