@@ -137,7 +137,8 @@ Each best-fit model was injected 700 times into dip-free Kepler data from around
 | Allowing for correlated noise | 12.97 | 13.3 (5.3 to 23.3) | 0.5 (-4.0 to 5.3) | 0 of 700 (below 0.5%) |
 
 - **The preference survives, but the nominal number overstates it.** D = 14 would nominally mean odds near a million to one. Real noise
-  makes it roughly 100 to 1 or somewhat better, from how often each model gives a score near the real one (few transit cases, so uncertain).
+  makes it roughly 30-90 to 1 (white-noise score) or 90-300 to 1 (allowing for correlated noise), from how often each model scores near the real
+  value. Few transit cases land there, so these are rough.
 - The real score is typical of a true occultation.
 - Robust to choices: 13.6-17.0 for seven other detrendings, 9.5-12.3 with any one dip dropped, 11.7 or more for four other limb darkenings.
 - Not tested: other transit shapes than the best-fitting one, a third star's light, or errors in the Gaia orbit. The dip-free windows overlap, so the
