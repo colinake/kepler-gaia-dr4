@@ -1,0 +1,30 @@
+Response to the editor, AAS85303R1
+
+Thanks for the careful read. You were right on both points, and I've revised the note for each.
+
+1. KOI count, and whether these were the only two flagged.
+
+The count was right but the citation was wrong. I searched the host stars in the NASA Exoplanet Archive's cumulative KOI table, which has 9,564 KOIs around 8,214 stars. The Thompson et al. (2018) DR25 catalog has 8,054 KOIs around 6,923 stars. The text now gives both cumulative-table numbers and cites the Archive (Christiansen et al. 2025). Thompson et al. is now cited only for DR25 vetting. For completeness, 8,002 of the 8,214 stars could be matched to a Gaia DR4 source.
+
+These were not the only two flagged, and the note should have said so. Leaving out KOIs already listed as false positives, the Gaia and Kepler periods agree within 2% for nine KOIs: Kepler-1541 b and eight candidates. Five of the eight candidates have periods above 100 days:
+- KOI-2677.01 and KOI-5833.01, the subjects of this note. They are the only two of the five that also have a Gaia RVS orbit.
+- KOI-3787.01, which failed DR25 vetting (disposition score 0).
+- KOI-5284.01, whose Gaia orbit is flagged as poorly constrained.
+- KOI-5850.01, which has no RVS orbit and remains unresolved.
+The other three (KOI-1154.01, KOI-5156.01 and KOI-6068.01) have periods under 7 days and are outside the scope of this note.
+
+The introduction now gives these counts and says why each of the other three long-period candidates was set aside. The earlier version called KOI-5850.01 "a third match", which was misleading, so I removed that sentence from the caveats.
+
+2. The "Which body is eclipsed?" section.
+
+I rewrote it as you suggested. A short opening paragraph describes the method common to both stars. One paragraph then covers KOI-2677 and the next covers KOI-5833, each running through the occultation fit, the transit fit, the Gaia RVS sign and the ground-based velocities. The results themselves are unchanged.
+
+Other changes, all to stay within the word limit
+
+- Removed two rows from Table 1 (the Morton et al. 2016 false-positive probabilities and the log-likelihood differences). Both sets of numbers are still in the text.
+- Shortened a few sentences, including the definition of "transit" and the comparison of the two model implementations.
+- Replaced the DOI link in the last paragraph with the citation. The DOI is still in the reference list.
+
+No measurements or conclusions have changed.
+
+Colin Ake

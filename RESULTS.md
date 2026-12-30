@@ -340,3 +340,11 @@ already fitted to it); "both dips are therefore occultations" softened; implemen
 centroid offsets stated as 1.3-1.8 arcsec (2-3 sigma); uncited references removed. Note: `data/joint_v4/fable/joint_v4_dlnL.csv`
 and `joint_v4_evidence.csv` list KOI-2677 TR lc_ast/lc_ast_rvs maxima (39.7, 49.6) that are superseded by the Opus
 per-variant MCMC (6.8, 20.2), which reproduces in the Fable code.
+
+### Second editor review (30 Dec 2026)
+
+- The 8,214 hosts are the unique stars in the Exoplanet Archive cumulative KOI table (9,564 KOIs), not the DR25 catalog of Thompson et al. 2018
+  (8,054 KOIs, 6,923 stars). Checked by TAP query on 30 Dec 2026. The note cited the wrong source; the number was right.
+- Of the five candidates above 100 d that match a Gaia period, only KOI-2677.01 and KOI-5833.01 have a row in `gaiadr4.rvs_two_body_orbit`
+  (KOI-3787, KOI-5284 and KOI-5850 were queried and have none).
+- The note now states the full match list, and covers the two stars in separate paragraphs. Response: `writeup/rnaas/response_to_editor_r2.txt`.

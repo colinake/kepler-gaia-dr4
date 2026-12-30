@@ -29,7 +29,9 @@ and its light is blocked). The transit at the other conjunction misses because t
 Confidence that the companions are stars: high. Confidence in the occultation interpretation: very high for KOI-2677
 (APOGEE), high for KOI-5833. Near-infrared photometry of a dip would confirm it (next KOI-2677 events: 2027-10-09 and 2028-06-03).
 
-A third match, **KOI-5850.01**, has no Gaia RVS orbit and is unresolved.
+These are not the only period matches. Of 8,214 hosts in the Exoplanet Archive cumulative KOI table (9,564 KOIs), nine KOIs not listed as false
+positives match a Gaia orbit within 2% (`data/period_match_nonFP.csv`). Of the other long-period ones, **KOI-5850.01** has no Gaia RVS orbit and is
+unresolved, KOI-3787.01 failed DR25 vetting, and KOI-5284.01 has a poorly constrained Gaia orbit.
 
 Write-ups: [`writeup/rnaas/rnaas.pdf`](writeup/rnaas/rnaas.pdf) (research note, current),
 [`writeup/explainer.pdf`](writeup/explainer.pdf) (plain-language explainer, current),
