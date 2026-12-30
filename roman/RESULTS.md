@@ -123,3 +123,23 @@ more if it orbits the fainter one. This assumes F146 and Kepler contrasts are si
 **The pilot should have screened for this.** Six of the 50 hosts have Gaia DR3 signs of multiplicity (`data/pilot_gaia_flags.csv`): Kepler-830, 1384,
 1401, 1075, 1563 and 1854. Gaia DR4 already splits Kepler-1384 (0.22", 0.4 mag) and Kepler-1401 (0.18", 1.5 mag).
 The saturated Level 2 cores hide such pairs; Level 1 first reads can show them.
+
+## KOI-5833: does real Kepler noise explain the light-curve preference? (30 Dec 2026)
+
+Question: the joint model prefers "companion passes behind" (occultation) over "in front" (transit) by D = lnL difference of 13.7-13.9 from light curve
+plus astrometry, assuming white noise. Could real Kepler noise fake that? Scripts: `noise_core.py`, `noise_test.py`, `noise_robust.py`.
+
+Each best-fit model was injected 700 times into dip-free Kepler data from around the three real dips, detrended the same way, and refit with both models.
+
+| | Real dips | True occultations: median (5-95%) | True transits: median (5-95%) | Transits scoring at least as high as the real dips |
+|---|---|---|---|---|
+| White-noise score | 13.95 | 15.2 (6.0 to 26.5) | 0.9 (-4.1 to 7.8) | 3 of 700 (0.4%; 95% interval 0.1-1.2%) |
+| Allowing for correlated noise | 12.97 | 13.3 (5.3 to 23.3) | 0.5 (-4.0 to 5.3) | 0 of 700 (below 0.5%) |
+
+- **The preference survives, but the nominal number overstates it.** D = 14 would nominally mean odds near a million to one. Real noise
+  makes it roughly 100 to 1 or somewhat better, from how often each model gives a score near the real one (few transit cases, so uncertain).
+- The real score is typical of a true occultation.
+- Robust to choices: 13.6-17.0 for seven other detrendings, 9.5-12.3 with any one dip dropped, 11.7 or more for four other limb darkenings.
+- Not tested: other transit shapes than the best-fitting one, a third star's light, or errors in the Gaia orbit. The dip-free windows overlap, so the
+  700 cases are not fully independent.
+- The archival velocity change (+3.5 +- 1.3 km/s; occultation +2.6, transit -1.0) is separate evidence, not used here.
