@@ -120,6 +120,10 @@ comparison stars per frame mimic it, but Gaia points the same way: RUWE 34.7 in 
 specific, but the high RUWE was already public. If the planet orbits the brighter star, its catalogue radius of 1.74 rises by about 22% to 2.1 Earth radii;
 more if it orbits the fainter one. This assumes F146 and Kepler contrasts are similar and that the radius was not already corrected.
 
+**Update (30 Dec 2026).** A separate study (branch `claude/kepler-830-binary`, folder `kepler830/`) confirms the pair from Gaia DR4 epoch data: 0.144",
+PA 75, 0.80 mag in G. The Roman contrast above is good to only about 0.5 mag. Re-checked here with separate code: the star's Gaia G flux falls from
+21,900 to 14,900 e/s as the scan direction approaches PA 75, while BP and RP stay steady; a neighbouring single star stays constant to 0.2%.
+
 **The pilot should have screened for this.** Six of the 50 hosts have Gaia DR3 signs of multiplicity (`data/pilot_gaia_flags.csv`): Kepler-830, 1384,
 1401, 1075, 1563 and 1854. Gaia DR4 already splits Kepler-1384 (0.22", 0.4 mag) and Kepler-1401 (0.18", 1.5 mag).
 The saturated Level 2 cores hide such pairs; Level 1 first reads can show them.
