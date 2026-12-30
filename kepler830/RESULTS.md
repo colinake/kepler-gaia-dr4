@@ -5,10 +5,13 @@ KIC 7211469, TIC 271433874, Gaia DR3 2077956171962729856, Gaia DR4 2077956171965
 ## Summary
 
 - **The host is a close double star. Confidence: high.** Gaia DR4 epoch images: separation 144 mas (+/- 2), PA 74.9 deg (+/- 0.5), fainter star 0.80 mag down in G (+/- 0.05).
-- **It is almost certainly bound. Confidence: high.** The two stars share their motion to about 0.4 mas/yr. Projected separation about 200 au (160-230).
+- **It is almost certainly bound. Confidence: high.** The two stars share their motion to about 0.4 mas/yr. Projected separation about 250 au (220-310).
 - **The Roman frames show the pair, but do not measure it well.** They give the axis; they do not support the earlier "0.75 +/- 0.15 mag".
 - **Not a new suspicion.** The star's RUWE has been public since Gaia DR2 and has already marked it as a binary candidate. No published separation, angle or contrast was found (moderate confidence; the search has gaps, below). "First measurement of the pair, as far as we found" is defensible. "Discovery of a binary" is not, yet.
-- **Planet b is about 2.1 Earth radii on the brighter star, 2.4 on the fainter**, not 1.74. It is still planet-sized either way. Which star it orbits is unknown.
+- **Planet b is about 2.5 Earth radii (2.1-3.0) on the brighter star, 2.9 (2.6-3.3) on the fainter**, not 1.74. On A the increase has two roughly equal parts: the companion's light (22%) and a larger star than catalogued (20%). Confidence: moderate, because it rests on a new parallax.
+- **Which star it orbits is undecided**, and the Kepler light curve cannot decide it.
+- **The signal is still best explained by a planet.** Eclipsing binaries total between 6e-6 and 2e-4 with the companion included.
+- **Keck and Gemini: no observation of this star found** in either public archive.
 
 ## 1. Is the pair real?
 
@@ -55,44 +58,91 @@ Own PSF model from 130-147 stars per frame, first read minus reference read, lin
 | Marquart 2026 (pairs in DR4 epoch images) | Same method, but limited to G < 13; this star is G 15 |
 | Ziegler et al. 2026 (DR4 recovery test) | Uses known companions only; star not mentioned. Shows DR4 does not split pairs below 0.15" |
 | Gaia DR4 | No entry in the non-single-star tables queried, no resolved second source. It does flag 74 of 93 transits as blended |
-| ExoFOP | No companion |
+| ExoFOP | No companion. One image (Robo-AO, 2014 Jul 17) and one spectrum (KPNO 4 m, 2014 Jun 7) |
+| Keck Observatory Archive | **Nothing** within 3' in 11 current instrument tables, or within 1' in the other three; nothing under the star's names. A control star returned data |
+| Gemini archive | **Nothing** within 1' or under nine spellings of its names. Nearest target is another star about 10' away. A control star returned 500 files |
 
-**Gaps:** VizieR and SIMBAD were down (404 on 30 Dec), so there was no all-catalogue search and no Washington Double Star check. NASA ADS was not reachable. Private or unpublished imaging cannot be excluded.
+**Gaps:** VizieR and SIMBAD were down (404 on 30 Dec), so there was no all-catalogue search and no Washington Double Star check. NASA ADS was not reachable. Keck and Gemini were searched on 30 Dec, by position and by name. Speckle cameras brought to Gemini by visiting teams may not be in its archive, so that route is not fully closed. Whether the archives list data still under proprietary restriction was not checked. Private data elsewhere cannot be excluded.
 
 **Morton et al. 2016 (validation of planet b):** false positive probability 1.3e-4, computed for a single star with a 0.5" exclusion radius. No high-resolution image constrains the close pair.
 
 ## 3. Bound or chance?
 
 - Field stars with G 14.75-16.75: 4.5e-4 per square arcsec, so 9e-5 within 0.25". Expected bound companions with this separation and brightness: about 1.5% of such stars. Ratio about 180:1.
-- Relative motion from the Gaia images: (+0.13, -0.27) mas/yr, errors about 0.2-0.3. Escape speed at this separation is about 0.7 mas/yr. Only 0.6-5% of field stars would match that closely. Combined: **above 3000:1 for bound**. The prior is an order-of-magnitude estimate.
-- **Distance: 1410 pc (1230-1590)**, from the primary's expected luminosity, giving **203 au (178-229)**. Berger et al.'s 1115 pc gives 161 au. The Gaia DR4 parallax (1.00 +/- 0.38 mas) gives 144 au (104-233), but it comes from a failed single-star fit and should not be trusted. Orbital period of order 2000 yr.
+- Relative motion from the Gaia images: (+0.13, -0.27) mas/yr, errors about 0.2-0.3. Escape speed at this separation is about 0.5 mas/yr at 1750 pc. Only 0.6-5% of field stars would match that closely. Combined: **above 3000:1 for bound**. The prior is an order-of-magnitude estimate.
+- **Distance about 1750 pc (1530-2120)**, giving a projected separation of 250 au (220-310) and an orbital period of order 2500 yr. See section 4.
 
-## 4. Planet b
+## 4. The two stars
 
-Gaia G is close to the Kepler band, so its contrast is used directly. The F146 route needs a colour correction, done with main-sequence stars in the Kepler field.
+**A new parallax.** The Gaia catalogue parallax (1.00 +/- 0.38 mas) comes from a single-star model that does not fit. The pair model gives the brighter star's own position in every Gaia window, so the ordinary astrometric fit can be redone on that.
 
-| | Kepler contrast | On the brighter star | On the fainter star |
+- The scatter falls from 8.2 to 1.1 mas, the same as for single stars. This is a further confirmation of the pair.
+- **Parallax 0.47 +/- 0.15 mas**, or 0.54 +/- 0.13 with a 0.07 mas zero-point correction. In 19 single stars the same method matches the catalogue with a scatter of 0.08-0.09 mas.
+- It is lower than the catalogue value, but only by about 1.3 sigma of the catalogue error.
+
+**Two coeval stars** fitted to seven blended magnitudes, the blended temperature, the resolved G contrast and this parallax:
+
+| | Brighter star (A) | Fainter star (B) | Catalogue, as one star |
 |---|---|---|---|
-| Radius factor, Gaia contrast | 0.80 +/- 0.07 | 1.216 +/- 0.013 | 1.39 (1.38-1.43) |
-| Radius (Earth), star radius 1.15 +/- 0.13 Rsun | | **2.1 (1.8-2.4)** | **2.4 (2.1-2.7)** |
-| Radius factor, F146 contrast taken as 0.75 +/- 0.3 | 0.96 (0.56-1.39) | 1.19 (1.13-1.26) | 1.41 (1.38-1.50) |
-| True transit depth (ppm) | | 294 | 613 |
+| Mass (Msun) | 1.20 (1.11-1.30) | 1.05 (0.98-1.13) | 1.155 |
+| Radius (Rsun) | 1.41 (1.20-1.76) | 1.05 (0.96-1.20) | 1.176 |
+| Temperature (K) | 6140 (6030-6250) | 5930 (5760-6120) | 6096 |
+| Density (g/cc) | 0.60 (0.33-0.93) | 1.26 (0.91-1.62) | 1.00 |
 
-- The secondary is about 0.95 Msun if bound and coeval. The factor for it is stable because a fainter star is also a smaller one.
-- Most of the error is the star's radius, not the contrast. That radius comes from blended light and has not been re-derived for two stars.
-- **Transit duration does not decide it.** A central, circular transit lasts 4.6 h (4.1-5.1) on the primary and 4.2 h (3.9-4.5) on the secondary; observed 4.62 +/- 0.15 h. This favours the primary by only 1.3-2 to 1. The catalogue stellar density, 0.48 (+0.47, -0.39) g/cc, is too uncertain to help. Kepler's centroid (errors about 0.4") cannot separate stars 0.14" apart.
-- **Validation needs redoing.** Morton et al. state that their radii assume an unblended target and that a planet on a companion star is not counted as a false positive. The code used did not support a known close companion. Whether an eclipsing binary on either star is now more likely has not been computed. The planet status is not overturned: both radii are planetary. The published radius is too small. It moves the planet from the lower edge of the radius gap to the sub-Neptune side.
+Distance 1750 pc (1530-2120), age 3.6 Gyr (2.0-5.0). Contrast in J 0.72, in K 0.68.
 
-## 5. What would settle it
+- **How much the parallax matters.** Radius of A: 1.41 with it, 1.36 with none, 1.27 with the catalogue value. All lie above the catalogued 1.18. Adding a loose spectroscopic gravity gives 1.33.
+- The fit is good in all seven bands, but a single larger star fits the colours equally well. Colour does not prove the pair; the images do.
+- Evolution tracks are older analytic ones (Hurley et al. 2000), checked on the Sun (1% in radius). Colours come from Kepler-field stars. The KIC-based g magnitude was left out: it disagrees with the other bands by 0.13 mag.
+
+## 5. Planet b on each star
+
+Long-cadence data, 103 usable transits of 118. The noise comes from folding this star's own light curve thousands of times at random times away from the transits.
+
+| | On A | On B |
+|---|---|---|
+| **Radius (Earth)** | **2.46 (2.12-3.04)** | **2.86 (2.56-3.27)** |
+| Radius ratio | 0.016 | 0.023 |
+| Impact parameter | 0.42 (0.15-0.66) | 0.24 (0.07-0.46) |
+| Best fit, chi2 (40 bins; no transit = 282) | 26.2 | 26.4 |
+
+- **Undecided.** Light curve plus geometry favour A by 1.6-2.1 to 1, depending on the assumed eccentricity. That is no real preference.
+- **More Kepler data analysis will not help.** Planets planted on A and on B in real noise give the same spread of odds (median 1.7:1 and 1.6:1 for A).
+- **This replaces the earlier 2.1 and 2.4 Earth radii**, which corrected only for the companion's light and kept the catalogue's star size.
+
+## 6. False-positive check with the companion included
+
+Direct checks on the light curve:
+
+- **Odd and even transits agree:** 173 +/- 15 and 198 +/- 17 ppm. The difference is matched or beaten in 30% of noise trials. The catalogue's odd/even statistic (0.017) looked worrying; this test does not support a problem.
+- **No secondary eclipse:** -16 +/- 13 ppm at half phase, nothing above 33 ppm at any other phase.
+- **Centroid** (catalogue): 0.41 +/- 0.42" from the target. No sign of a wider source; it cannot separate A from B.
+
+| Scenario | Probability |
+|---|---|
+| Planet on A | 0.61 |
+| Planet on B | 0.38 |
+| Planet on a third, unseen bound star | 0.008 |
+| Planet on a background star | 7e-5 |
+| Eclipsing binary behind the pair | 6e-6 |
+| Eclipsing binary on A, B or an unseen third star | below 1e-9 |
+
+- **All eclipsing binaries: about 6e-6.** With binaries ten times more common and planets three times rarer than assumed: 2e-4.
+- Eclipsing binaries on A or B fail on shape. The best one found reaches chi2 38 on A and 80 on B, against 26 for a planet, and needs a grazing 0.08 Msun companion on a very eccentric orbit.
+- **Cross-check with TRICERATOPS 1.1**, with B entered as a known bound star: radii 2.5 and 2.7, eclipsing binaries about 2e-4 (a quarter of that from a star 10" away that the centroid rules out). Its headline false-positive probability is 0.17, almost all of it because it counts a planet on B, or on an unseen companion, as "false".
+- **What this supports.** A planet somewhere in this pair: about 99%. A planet on a named star: no. This is not a formal validation.
+- **Rates assumed:** planets 0.10 per star per unit ln(radius) at 8-16 days (good to a factor 2); close binaries at that period 0.6% (factor 3); a third star 15%, mass uniform. Background stars from Gaia counts, extrapolated below G 20.
+- **Not covered:** white-dwarf companions, brown dwarfs as a separate class, instrumental false alarms, any link between the pair and planet formation. The radius limit between planet and brown dwarf was set at 22 Earth radii.
+
+## 7. What would settle it
 
 1. **One adaptive optics or speckle image on an 8-10 m telescope** (Keck/NIRC2 or Gemini, ideally J and K, or two optical bands). 0.14" at 0.8 mag is easy. Confirms the pair, gives colours, tests whether both stars fit one distance and age.
-2. **A resolved or two-component spectrum** (adaptive-optics-fed or high resolution): temperatures and velocities of each star, then proper radii.
-3. **Refit the Kepler transits** with both stars' densities and light, then redo the validation with a tool that accepts a known companion. No new data needed after 1 and 2.
-4. **Which star hosts the planet** is hard: 294 ppm is too shallow for resolved ground-based transits at 0.14". It may stay undecided.
-5. **Roman frames at another roll with the final PSF**, if any are taken: free check, but it adds little after item 1.
+2. **A resolved or two-component spectrum** (adaptive-optics-fed or high resolution): temperatures and velocities of each star, then firmer radii. The star sizes are now the largest error in the planet's radius.
+3. **Which star hosts the planet** is hard: about 280 ppm on A is too shallow for resolved ground-based transits at 0.14". It may stay undecided.
+4. **Roman frames at another roll with the final PSF**, if any are taken: free check, but it adds little after item 1.
 
 First, before any claim of priority: repeat the VizieR, SIMBAD and WDS searches when CDS is back.
 
 ## Sources
 
-arXiv: 2001.07737, 2501.18719, 2511.02643, 1605.03584, 1612.02392, 1312.4958, 1604.08604, 1712.04454, 1804.10208, 1604.05744, 2206.12304, 2208.07428, 2302.08532, 2406.17648, 1805.00231, 2612.32202, 2612.17811, 1605.02825. Data: MAST, Gaia archive (DR3, DR4), NASA Exoplanet Archive, ExoFOP.
+arXiv: 2001.07737, 2501.18719, 2511.02643, 1605.03584, 1612.02392, 1312.4958, 1604.08604, 1712.04454, 1804.10208, 1604.05744, 2206.12304, 2208.07428, 2302.08532, 2406.17648, 1805.00231, 2612.32202, 2612.17811, 1605.02825. Data: MAST, Gaia archive (DR3, DR4), NASA Exoplanet Archive, ExoFOP, Keck Observatory Archive, Gemini Observatory Archive.

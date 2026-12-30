@@ -6,14 +6,14 @@ def arr(s,t=float): return np.array([t(x) if x.strip() not in('','NaN') else np.
 def read(f):
     out=[]
     for r in csv.DictReader(l for l in open(f) if not l.startswith('#')):
-        na,nc=arr(r['n_samp_al']),arr(r['n_samp_ac']); s=arr(r['af19_samples']); th=arr(r['scan_pos_angle']); g=arr(r['gates']); bg=arr(r['background']); o=0; t=int(r['transit_id'])/2**17
+        na,nc=arr(r['n_samp_al']),arr(r['n_samp_ac']); s=arr(r['af19_samples']); th=arr(r['scan_pos_angle']); g=arr(r['gates']); bg=arr(r['background']); o=0; sp,sz=arr(r['sample_pos_al']),arr(r['sample_size_al']); pfa=float(r['parallax_factor_al'] or 'nan'); t=int(r['transit_id'])/2**17
         if len(s)!=int((na*nc)[1:].sum()): continue      # af19_samples starts at AF1; element 0 of the per-CCD arrays is the sky mapper
         for k in range(1,len(na)):
             n=int(na[k]*nc[k]); w=s[o:o+n]; o+=n
             if k==1 or nc[k]!=1 or len(w)<n or not np.isfinite(w).all(): continue
             p=int(np.argmax(w))
             if g[k]!=0 or p<4 or p>n-5: continue
-            fov=(int(r['transit_id'])>>15)&1; out.append(dict(k=(k-2)*14+fov*7+int(r['ccd_row'])-1,row=int(r['ccd_row']),tr=r['transit_id'],w=w[p-4:p+5],th=np.radians(th[k]) if len(th)>k else np.nan))
+            fov=(int(r['transit_id'])>>15)&1; out.append(dict(k=(k-2)*14+fov*7+int(r['ccd_row'])-1,row=int(r['ccd_row']),tr=r['transit_id'],al=sp[k]+(p-0)*sz[k],sz=sz[k],pf=pfa,w=w[p-4:p+5],th=np.radians(th[k]) if len(th)>k else np.nan))
     return out
 KN=np.arange(-9,9.01,.5)                          # LSF spline knots, samples
 def B(u):                                          # cubic B-spline basis at offsets u (samples)

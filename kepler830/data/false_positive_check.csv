@@ -1,0 +1,13 @@
+scenario,probability,ESS
+planet on star A,0.6162355598093552,18371.226983490094
+eclipsing binary on star A,3.559504859911259e-30,1.447601356159499
+equal-mass eclipsing binary at twice the period on star A,3.74066275852891e-27,1.001887595704823
+planet on star B,0.37572977367834215,15075.202212942893
+eclipsing binary on star B,2.3917830718161512e-32,1.1012229730196206
+equal-mass eclipsing binary at twice the period on star B,3.3738285808202336e-32,4.756044147327833
+planet on unseen bound star C,0.007957832019116063,2648.137929908091
+eclipsing binary on unseen bound star C,1.3184355478167764e-11,1.0026234924206847
+equal-mass eclipsing binary at twice the period on unseen bound star C,2.417948878042988e-22,16.736235672354326
+planet on background star,7.113055623412329e-05,4067.5495178805263
+eclipsing binary on background star,4.458292093396426e-06,38.34291708755139
+equal-mass eclipsing binary at twice the period on background star,1.2456316748454114e-06,502.2621572737847
