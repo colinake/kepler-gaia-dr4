@@ -348,3 +348,7 @@ per-variant MCMC (6.8, 20.2), which reproduces in the Fable code.
 - Of the five candidates above 100 d that match a Gaia period, only KOI-2677.01 and KOI-5833.01 have a row in `gaiadr4.rvs_two_body_orbit`
   (KOI-3787, KOI-5284 and KOI-5850 were queried and have none).
 - The note now states the full match list, and covers the two stars in separate paragraphs. Response: `writeup/rnaas/response_to_editor_r2.txt`.
+- Independent review (Fable) and number-by-number check of the note: 8,002 matched hosts now stated; Kepler-1541 b marked as delisted (absent from the
+  Archive `ps` table, 30 Dec 2026); "two in three of 29" for the RVS sign replaced by "about 2:1" (13 vs 8 or 16 vs 8 of 29, the rest at neither
+  conjunction; 20 of 29 nearer the expected one); white-noise caveat reworded after the KOI-5833 injection test (branch
+  `claude/zealous-lamport-sq0jcc`, `roman/RESULTS.md`); event times now carry their uncertainties (1.1 h and 2.2 h).
