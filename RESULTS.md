@@ -352,3 +352,4 @@ per-variant MCMC (6.8, 20.2), which reproduces in the Fable code.
   Archive `ps` table, 30 Dec 2026); "two in three of 29" for the RVS sign replaced by "about 2:1" (13 vs 8 or 16 vs 8 of 29, the rest at neither
   conjunction; 20 of 29 nearer the expected one); white-noise caveat reworded after the KOI-5833 injection test (branch
   `claude/zealous-lamport-sq0jcc`, `roman/RESULTS.md`); event times now carry their uncertainties (1.1 h and 2.2 h).
+- Gaia RVS K for KOI-2677 corrected to 9.4 +- 3.4 km/s in the note (catalog 9.4476; 9.5 came from rounding 9.45 again). Found with `writeup/rnaas/spot_check.xlsx`, a worksheet for checking the note by hand.

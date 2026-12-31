@@ -19,13 +19,14 @@ Rewritten as you suggested: a short paragraph on the method, then one paragraph 
 
 Other changes
 
-I also rechecked the numbers in the note against the data, and made three wording corrections:
+I also rechecked the numbers in the note against the data, and made four corrections:
+- The Gaia RVS amplitude of KOI-2677 in Table 1 is now 9.4 km/s, not 9.5. The catalog value is 9.448, and I had rounded it twice.
 - The caveats now say that assuming white noise overstates the odds, at least for KOI-5833. This replaces the statement that the residuals show no correlation. It follows a test, done since the last version, that injected model dips into real Kepler data. Occultation is still preferred.
 - The reliability of the RVS sign is now given as "about 2:1" for the 29 eclipsing binaries, not "two in three of 29", because some of them match neither conjunction clearly.
 - The predicted event times now have uncertainties (1 hour for KOI-2677, 2 hours for KOI-5833).
 
 To stay within the word limit, I removed three rows from Table 1 (the KIC numbers, and the Morton et al. 2016 false-positive probabilities and log-likelihood differences, which are both still in the text), and shortened some sentences.
 
-No measured values or conclusions have changed.
+Apart from that rounding, no measured values have changed, and the conclusions are the same.
 
 Colin Ake
